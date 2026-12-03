@@ -1,0 +1,34 @@
+name: Values not restored / Значения не вернулись
+description: A placeholder in the model's answer was not restored, or restored in a wrong form / Метка в ответе модели не заменилась или заменилась в неправильной форме
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real personal data or a vault file.** Use invented names. / **Не вставляйте настоящие данные и файл хранилища.** Используйте выдуманные имена.
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language / Язык
+      options: [ru, en-GB]
+    validations:
+      required: true
+  - type: textarea
+    id: masked
+    attributes:
+      label: Masked text sent to the model / Обезличенный текст, отправленный модели
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: Model answer and restored result / Ответ модели и результат восстановления
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: LLM and version of pii-roundtrip / Модель и версия pii-roundtrip
+      placeholder: "gpt-5, 1.0.1"

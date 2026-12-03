@@ -1,0 +1,38 @@
+name: Missed or wrong masking / Пропуск или ошибка маскирования
+description: A value was left in the text, cut, or masked when it should not be / Значение осталось в тексте, замаскировано не целиком или лишнее
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real personal data.** Replace names and numbers with invented ones that reproduce the problem; `python -m bench.generator.generate` makes valid test identifiers.
+        **Не вставляйте настоящие персональные данные.** Замените имена и номера выдуманными, на которых ошибка повторяется; `python -m bench.generator.generate` создаёт корректные тестовые номера.
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language / Язык
+      options: [ru, en-GB]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Input text / Исходный текст
+      description: The shortest text that shows the problem / Самый короткий текст, на котором видна ошибка
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output and what you expected / Результат и что ожидалось
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and install / Версия и способ установки
+      placeholder: "1.0.1, pip install pii-roundtrip[gliner] | uv sync --extra all | desktop app"
+    validations:
+      required: true
