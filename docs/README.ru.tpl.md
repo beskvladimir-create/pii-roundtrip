@@ -7,6 +7,11 @@ pii-roundtrip заменяет персональные данные в доку
 [English version](README.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23478192.svg)](https://doi.org/10.5281/zenodo.23478192)
+[![PyPI](https://img.shields.io/pypi/v/pii-roundtrip)](https://pypi.org/project/pii-roundtrip/)
+[![CI](https://github.com/beskvladimir-create/pii-roundtrip/actions/workflows/ci.yml/badge.svg)](https://github.com/beskvladimir-create/pii-roundtrip/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![Dataset on Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/besktech/pii-roundtrip-holdout7)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.34012-b31b1b)](https://arxiv.org/abs/2610.34012)
 
 DOI 10.5281/zenodo.23478192 общий для всех версий и всегда ведёт на последнюю; у каждого выпуска на Zenodo есть и свой DOI версии.
 
