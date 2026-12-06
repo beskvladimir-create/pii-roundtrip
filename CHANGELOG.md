@@ -4,6 +4,28 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- `Engine.broad()`: a profile for the broad taxonomy, where organisations, places, dates and times count as personal data too. GLiNER2-PII runs on Russian and English documents with its full label set (the model card's labels plus organisation, location, date and time) at threshold 0.5, and every date and time is masked. `Engine()` is unchanged.
+- Date and time rules in both languages: numeric and ISO dates, dates written with month names, years given in context, times. They are used when `mask_dates=True`.
+- Development set 9: 240 Russian and 240 English texts in the genres of the set 8, written by a local language model around generated values, with organisations, places, dates and times annotated. The profile's labels and threshold were chosen on its even ids and confirmed on the odd ids.
+
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- GLiNER2-PII (fastino/gliner2-privacy-filter-PII-multi, revision c153999) as a third detector for English documents, combined with the others by span union. English labels, threshold 0.7. `download-models` fetches it; `Models(use_fastino=False)` leaves it out.
+- US identifiers by their published specifications: SSN (SSA structure rules), ITIN (IRS ranges), ABA routing numbers with the checksum, NANP phone numbers with extensions, account numbers and driver's licence numbers given in context, US passport numbers.
+- US postal addresses: street lines with the USPS Publication 28 street suffixes, PO boxes, city, state and ZIP.
+- Technical identifiers in both languages: IPv4 and IPv6 addresses, MAC addresses, links, API keys and tokens of common formats, private keys, passwords, logins and staff or customer numbers given in context.
+
+### Changed
+
+- Settings were chosen on the development sets 1 to 6 and two new synthetic development sets (US documents; Russian and English chats, tickets, comments, tables, news and forms). On Russian documents GLiNER2-PII added extra masking (1.1% of masked characters rose to 3.8 to 5.7%) without fewer leaks, so it runs on English only.
+- English documents take about twice the CPU time of 1.0.1.
+
 ## [1.0.1] - 2026-11-27
 
 The package is published on PyPI. The engine, the benchmark and the desktop app are unchanged.

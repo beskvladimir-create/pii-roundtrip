@@ -77,11 +77,12 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 ```bash
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
-# the full install with pip, without cloning:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip"
+# the full install with pip, without cloning, at a fixed release:
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.2.0"
+pii-roundtrip download-models
 ```
 
-The extras: `ru` adds pii-guard (Russian NER and name inflection), `gliner` adds GLiNER Guard Omni, `all` adds both, `bench` adds every compared tool. Without extras only the rules run: checksum-validated identifiers, numbers, titled names and the vault.
+The extras: `ru` adds pii-guard (Russian NER and name inflection), `gliner` adds GLiNER Guard Omni and, for English, GLiNER2-PII, `all` adds both, `bench` adds every compared tool. Without extras only the rules run: checksum-validated identifiers, numbers, titled names and the vault.
 
 ### Command line
 
@@ -128,7 +129,7 @@ tests/                unit tests
 
 ## How it works
 
-- **Detection.** pii-guard (rules with checksums and ruBERT) for Russian, GLiNER Guard Omni for both languages, plus own rules: checksum-validated identifiers (SNILS, INN, passport, cards, NHS, NI, IBAN), long numbers with any separators, numbers written in words, organisations, sole proprietors, names with titles and initials, dates of birth by context.
+- **Detection.** pii-guard (rules with checksums and ruBERT) for Russian, GLiNER Guard Omni for both languages, GLiNER2-PII (fastino) for English since 1.1, plus own rules: checksum-validated identifiers (SNILS, INN, passport, cards, NHS, NI, IBAN; since 1.1 also US SSN, ITIN and ABA routing numbers), US phone numbers and addresses, IP and MAC addresses, links, API keys and passwords given in context, long numbers with any separators, numbers written in words, organisations, sole proprietors, names with titles and initials, dates of birth by context.
 - **Whole-document consistency.** Every name, organisation and number found once is masked everywhere in the document and in later messages of the session, including Russian case forms, capitals, ё/е, hyphenated surnames and apostrophes. Different people never share a placeholder; ambiguous mentions get their own.
 - **Restoration.** Placeholders are accepted with changed case, extra spaces or a prefix added by the model. Since version 0.3 also with a lost bracket (`[PERSON_1` or `PERSON_1]`) and with words the model put inside the brackets before the label (`[Mr PERSON_1]`). Russian names are put back in the grammatical case the context requires.
 - **Vault.** AES-256-GCM with a key derived by scrypt, atomic writes, file mode 0600, no symlink following.
@@ -181,7 +182,7 @@ The accompanying paper, "Reversible pseudonymisation of documents sent to extern
 
 ## License and contribution
 
-Apache License 2.0, see [LICENSE](LICENSE). pii-roundtrip uses pii-guard, GLiNER2 with the model hivetrace/gliner-guard-omni, and pymorphy3; see [NOTICE](NOTICE).
+Apache License 2.0, see [LICENSE](LICENSE). pii-roundtrip uses pii-guard, GLiNER2 with the models hivetrace/gliner-guard-omni and fastino/gliner2-privacy-filter-PII-multi, and pymorphy3; see [NOTICE](NOTICE).
 
 Contributions are welcome as GitHub issues or pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
 

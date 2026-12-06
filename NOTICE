@@ -8,7 +8,8 @@ This product uses the following open-source components at runtime:
 - pii-guard (https://github.com/redmadrobot-rnd/pii-guard), Apache License 2.0,
   and the model redmadrobot-rnd/rubert-base-pii-ner, Apache License 2.0.
 - GLiNER2 (https://github.com/fastino-ai/GLiNER2), Apache License 2.0,
-  and the model hivetrace/gliner-guard-omni, Apache License 2.0.
+  and the models hivetrace/gliner-guard-omni, Apache License 2.0, and
+  fastino/gliner2-privacy-filter-PII-multi, Apache License 2.0.
 - pymorphy3 and pymorphy3-dicts-ru, MIT License.
 - cryptography, Apache License 2.0 / BSD License.
 

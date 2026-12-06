@@ -97,11 +97,11 @@ def main(argv: list[str] | None = None) -> None:
     warnings.simplefilter("default", DeprecationWarning)
     try:
         if args.cmd == "download-models":
-            from pii_roundtrip.adapters import GlinerDetector, PiiGuardDetector
+            from pii_roundtrip.adapters import FastinoDetector, GlinerDetector, PiiGuardDetector
             from pii_roundtrip.errors import ModelsNotAvailableError
 
             done, missing = 0, []
-            for d in (PiiGuardDetector(offline=False), GlinerDetector(offline=False)):
+            for d in (PiiGuardDetector(offline=False), GlinerDetector(offline=False), FastinoDetector(offline=False)):
                 try:
                     d.detect(
                         "Иван Петров" if "ru" in d.languages else "John Smith", "ru" if "ru" in d.languages else "en-GB"

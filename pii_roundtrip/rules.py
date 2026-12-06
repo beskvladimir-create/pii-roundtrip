@@ -24,6 +24,10 @@ class Hit:
 
 
 D, E = r"(?<![\w])", r"(?![\w])"
+# US formats are recognised in English text; a switch for development comparisons.
+US_ENABLED = True
+# Network identifiers, secrets, logins and staff numbers; a switch for development comparisons.
+TECH_ENABLED = True
 SEP = r"[ \-]?"
 
 # (type, pattern, validator, hint context that allows masking even without a valid checksum)
@@ -96,6 +100,160 @@ UK = [
     ("ID", re.compile(r"passport(?: number| no\.?)?[:\s]{1,3}(\d{9})\b", re.I), None, None),
     ("ID", re.compile(r"\b[A-Z9]{5}\d{6}[A-Z9]{2}\d[A-Z]{2}\b"), None, None),  # driving licence
 ]
+
+# United States, from the public specifications (SSA, IRS, NANP, ABA, USPS Publication 28).
+_SSN_SEP = r"[ \-]"
+US = [
+    (
+        "ITIN",
+        re.compile(D + r"9\d{2}" + _SSN_SEP + r"?\d{2}" + _SSN_SEP + r"?\d{4}" + E),
+        ids.is_valid_itin,
+        re.compile(r"\bitin\b|taxpayer", re.I),
+    ),
+    (
+        "SSN",
+        re.compile(D + r"\d{3}" + _SSN_SEP + r"\d{2}" + _SSN_SEP + r"\d{4}" + E),
+        ids.is_valid_ssn,
+        re.compile(r"\bssn\b|social security|\bss\s?#|\bsocial\b", re.I),
+    ),
+    ("SSN", re.compile(D + r"\d{9}" + E), None, re.compile(r"\bssn\b|social security|\bss\s?#", re.I)),
+    (
+        "PHONE",
+        re.compile(
+            r"(?<![\w+])(?:\+?1[ .\-]?)?(?:\(\d{3}\)[ .\-]?|\d{3}[ .\-])\d{3}[ .\-]\d{4}"
+            r"(?:[ \t]*(?:x|ext\.?)[ \t]*\d{1,5})?" + E
+        ),
+        ids.is_valid_nanp,
+        None,
+    ),
+    (
+        "ACCOUNT",
+        re.compile(D + r"\d{9}" + E),
+        ids.is_valid_aba,
+        re.compile(r"routing|\baba\b|\brtn\b|transit", re.I),
+    ),
+    (
+        "ACCOUNT",
+        re.compile(r"(?:account|acct)\.?(?:[ \t]+(?:number|no\.?|#))?[:\s#]{1,3}(\d{4,17})\b", re.I),
+        None,
+        None,
+    ),
+    (
+        "ID",
+        re.compile(
+            r"(?:driver'?s?[ \t]+licen[cs]e|driving[ \t]+licen[cs]e|\bDL|\bCDL)(?:[ \t]+(?:number|no\.?|#))?"
+            r"(?:[ \t]*\([A-Z]{2}\))?[:\s#.]{1,4}"
+            r"(WDL[A-Z0-9]{9}|[A-Z]{0,3}[ \-]?\d[\d\- ]{3,16}\d|[A-Z]\d{3}[- ]?\d{3,4}[- ]?\d{2,4}[- ]?\d{0,3})\b",
+            re.I,
+        ),
+        None,
+        None,
+    ),
+    (
+        "ID",
+        re.compile(r"passport(?:[ \t]+(?:number|no\.?|#))?[:\s#]{1,3}([A-Z]?\d{8,9})\b", re.I),
+        None,
+        None,
+    ),
+]
+# USPS state and territory abbreviations.
+US_STATES = (
+    "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
+    "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AS GU MP PR VI"
+).split()
+# Street suffixes: every primary name and standard abbreviation of USPS Publication 28,
+# appendix C1, in title case or capitals.
+_US_SUFFIX_WORDS = """
+ALLEY ALY ANEX ANX ARCADE ARC AVENUE AVE BAYOU BYU BEACH BCH BEND BND BLUFF BLF BLUFFS BLFS BOTTOM BTM
+BOULEVARD BLVD BRANCH BR BRIDGE BRG BROOK BRK BROOKS BRKS BURG BG BURGS BGS BYPASS BYP CAMP CP CANYON CYN CAPE CPE
+CAUSEWAY CSWY CENTER CTR CENTERS CTRS CIRCLE CIR CIRCLES CIRS CLIFF CLF CLIFFS CLFS CLUB CLB COMMON CMN COMMONS CMNS
+CORNER COR CORNERS CORS COURSE CRSE COURT CT COURTS CTS COVE CV COVES CVS CREEK CRK CRESCENT CRES CREST CRST
+CROSSING XING CROSSROAD XRD CROSSROADS XRDS CURVE CURV DALE DL DAM DM DIVIDE DV DRIVE DR DRIVES DRS ESTATE EST
+ESTATES ESTS EXPRESSWAY EXPY EXTENSION EXT EXTENSIONS EXTS FALL FALLS FLS FERRY FRY FIELD FLD FIELDS FLDS FLAT FLT
+FLATS FLTS FORD FRD FORDS FRDS FOREST FRST FORGE FRG FORGES FRGS FORK FRK FORKS FRKS FORT FT FREEWAY FWY GARDEN GDN
+GARDENS GDNS GATEWAY GTWY GLEN GLN GLENS GLNS GREEN GRN GREENS GRNS GROVE GRV GROVES GRVS HARBOR HBR HARBORS HBRS
+HAVEN HVN HEIGHTS HTS HIGHWAY HWY HILL HL HILLS HLS HOLLOW HOLW INLET INLT ISLAND IS ISLANDS ISS ISLE JUNCTION JCT
+JUNCTIONS JCTS KEY KY KEYS KYS KNOLL KNL KNOLLS KNLS LAKE LK LAKES LKS LAND LANDING LNDG LANE LN LIGHT LGT LIGHTS
+LGTS LOAF LF LOCK LCK LOCKS LCKS LODGE LDG LOOP MALL MANOR MNR MANORS MNRS MEADOW MDW MEADOWS MDWS MEWS MILL ML MILLS
+MLS MISSION MSN MOTORWAY MTWY MOUNT MT MOUNTAIN MTN MOUNTAINS MTNS NECK NCK ORCHARD ORCH OVAL OVERPASS OPAS PARK PARKS
+PARKWAY PKWY PARKWAYS PASS PASSAGE PSGE PATH PIKE PINE PNE PINES PNES PLACE PL PLAIN PLN PLAINS PLNS PLAZA PLZ POINT
+PT POINTS PTS PORT PRT PORTS PRTS PRAIRIE PR RADIAL RADL RAMP RANCH RNCH RAPID RPD RAPIDS RPDS REST RST RIDGE RDG
+RIDGES RDGS RIVER RIV ROAD RD ROADS RDS ROUTE RTE ROW RUE RUN SHOAL SHL SHOALS SHLS SHORE SHR SHORES SHRS SKYWAY SKWY
+SPRING SPG SPRINGS SPGS SPUR SPURS SQUARE SQ SQUARES SQS STATION STA STRAVENUE STRA STREAM STRM STREET ST STREETS
+STS SUMMIT SMT TERRACE TER THROUGHWAY TRWY TRACE TRCE TRACK TRAK TRAFFICWAY TRFY TRAIL TRL TRAILER TRLR TUNNEL TUNL
+TURNPIKE TPKE UNDERPASS UPAS UNION UN UNIONS UNS VALLEY VLY VALLEYS VLYS VIADUCT VIA VIEW VW VIEWS VWS VILLAGE VLG
+VILLAGES VLGS VILLE VL VISTA VIS WALK WALKS WALL WAY WY WAYS WELL WL WELLS WLS AV
+""".split()
+_US_SUFFIX = (
+    "(?:"
+    + "|".join(alt for w in sorted(set(_US_SUFFIX_WORDS), key=lambda w: (-len(w), w)) for alt in (w.capitalize(), w))
+    + ")"
+)
+_US_DIR = r"(?:N|S|E|W|NE|NW|SE|SW|North|South|East|West)"
+_US_UNIT = r"(?:,?[ \t]+(?:Apt|Apartment|Suite|Ste|Unit|Bldg|Building|Fl|Floor|Rm|Room|#)\.?[ \t]*#?[A-Za-z0-9\-]{1,6})"
+US_STREET = re.compile(
+    r"(?<![\w])\d{1,6}[A-Z]?(?:[ \t]+" + _US_DIR + r"\.?)?(?:[ \t]+(?:[A-Z][\w'’\-]*|\d{1,3}(?:st|nd|rd|th))){1,4}"
+    r"[ \t]+" + _US_SUFFIX + r"\.?(?:[ \t]+" + _US_DIR + r"\.?)?" + _US_UNIT + r"?(?![\w])"
+)
+US_PO_BOX = re.compile(r"\b(?:P\.?[ \t]?O\.?[ \t]?Box|PO Box|Post Office Box)[ \t]+\d{1,7}\b", re.I)
+US_CITY_STATE_ZIP = re.compile(
+    r"(?<![\w])(?:[A-Z][a-z'’\-.]+(?:[ \t]+[A-Z][a-z'’\-.]+){0,3},?[ \t]+)?(?:" + "|".join(US_STATES) + r")"
+    r"[ \t]+\d{5}(?:-\d{4})?(?![\w-])"
+)
+US_ZIP_CTX = re.compile(r"(?:zip(?:[ \t]?code)?|postal code)[:\s#]{1,3}(\d{5}(?:-\d{4})?)\b", re.I)
+
+# Network identifiers and secrets, from their public formats (RFC 791/4291/3986, IEEE 802,
+# documented token prefixes of AWS, GitHub, GitLab, Slack, Stripe, Google, OpenAI-style keys,
+# JSON Web Tokens and PEM private keys). Shared by both languages.
+_IPV4_OCTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
+TECH = [
+    ("IP", re.compile(r"(?<![\w.])" + _IPV4_OCTET + r"(?:\." + _IPV4_OCTET + r"){3}(?:/\d{1,2})?(?![\w.]|\.\d)")),
+    (
+        "IP",
+        re.compile(
+            r"(?<![\w:])(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}(?![\w:])"
+            r"|(?<![\w:])(?:[0-9A-Fa-f]{1,4}:){1,6}:(?:[0-9A-Fa-f]{1,4}:){0,5}[0-9A-Fa-f]{1,4}(?![\w:])"
+        ),
+    ),
+    ("MAC", re.compile(r"(?<![\w:-])[0-9A-Fa-f]{2}(?:([:-])[0-9A-Fa-f]{2})(?:\1[0-9A-Fa-f]{2}){4}(?![\w:-])")),
+    ("URL", re.compile(r"(?<![\w@])(?:https?|ftp)://[^\s<>\"'«»()\[\]]{3,300}[^\s<>\"'«»()\[\].,;:!?]")),
+    (
+        "SECRET",
+        re.compile(
+            r"(?<![\w])(?:AKIA|ASIA)[0-9A-Z]{16}(?![\w])"  # AWS access key id
+            r"|(?<![\w])gh[pousr]_[A-Za-z0-9]{36,255}(?![\w])"  # GitHub tokens
+            r"|(?<![\w])github_pat_[A-Za-z0-9_]{22,255}(?![\w])"
+            r"|(?<![\w])glpat-[A-Za-z0-9_\-]{20,}(?![\w])"  # GitLab
+            r"|(?<![\w])xox[abposr]-[A-Za-z0-9\-]{10,250}(?![\w])"  # Slack
+            r"|(?<![\w])(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{16,247}(?![\w])"  # Stripe
+            r"|(?<![\w])AIza[0-9A-Za-z_\-]{35}(?![\w])"  # Google API key
+            r"|(?<![\w])sk-(?:proj-|ant-)?[A-Za-z0-9_\-]{20,}(?![\w])"  # sk- style API keys
+            r"|(?<![\w])eyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}(?![\w])"  # JWT
+            r"|-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----[\s\S]{20,5000}?-----END (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----"
+        ),
+    ),
+]
+# A value after a credential word: "password: Qwerty!23", "пароль — 7hG$2kLp", "api_key=...", "token: ...".
+SECRET_CTX = re.compile(
+    r"(?:\bpass(?:word|wd|code|phrase)?|\bpwd|\bпарол[ьяем]|\bpin(?:[ -]?code)?|\bпин(?:-?код)?|"
+    r"\bapi[_ -]?key|\bsecret(?:[_ -]?key)?|\b(?:access|auth|bearer|refresh)?[_ -]?token|\bтокен|\bключ(?: API| доступа)?|"
+    r"\bclient[_ -]?secret)"
+    r"[\"']?[ \t]*(?:[:=—–-]|is|:=|равен|:)[ \t]*[\"'`«]?([^\s\"'`»,;]{4,200})",
+    re.I,
+)
+# A login after a hint word: "login: ivan.petrov", "логин ivanov_88", "username=jsmith".
+LOGIN_CTX = re.compile(
+    r"(?:\blogin|\bлогин|\buser(?:[_ -]?name)?|\bник(?:нейм)?|\bучётн(?:ая|ой) запис[ьи]|\bучетн(?:ая|ой) запис[ьи]|\buid|\baccount)"
+    r"[ \t]*(?:[:=—–-]|is)[ \t]*[\"'`«@]?([A-Za-z0-9][A-Za-z0-9._\-]{2,63})",
+    re.I,
+)
+# An employee or customer number after a hint word.
+STAFF_ID_CTX = re.compile(
+    r"(?:\bemployee[ \t]+(?:id|no\.?|number)|\bstaff[ \t]+(?:id|no\.?|number)|\bcustomer[ \t]+(?:id|no\.?|number)|"
+    r"\bтабельн\w*[ \t]+(?:номер|№)|\bтаб\.[ \t]*№|\bномер[ \t]+клиента|\bID[ \t]+клиента|\bличн\w+[ \t]+номер)"
+    r"[ \t:#№]{0,4}([A-ZА-Я]{0,4}[-‐]?\d[\d\-]{2,15})",
+    re.I,
+)
 
 # Organisations.
 _OPF = LEGAL_FORM_RU_RE
@@ -199,6 +357,26 @@ DOB = [
     re.compile("(" + _DATE + r")\s{0,2}(?:г\.\s?р\.|года рождения)"),
 ]
 
+# Any date or time, for the broad taxonomy (Engine(mask_dates=True)); without it these hits
+# are dropped by the pipeline, as document dates are not personal data on their own.
+_RU_MONTHS = (
+    r"(?:январ[ьяе]|феврал[ьяе]|марта?|марте|апрел[ьяе]|ма[йяе]|июн[ьяе]|июл[ьяе]|августа?|августе"
+    r"|сентябр[ьяе]|октябр[ьяе]|ноябр[ьяе]|декабр[ьяе])"
+)
+_EN_MONTHS_FULL = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+DATE_ANY = [
+    re.compile(r"(?<![\w.])\d{1,2}[./]\d{1,2}[./](?:\d{4}|\d{2})(?![\w.]\d)(?:\s?г(?:\.|ода)?)?"),
+    re.compile(r"(?<![\w-])\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?(?![\w-])"),
+    re.compile(r"(?<!\w)«?\d{1,2}»?\s" + _RU_MONTHS + r"(?:\s\d{4}(?:\s?(?:г\.|года|году))?)?(?!\w)", re.I),
+    re.compile(r"(?<!\w)" + _RU_MONTHS + r"\s\d{4}(?:\s?(?:г\.|года|году))?(?!\w)", re.I),
+    re.compile(r"(?<!\w)(?:в\s)?\d{4}\s?(?:г\.|году|года)(?!\w)"),
+    re.compile(r"(?<!\w)\d{1,2}(?:st|nd|rd|th)?\s(?:of\s)?" + _EN_MONTHS_FULL + r"(?:,?\s\d{4})?(?!\w)"),
+    re.compile(r"(?<!\w)" + _EN_MONTHS_FULL + r"\s\d{1,2}(?:st|nd|rd|th)?(?:,?\s\d{4})?(?!\w)"),
+    re.compile(r"(?<!\w)" + _EN_MONTHS_FULL + r"\s\d{4}(?!\w)"),
+    re.compile(r"(?<![\w:.])(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?:\s?(?:am|pm|a\.m\.|p\.m\.))?(?![\w:.]\d)", re.I),
+    re.compile(r"(?<![\w:])(?:1[0-2]|0?[1-9])\s?(?:am|pm|a\.m\.|p\.m\.)(?!\w)", re.I),
+]
+
 # A long digit sequence with any separators is almost always an identifier in documents,
 # even when its checksum fails (a typo) or it is written with dots.
 LONG_NUMBER = re.compile(r"(?<![\w.])\d(?:[ .\-]?\d){8,24}(?![\w])")
@@ -234,7 +412,7 @@ def find(text: str, lang: str) -> list[Hit]:
     """All rule hits in ``text``; ``lang`` is "ru" or "en-GB"."""
     hits: list[Hit] = []
     taken: list[tuple[int, int]] = []
-    for etype, rx, valid, ctx in COMMON + (RU_RULES if lang == RU else UK):
+    for etype, rx, valid, ctx in COMMON + (RU_RULES if lang == RU else UK + (US if US_ENABLED else [])):
         for m in rx.finditer(text):
             s, e = m.span(1) if m.groups() and m.group(1) else m.span()
             if any(s < te and ts < e for ts, te in taken):
@@ -296,9 +474,27 @@ def find(text: str, lang: str) -> list[Hit]:
         for m in EN_ADDRESSEE_ORG.finditer(text):
             if m.group(1).lower() not in _NOT_SURNAME_EN:
                 hits.append(Hit("ORG", m.start(1), m.end(1)))
+    if TECH_ENABLED:
+        for etype, rx in TECH:
+            for m in rx.finditer(text):
+                hits.append(Hit(etype, m.start(), m.end()))
+        for rx, etype in ((SECRET_CTX, "SECRET"), (LOGIN_CTX, "USERNAME"), (STAFF_ID_CTX, "ID")):
+            for m in rx.finditer(text):
+                if etype == "USERNAME" and "@" in text[m.start(1) : m.end(1) + 1]:
+                    continue  # an email after "login:" is found as an email
+                hits.append(Hit(etype, m.start(1), m.end(1)))
+    if lang != RU and US_ENABLED:
+        for rx in (US_STREET, US_PO_BOX, US_CITY_STATE_ZIP):
+            for m in rx.finditer(text):
+                hits.append(Hit("ADDRESS", m.start(), m.end()))
+        for m in US_ZIP_CTX.finditer(text):
+            hits.append(Hit("ADDRESS", m.start(1), m.end(1)))
     for rx in DOB:
         for m in rx.finditer(text):
             hits.append(Hit("DATE_OF_BIRTH", m.start(1), m.end(1)))
+    for rx in DATE_ANY:
+        for m in rx.finditer(text):
+            hits.append(Hit("DATE", m.start(), m.end()))
     for m in WORD_NUMBER[lang].finditer(text):
         hits.append(Hit("ID", m.start(), m.end()))
     if lang == EN_GB:

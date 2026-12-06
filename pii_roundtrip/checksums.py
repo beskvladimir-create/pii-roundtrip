@@ -1,9 +1,11 @@
 """Checksum validators from public specifications: Russian INN, SNILS, passport and bank
 account (with the bank BIK key), UK NHS number (mod 11) and NI number (prefix rules),
-bank cards (Luhn) and IBAN (mod 97)."""
+bank cards (Luhn), IBAN (mod 97), and US SSN and ITIN structure, ABA routing numbers
+and NANP telephone numbers."""
 
 from __future__ import annotations
 
+import re
 import string
 
 
@@ -216,3 +218,52 @@ def is_valid_iban(value: str) -> bool:
     if len(v) < 15 or not v[:2].isalpha() or not v[2:4].isdigit() or not v.isalnum():
         return False
     return _iban_numeric(v[4:] + v[:4]) % 97 == 1
+
+
+# ---------- United States ----------
+
+
+def is_valid_ssn(value: str) -> bool:
+    """Social Security number structure (SSA): area 001-899 except 666, group 01-99, serial
+    0001-9999. Since 2011 numbers are assigned randomly, so no check digit exists."""
+    d = _only_digits(value)
+    if len(d) != 9:
+        return False
+    area, group, serial = int(d[:3]), int(d[3:5]), int(d[5:])
+    return 0 < area < 900 and area != 666 and group > 0 and serial > 0
+
+
+def is_valid_itin(value: str) -> bool:
+    """Individual Taxpayer Identification Number (IRS): starts with 9, middle digits in
+    50-65, 70-88, 90-92 or 94-99."""
+    d = _only_digits(value)
+    if len(d) != 9 or d[0] != "9":
+        return False
+    mid = int(d[3:5])
+    return 50 <= mid <= 65 or 70 <= mid <= 88 or 90 <= mid <= 92 or 94 <= mid <= 99
+
+
+# ABA routing number prefixes: Federal Reserve districts 00-12, thrifts 21-32,
+# electronic 61-72, traveller's cheques 80.
+_ABA_PREFIX = set(range(0, 13)) | set(range(21, 33)) | set(range(61, 73)) | {80}
+
+
+def is_valid_aba(value: str) -> bool:
+    """ABA routing transit number: nine digits, weights 3-7-1, sum divisible by 10."""
+    d = _only_digits(value)
+    if len(d) != 9 or int(d[:2]) not in _ABA_PREFIX:
+        return False
+    w = (3, 7, 1) * 3
+    return sum(int(c) * k for c, k in zip(d, w, strict=True)) % 10 == 0
+
+
+def is_valid_nanp(value: str) -> bool:
+    """North American Numbering Plan: area code and exchange start with 2-9, the area code is
+    not an N11 service code. An extension ("x12", "ext. 12") is ignored."""
+    d = _only_digits(re.split(r"(?i)\s*(?:x|ext)", value, maxsplit=1)[0])
+    if len(d) == 11 and d[0] == "1":
+        d = d[1:]
+    if len(d) != 10:
+        return False
+    npa, nxx = d[:3], d[3:6]
+    return npa[0] in "23456789" and nxx[0] in "23456789" and not (npa[1] == "1" and npa[2] == "1")

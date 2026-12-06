@@ -670,6 +670,7 @@ def test_download_models_skips_a_package_that_is_not_installed(monkeypatch, caps
 
     monkeypatch.setattr(adapters.PiiGuardDetector, "detect", not_installed)
     monkeypatch.setattr(adapters.GlinerDetector, "detect", lambda self, text, lang: [])
+    monkeypatch.setattr(adapters.FastinoDetector, "detect", lambda self, text, lang: [])
     cli.main(["download-models"])
     err = capsys.readouterr().err
     assert "Skipped: pii-guard is not installed" in err and "Models downloaded" in err

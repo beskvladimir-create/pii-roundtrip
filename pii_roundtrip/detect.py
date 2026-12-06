@@ -1,6 +1,6 @@
 """Detection pipeline.
 
-Spans come from detectors (pii-guard for Russian, GLiNER Guard for both languages) and
+Spans come from detectors (pii-guard for Russian, GLiNER Guard for both languages, GLiNER2-PII for English) and
 from rules. The pipeline then runs fixed stages, in this order:
 
 1. ``clean``: drop non-personal types and well-known names, attach house numbers;
@@ -36,6 +36,13 @@ PRIORITY = {
     "NHS": 9,
     "NINO": 9,
     "IBAN": 9,
+    "SSN": 9,
+    "SECRET": 9,
+    "MAC": 8,
+    "IP": 8,
+    "URL": 7,
+    "USERNAME": 6,
+    "ITIN": 9,
     "EMAIL": 8,
     "PHONE": 7,
     "ID": 6,
@@ -73,13 +80,24 @@ class Models:
 
     By default only local files are used (``offline=True``); download the models once
     with ``pii-roundtrip download-models``. ``use_pii_guard=False, use_gliner=False``
-    gives a rules-only engine that needs no models.
+    gives a rules-only engine that needs no models; ``use_fastino=False`` leaves out the
+    second GLiNER2 model (faster, fewer finds); ``fastino_labels`` (language -> label -> type)
+    and ``fastino_threshold`` replace its defaults.
     """
 
     def __init__(
-        self, use_pii_guard: bool = True, use_gliner: bool = True, offline: bool = True, device: str | None = None
+        self,
+        use_pii_guard: bool = True,
+        use_gliner: bool = True,
+        offline: bool = True,
+        device: str | None = None,
+        use_fastino: bool = True,
+        fastino_labels: dict[str, dict[str, str]] | None = None,
+        fastino_threshold: float | None = None,
     ):
         self.use_pii_guard, self.use_gliner, self.offline = use_pii_guard, use_gliner, offline
+        self.use_fastino = use_fastino
+        self.fastino_labels, self.fastino_threshold = fastino_labels, fastino_threshold
         self.device = device
         self._detectors: list[Detector] | None = None
         self._lock = threading.Lock()
@@ -88,13 +106,21 @@ class Models:
     def detectors(self) -> list[Detector]:
         with self._lock:
             if self._detectors is None:
-                from pii_roundtrip.adapters import GlinerDetector, PiiGuardDetector
+                from pii_roundtrip.adapters import FastinoDetector, GlinerDetector, PiiGuardDetector, fastino
 
                 found: list[Detector] = []
                 if self.use_pii_guard:
                     found.append(PiiGuardDetector(offline=self.offline, device=self.device))
                 if self.use_gliner:
                     found.append(GlinerDetector(offline=self.offline))
+                if self.use_gliner and self.use_fastino:
+                    found.append(
+                        FastinoDetector(
+                            offline=self.offline,
+                            labels=self.fastino_labels,
+                            threshold=fastino.THRESHOLD if self.fastino_threshold is None else self.fastino_threshold,
+                        )
+                    )
                 self._detectors = found
         return self._detectors
 
@@ -376,6 +402,10 @@ _NUMBER_TYPES = {
     "NHS",
     "NINO",
     "IBAN",
+    "SSN",
+    "ITIN",
+    "IP",
+    "MAC",
 }
 
 

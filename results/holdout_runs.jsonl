@@ -40,3 +40,4 @@
 {"set": "holdout7", "tool": "privacy_filter", "commit": "19c64782788fcd53cca106ac7975bf2330cdf653", "time": "2026-10-24T00:57:24+00:00"}
 {"set": "holdout7", "tool": "prompt_anonymizer", "commit": "19c64782788fcd53cca106ac7975bf2330cdf653", "time": "2026-10-24T00:57:24+00:00"}
 {"set": "holdout7", "tool": "pii_roundtrip", "commit": "19c64782788fcd53cca106ac7975bf2330cdf653", "time": "2026-10-24T00:57:24+00:00"}
+{"set": "holdout7", "tool": "pii_roundtrip", "commit": "d60c53d29362be91469678bb73b11b0087f25255", "time": "2026-12-05T22:43:54+00:00", "rerun_reason": "Release 1.1.0 (commit d60c53d, tag v1.1.0): one-time check of the version fixed on development sets 1-6; no changes after this run"}

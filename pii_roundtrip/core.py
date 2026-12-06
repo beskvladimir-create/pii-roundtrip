@@ -145,6 +145,17 @@ class Engine:
         self._lock = threading.Lock()
         self._inflector: PiiGuardInflector | Literal[False] | None = None  # False: pii-guard is not installed
 
+    @classmethod
+    def broad(cls, **kw) -> Engine:
+        """Engine for the broad taxonomy, where organisations, places, dates and times count as
+        personal data too: GLiNER2-PII on both languages with its full label set and every date
+        masked. Settings chosen on development set 9 (bench/eval/broad_variants.py)."""
+        from pii_roundtrip.adapters import fastino
+
+        labels = {lang: fastino.LABELS_BROAD for lang in ("ru", "en-GB")}
+        models = Models(fastino_labels=labels, fastino_threshold=fastino.BROAD_THRESHOLD)
+        return cls(models, mask_dates=True, **kw)
+
     def spans(self, text: str, lang: str, known: list[tuple[str, str]] | None = None) -> list[Span]:
         with self._lock:
             return detect(text, langs.canonical(lang), self.models, known=known, mask_dates=self.mask_dates)
