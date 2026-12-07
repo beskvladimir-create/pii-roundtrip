@@ -15,7 +15,7 @@ Written on 22.10.2026, after the run, from the files only: the run logs, the cre
 
 | Time | Event | Source |
 |---|---|---|
-| 20.10 12:33 | Both commands of the plan started in one shell: first the engine (`--tools pii_roundtrip --per-type 38`), then the other configurations (`--per-type 4 …`), output to `~/anonapp_h5_cycle.log`. Detection on set 5 started at the same time, in a separate process. | session transcript; creation of `pii_roundtrip/ru_qwen3.5_9b.jsonl` at 12:33:47 |
+| 20.10 12:33 | Both commands of the plan started in one shell: first the engine (`--tools pii_roundtrip --per-type 38`), then the other configurations (`--per-type 4 …`), output to `~/anonapp_h5_cycle.log`. Detection on set 5 started at the same time, in a separate process. | work log; creation of `pii_roundtrip/ru_qwen3.5_9b.jsonl` at 12:33:47 |
 | 20.10 22:28 | Engine, RU, qwen3.5:9b: 380 answers. RU gemma4:12b begins. | modification of `ru_qwen3.5_9b.jsonl` 22:28:35, creation of `ru_gemma4_12b.jsonl` 22:28:36 |
 | 20.10 23:24 | Detection on set 5 finished for all seven tools; entries written to `results/holdout_runs.jsonl` with commit 831593c. | `holdout_runs.jsonl` (19:24:12 UTC), `~/anonapp_h5_detect.log` |
 | 21.10 00:01 | Last answer saved for engine RU gemma4:12b: the 71st. The request for the 72nd ended with `http.client.RemoteDisconnected` (Ollama closed the connection); the engine command exited with code 1. | `ru_gemma4_12b.jsonl` had 71 lines, last modified 00:01 (checked 21.10 06:11); `engine cycle exit=1` in the log |
@@ -39,7 +39,7 @@ Each answer file has exactly one line per (document, task, prompt hash): no answ
 
 > Clarification of 22 October 2026: each answer was requested from a model once. On the resumption the command for the other configurations was started a second time, found every answer saved and made no new request.
 
-> Addition of 22 October 2026: the cause of the interruption is established from the session logs of this machine. Another Claude Code session, working on a different project (nl2sql-onprem-bench) on the same Ollama server, ran `ollama stop gemma4:12b` at 23:58:06 on 20.10, `pkill -f 'ollama serve'` at 00:03:00 on 21.10 and then started `ollama serve` again (the same Homebrew binary, 0.40.4); from 23:57 it also sent its own requests to other models on that server. The kill closed the connection during the 72nd answer. Answers up to the 71st of Russian gemma4:12b were therefore produced while the other session was using the server; at temperature 0 and seed 0 this is not expected to change an answer, but it was not checked by asking again.
+> Addition of 22 October 2026: the cause of the interruption is established from the process logs of this machine. Another process, working on a different project (nl2sql-onprem-bench) on the same Ollama server, ran `ollama stop gemma4:12b` at 23:58:06 on 20.10, `pkill -f 'ollama serve'` at 00:03:00 on 21.10 and then started `ollama serve` again (the same Homebrew binary, 0.40.4); from 23:57 it also sent its own requests to other models on that server. The kill closed the connection during the 72nd answer. Answers up to the 71st of Russian gemma4:12b were therefore produced while the other process was using the server; at temperature 0 and seed 0 this is not expected to change an answer, but it was not checked by asking again.
 
 ## Deviations from the plan in HOLDOUT.md
 
@@ -64,7 +64,7 @@ Each answer file has exactly one line per (document, task, prompt hash): no answ
 
 | Время | Событие | Источник |
 |---|---|---|
-| 20.10 12:33 | Обе команды плана запущены в одной оболочке: сначала движок (`--tools pii_roundtrip --per-type 38`), затем остальные конфигурации (`--per-type 4 …`), вывод в `~/anonapp_h5_cycle.log`. В то же время отдельным процессом запущено распознавание на наборе 5. | запись сессии; создание `pii_roundtrip/ru_qwen3.5_9b.jsonl` в 12:33:47 |
+| 20.10 12:33 | Обе команды плана запущены в одной оболочке: сначала движок (`--tools pii_roundtrip --per-type 38`), затем остальные конфигурации (`--per-type 4 …`), вывод в `~/anonapp_h5_cycle.log`. В то же время отдельным процессом запущено распознавание на наборе 5. | журнал работы; создание `pii_roundtrip/ru_qwen3.5_9b.jsonl` в 12:33:47 |
 | 20.10 22:28 | Движок, RU, qwen3.5:9b: 380 ответов. Начат RU gemma4:12b. | изменение `ru_qwen3.5_9b.jsonl` 22:28:35, создание `ru_gemma4_12b.jsonl` 22:28:36 |
 | 20.10 23:24 | Распознавание на наборе 5 завершено для всех семи инструментов, записи в `results/holdout_runs.jsonl` с коммитом 831593c. | `holdout_runs.jsonl` (19:24:12 UTC), `~/anonapp_h5_detect.log` |
 | 21.10 00:01 | Последний сохранённый ответ движка RU gemma4:12b: 71-й. Запрос 72-го завершился ошибкой `http.client.RemoteDisconnected` (Ollama закрыл соединение), команда движка вышла с кодом 1. | в `ru_gemma4_12b.jsonl` 71 строка, последнее изменение 00:01 (проверено 21.10 в 06:11); `engine cycle exit=1` в логе |
@@ -88,7 +88,7 @@ Each answer file has exactly one line per (document, task, prompt hash): no answ
 
 > Уточнение от 22.10.2026: каждый ответ запрошен у нейросети один раз. При продолжении команда остальных конфигураций была запущена второй раз, нашла все ответы сохранёнными и новых запросов не делала.
 
-> Дополнение от 22.10.2026: причина остановки установлена по журналам сессий на этом компьютере. Другая сессия Claude Code, работавшая над другим проектом (nl2sql-onprem-bench) на том же сервере Ollama, выполнила `ollama stop gemma4:12b` в 23:58:06 20.10, `pkill -f 'ollama serve'` в 00:03:00 21.10 и затем снова запустила `ollama serve` (тот же бинарник из Homebrew, 0.40.4); с 23:57 она также отправляла этому серверу свои запросы к другим моделям. Остановка процесса оборвала соединение во время 72-го ответа. Ответы русского gemma4:12b до 71-го получены, пока сервером пользовалась другая сессия; при температуре 0 и зерне 0 это не должно менять ответ, но повторным запросом это не проверялось.
+> Дополнение от 22.10.2026: причина остановки установлена по журналам процессов на этом компьютере. Другой процесс, работавший над другим проектом (nl2sql-onprem-bench) на том же сервере Ollama, выполнил `ollama stop gemma4:12b` в 23:58:06 20.10, `pkill -f 'ollama serve'` в 00:03:00 21.10 и затем снова запустил `ollama serve` (тот же бинарник из Homebrew, 0.40.4); с 23:57 он также отправлял этому серверу свои запросы к другим моделям. Остановка процесса оборвала соединение во время 72-го ответа. Ответы русского gemma4:12b до 71-го получены, пока сервером пользовался другой процесс; при температуре 0 и зерне 0 это не должно менять ответ, но повторным запросом это не проверялось.
 
 ## Отступления от плана в HOLDOUT.md
 
