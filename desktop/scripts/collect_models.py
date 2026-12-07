@@ -13,10 +13,14 @@ from pathlib import Path
 
 from huggingface_hub import snapshot_download
 
-from pii_roundtrip.adapters import gliner, pii_guard
+from pii_roundtrip.adapters import fastino, gliner, pii_guard
 
 OUT = Path(__file__).resolve().parents[1] / "build" / "models" / "hub"
-PINNED = [(pii_guard.NER_MODEL, pii_guard.NER_REVISION), (gliner.MODEL, gliner.REVISION)]
+PINNED = [
+    (pii_guard.NER_MODEL, pii_guard.NER_REVISION),
+    (gliner.MODEL, gliner.REVISION),
+    (fastino.MODEL, fastino.REVISION),
+]
 
 
 def main() -> None:

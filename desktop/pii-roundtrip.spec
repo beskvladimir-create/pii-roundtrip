@@ -14,7 +14,7 @@ for pkg in ("presidio_analyzer", "presidio_anonymizer", "pymorphy3", "pymorphy3_
     datas += d
     binaries += b
     hiddenimports += h
-hiddenimports += ["pii_roundtrip", "pii_roundtrip.adapters.pii_guard", "pii_roundtrip.adapters.gliner"]
+hiddenimports += ["pii_roundtrip", "pii_roundtrip.adapters.pii_guard", "pii_roundtrip.adapters.gliner", "pii_roundtrip.adapters.fastino"]
 
 a = Analysis(
     ["pii_roundtrip_desktop/__main__.py"],

@@ -63,7 +63,7 @@ PYTHONPATH=.. uv run pyinstaller -y pii-roundtrip.spec  # dist/pii-roundtrip.app
 ./dist/pii-roundtrip.app/Contents/MacOS/pii-roundtrip --uitest uitest   # проходит окно, снимки в uitest/
 scripts/sign_mac.sh                                     # Developer ID signature, hardened runtime
 scripts/notarize.sh dist/pii-roundtrip.app              # Apple notarisation, ticket stapled
-bash scripts/make_dmg.sh 1.0.0                          # dist/pii-roundtrip-1.0.0.dmg, signed and notarised
+bash scripts/make_dmg.sh 1.2.0                          # dist/pii-roundtrip-1.2.0.dmg, signed and notarised
 ```
 
 На Windows те же шаги собирают `dist\pii-roundtrip\pii-roundtrip.exe`, а `iscc /DVersion=0.5.3 scripts\windows.iss` делает установщик. Сценарий `.github/workflows/windows.yml` делает это на машине Windows у GitHub, запускает `--selftest` и `--uitest` у установленной программы и прикладывает установщик к выпуску.

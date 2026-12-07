@@ -63,7 +63,7 @@ PYTHONPATH=.. uv run pyinstaller -y pii-roundtrip.spec  # dist/pii-roundtrip.app
 ./dist/pii-roundtrip.app/Contents/MacOS/pii-roundtrip --uitest uitest   # drives the window, screenshots in uitest/
 scripts/sign_mac.sh                                     # Developer ID signature, hardened runtime
 scripts/notarize.sh dist/pii-roundtrip.app              # Apple notarisation, ticket stapled
-bash scripts/make_dmg.sh 1.0.0                          # dist/pii-roundtrip-1.0.0.dmg, signed and notarised
+bash scripts/make_dmg.sh 1.2.0                          # dist/pii-roundtrip-1.2.0.dmg, signed and notarised
 ```
 
 On Windows the same steps build `dist\pii-roundtrip\pii-roundtrip.exe`, and `iscc /DVersion=0.5.3 scripts\windows.iss` makes the installer. The workflow `.github/workflows/windows.yml` does this on a Windows machine on GitHub, runs `--selftest` and `--uitest` on the installed program, and attaches the installer to a release.

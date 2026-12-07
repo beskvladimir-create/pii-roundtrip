@@ -29,12 +29,23 @@ class AppEngine:
                 return
             detectors = []
             for name, probe in (("pii_guard", ("Иван Петров", "ru")), ("gliner", ("John Smith", "en-GB"))):
-                models = Models(use_pii_guard=name == "pii_guard", use_gliner=name == "gliner", offline=True)
+                models = Models(
+                    use_pii_guard=name == "pii_guard", use_gliner=name == "gliner", use_fastino=False, offline=True
+                )
                 try:
                     models.detect(*probe)  # loads the model once
                     detectors += models.detectors
                 except ModelsNotAvailableError:
                     pass
+            # GLiNER2-PII (English documents) separately: without it the other models still run
+            try:
+                from pii_roundtrip.adapters.fastino import FastinoDetector
+
+                fastino = FastinoDetector(offline=True)
+                fastino.detect("John Smith", "en-GB")
+                detectors.append(fastino)
+            except (ImportError, ModelsNotAvailableError):
+                pass
             self.rules_only = not detectors
             models = Models(use_pii_guard=False, use_gliner=False, offline=True)
             models._detectors = detectors

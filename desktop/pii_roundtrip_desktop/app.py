@@ -1292,9 +1292,17 @@ def selftest() -> int:
     text = "Договор между Ивановым Петром Сергеевичем, СНИЛС 112-233-445 95, и Сидоровой Анной."
     clean, session = eng.anonymize(text, "ru", None)
     restored = eng.deanonymize("Уважаемый [PERSON_1], договор с [PERSON_2] продлён. СНИЛС [SNILS_1].", session)
-    ok = not eng.rules_only and "Иванов" not in clean and "112-233" not in clean and "Сидоровой Анной" in restored
+    assert eng._engine is not None
+    loaded = sorted(d.name for d in eng._engine.models.detectors)
+    ok = (
+        loaded == ["fastino", "gliner", "pii_guard"]
+        and "Иванов" not in clean
+        and "112-233" not in clean
+        and "Сидоровой Анной" in restored
+    )
     report = (
         f"models: {os.environ.get('HF_HUB_CACHE', 'system cache')}\nrules only: {eng.rules_only}\n"
+        f"detectors: {', '.join(loaded)}\n"
         f"clean: {clean}\nrestored: {restored}\nSELFTEST {'OK' if ok else 'FAILED'}\n"
     )
     if sys.stdout is not None:
