@@ -1,0 +1,40 @@
+name: Installer to Hugging Face
+
+# Copies the Windows installer kept as an artifact by a "Windows app" run to the Hugging Face
+# repository besktech/pii-roundtrip-app (release assets on GitHub are limited to 2 GB).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID of the Windows app run"
+        required: true
+      release:
+        description: "Release tag, for example v1.2.0"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer-${{ inputs.release }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: sha256sum pii-roundtrip-windows-setup.exe
+      - run: pip install -q "huggingface_hub>=0.30"
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TAG: ${{ inputs.release }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.upload_file(path_or_fileobj="pii-roundtrip-windows-setup.exe", path_in_repo="pii-roundtrip-windows-setup.exe",
+                          repo_id="besktech/pii-roundtrip-app", commit_message=f"pii-roundtrip-windows-setup.exe {os.environ['TAG']}")
+          PY

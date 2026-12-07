@@ -43,7 +43,7 @@ EXTERNAL = {
     "ru": ["hivetrace_pii_bench", "redmadrobot_pii_benchmark"],
     "uk": ["nemotron_uk", "nemotron_uk_ids"],
 }
-DOWNLOAD_MAC = "https://github.com/beskvladimir-create/pii-roundtrip/releases/latest/download/pii-roundtrip-mac.dmg"
+DOWNLOAD_MAC = "https://huggingface.co/besktech/pii-roundtrip-app/resolve/main/pii-roundtrip-mac.dmg"
 HOLDOUT = {"ru": "holdout7_ru", "uk": "holdout7_uk"}
 HOLDOUT_NO = 7  # the number of the held-out set in the text
 CYCLE_SET = "holdout7"  # the engine's round trip on that set
