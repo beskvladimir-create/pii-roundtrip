@@ -1,16 +1,16 @@
 name: Windows app
 
 # Builds the Windows installer of the desktop app on a Windows machine, checks that the built
-# program cleans and restores a document offline, and attaches the installer to a release.
+# program cleans and restores a document offline, and keeps the installer as an artifact.
 on:
   workflow_dispatch:
     inputs:
       release:
-        description: "Release tag to attach the installer to (created as a pre-release if missing)"
+        description: "Release tag the installer is built for"
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -63,14 +63,12 @@ jobs:
           name: windows-uitest
           path: desktop/uitest
           if-no-files-found: ignore
-      - name: Attach to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release }}
-        run: |
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "pii-roundtrip $TAG" --notes "Windows build, not yet tested on a real Windows computer."
-          gh release upload "$TAG" dist/pii-roundtrip-windows-setup.exe --clobber
-          sum=$(sha256sum dist/pii-roundtrip-windows-setup.exe | cut -d' ' -f1)
-          gh release view "$TAG" --json body -q .body > notes.md
-          printf '\nSHA-256 of pii-roundtrip-windows-setup.exe: `%s` (check on Windows: `Get-FileHash .\\pii-roundtrip-windows-setup.exe -Algorithm SHA256`)\n' "$sum" >> notes.md
-          gh release edit "$TAG" --notes-file notes.md
+      # GitHub release assets are limited to 2 GB and the installer with three models is larger:
+      # it is kept as an artifact and published on Hugging Face (besktech/pii-roundtrip-app)
+      - name: Installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer-${{ inputs.release }}
+          path: desktop/dist/pii-roundtrip-windows-setup.exe
+          compression-level: 0
+          retention-days: 14
