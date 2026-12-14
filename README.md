@@ -82,11 +82,11 @@ American English (held-out set 8, version 1.3.0, outside the paper; 1,002 docume
 | **pii-roundtrip** | 100.0% [99.6; 100.0] met | 99.4% [99.2; 99.6] met | 0.1% [0.0; 0.6] met |
 | OpenAI privacy-filter | 99.6% [99.4; 99.9] | 82.7% [81.7; 83.7] | 48.8% [45.7; 51.9] |
 | GLiNER Guard Omni | 87.2% [86.2; 88.3] | 92.4% [91.7; 93.1] | 35.0% [32.1; 38.0] |
-| Presidio | 72.5% [71.0; 73.9] | 62.5% [61.7; 63.4] | 98.2% [97.2; 98.9] |
+| Presidio | 89.3% [88.0; 90.5] | 62.6% [61.8; 63.4] | 30.0% [27.3; 33.0] |
 | Prompt Anonymizer | 18.6% [17.2; 20.0] | 55.6% [54.7; 56.5] | 99.6% [99.0; 99.8] |
 | Regular expressions with checksums | 13.0% [11.8; 14.2] | 0.0% [0.0; 0.0] | 100.0% [99.6; 100.00] |
 
-Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: 82.7% of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set.
+Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: 82.7% of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set. Presidio runs here with its own defaults (threshold 0, all its phone regions), chosen on the US development set; the first run with the British configuration (phone region GB only) gave 98.2% of documents with a leak, see the note in HOLDOUT.en.md.
 
 ## Desktop app for macOS and Windows
 

@@ -36143,15 +36143,15 @@
    "per_type": {
     "ADDRESS": {
      "n": 1837,
-     "recall_masked": 0.027762656505171474,
+     "recall_masked": 0.02939575394665215,
      "recall_masked_ci": [
-      0.021178490835517327,
-      0.03631781954773346
+      0.022599260002005152,
+      0.038156429134963504
      ],
      "recall_exact": 0.0,
      "recall_partial": 0.658138268916712,
-     "precision_partial": 0.8383942357179619,
-     "pred": 1943,
+     "precision_partial": 0.8396907216494846,
+     "pred": 1940,
      "misses": [
       [
        "us-employment-000",
@@ -36237,97 +36237,16 @@
     },
     "BANK_ACCOUNT_US": {
      "n": 1002,
-     "recall_masked": 0.5838323353293413,
+     "recall_masked": 1.0,
      "recall_masked_ci": [
-      0.5530476942390959,
-      0.6139766165470159
+      0.9961807107600241,
+      0.9999999999999999
      ],
      "recall_exact": 0.0,
      "recall_partial": 0.0,
      "precision_partial": null,
      "pred": 0,
-     "misses": [
-      [
-       "us-employment-000",
-       "252559037"
-      ],
-      [
-       "us-employment-001",
-       "659259312"
-      ],
-      [
-       "us-employment-002",
-       "327471901"
-      ],
-      [
-       "us-employment-003",
-       "091390868"
-      ],
-      [
-       "us-employment-004",
-       "257876362"
-      ],
-      [
-       "us-employment-005",
-       "065305407"
-      ],
-      [
-       "us-employment-006",
-       "662706221"
-      ],
-      [
-       "us-employment-007",
-       "126076109"
-      ],
-      [
-       "us-employment-008",
-       "035203526"
-      ],
-      [
-       "us-employment-009",
-       "713716885"
-      ],
-      [
-       "us-employment-010",
-       "248439336"
-      ],
-      [
-       "us-employment-011",
-       "229302657"
-      ],
-      [
-       "us-employment-012",
-       "241157288"
-      ],
-      [
-       "us-employment-013",
-       "100488823"
-      ],
-      [
-       "us-employment-014",
-       "028554130"
-      ],
-      [
-       "us-employment-015",
-       "649910823"
-      ],
-      [
-       "us-employment-016",
-       "622045223"
-      ],
-      [
-       "us-employment-017",
-       "708630620"
-      ],
-      [
-       "us-employment-018",
-       "036934645"
-      ],
-      [
-       "us-employment-019",
-       "667034956"
-      ]
-     ]
+     "misses": []
     },
     "CARD": {
      "n": 167,
@@ -36349,7 +36268,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 2990,
+     "pred": 2950,
      "misses": []
     },
     "DATE_OF_BIRTH": {
@@ -36372,10 +36291,10 @@
     },
     "DL_US": {
      "n": 501,
-     "recall_masked": 0.40718562874251496,
+     "recall_masked": 0.42714570858283435,
      "recall_masked_ci": [
-      0.3650278663734525,
-      0.4507559359122544
+      0.384545757012551,
+      0.4708544318783803
      ],
      "recall_exact": 0.0,
      "recall_partial": 0.0,
@@ -36507,7 +36426,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 83,
+     "pred": 76,
      "misses": []
     },
     "ORG": {
@@ -36700,191 +36619,110 @@
     },
     "PHONE": {
      "n": 1503,
-     "recall_masked": 0.07451763140385895,
+     "recall_masked": 0.9075182967398536,
      "recall_masked_ci": [
-      0.062298310644502086,
-      0.08890643443288362
+      0.8918147429872133,
+      0.9211439648159162
      ],
-     "recall_exact": 0.029940119760479042,
-     "recall_partial": 0.029940119760479042,
-     "precision_partial": 0.9375,
-     "pred": 48,
+     "recall_exact": 0.8622754491017964,
+     "recall_partial": 0.8629407850964738,
+     "precision_partial": 0.8572372769332453,
+     "pred": 1513,
      "misses": [
-      [
-       "us-employment-000",
-       "834-515-9940"
-      ],
-      [
-       "us-employment-000",
-       "233-357-3523"
-      ],
-      [
-       "us-employment-001",
-       "(954) 744-3505"
-      ],
-      [
-       "us-employment-001",
-       "(857) 773-0140"
-      ],
-      [
-       "us-employment-002",
-       "887-810-7351"
-      ],
       [
        "us-employment-002",
        "397-823-3181"
       ],
       [
-       "us-employment-003",
-       "471-326-9629"
+       "us-employment-013",
+       "(264) 900-3898"
       ],
       [
-       "us-employment-003",
-       "465-241-5774"
+       "us-employment-021",
+       "(394) 847-2794"
       ],
       [
-       "us-employment-004",
-       "315-935-0474"
+       "us-employment-037",
+       "+1 896 654 8942"
       ],
       [
-       "us-employment-004",
-       "522-560-6824"
+       "us-employment-039",
+       "397-694-1507"
       ],
       [
-       "us-employment-005",
-       "626-479-1196"
+       "us-employment-047",
+       "558-539-1129"
       ],
       [
-       "us-employment-005",
-       "(683) 858-8814"
+       "us-employment-055",
+       "259-402-8275"
       ],
       [
-       "us-employment-006",
-       "(728) 938-4033"
+       "us-employment-060",
+       "(395) 310-6358"
       ],
       [
-       "us-employment-006",
-       "800.401.8141"
+       "us-employment-069",
+       "(238) 995-3992"
       ],
       [
-       "us-employment-007",
-       "(577) 669-0986"
+       "us-employment-078",
+       "597-778-4438"
       ],
       [
-       "us-employment-007",
-       "(969) 484-0366"
+       "us-employment-078",
+       "1-768-397-2009"
       ],
       [
-       "us-employment-008",
-       "(785) 393-6572"
+       "us-employment-082",
+       "(399) 797-6054"
       ],
       [
-       "us-employment-008",
-       "993-507-2617"
+       "us-employment-089",
+       "379-213-8896"
       ],
       [
-       "us-employment-009",
-       "(877) 449-2259"
+       "us-employment-096",
+       "420-987-0747"
       ],
       [
-       "us-employment-009",
-       "(702) 204-6792"
+       "us-employment-105",
+       "(393) 486-8251"
+      ],
+      [
+       "us-employment-105",
+       "+1 465 450 1363"
+      ],
+      [
+       "us-employment-109",
+       "(558) 457-4822"
+      ],
+      [
+       "us-employment-118",
+       "238-896-2088"
+      ],
+      [
+       "us-employment-119",
+       "560-236-0793"
+      ],
+      [
+       "us-employment-124",
+       "200-755-3897"
       ]
      ]
     },
     "SSN": {
      "n": 757,
-     "recall_masked": 0.9709379128137384,
+     "recall_masked": 1.0,
      "recall_masked_ci": [
-      0.956389282919567,
-      0.9807308745481633
+      0.9949508544222607,
+      1.0
      ],
      "recall_exact": 0.0,
      "recall_partial": 0.0,
      "precision_partial": null,
      "pred": 0,
-     "misses": [
-      [
-       "us-employment-006",
-       "402905882"
-      ],
-      [
-       "us-employment-017",
-       "282332117"
-      ],
-      [
-       "us-employment-044",
-       "272908778"
-      ],
-      [
-       "us-employment-050",
-       "363323532"
-      ],
-      [
-       "us-employment-061",
-       "764226980"
-      ],
-      [
-       "us-employment-077",
-       "776328665"
-      ],
-      [
-       "us-employment-127",
-       "786403340"
-      ],
-      [
-       "us-intake-029",
-       "693521123"
-      ],
-      [
-       "us-intake-054",
-       "788409142"
-      ],
-      [
-       "us-intake-058",
-       "761538207"
-      ],
-      [
-       "us-intake-084",
-       "141900773"
-      ],
-      [
-       "us-intake-090",
-       "112936368"
-      ],
-      [
-       "us-intake-130",
-       "603720977"
-      ],
-      [
-       "us-intake-137",
-       "336690754"
-      ],
-      [
-       "us-deposit-066",
-       "791251752"
-      ],
-      [
-       "us-deposit-089",
-       "069770356"
-      ],
-      [
-       "us-deposit-103",
-       "710490253"
-      ],
-      [
-       "us-deposit-116",
-       "054873048"
-      ],
-      [
-       "us-deposit-126",
-       "272726328"
-      ],
-      [
-       "us-deposit-128",
-       "671720760"
-      ]
-     ]
+     "misses": []
     },
     "US_BANK_NUMBER": {
      "n": 0,
@@ -36893,7 +36731,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 433,
+     "pred": 452,
      "misses": []
     },
     "US_DRIVER_LICENSE": {
@@ -36903,7 +36741,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 705,
+     "pred": 696,
      "misses": []
     },
     "US_ITIN": {
@@ -36913,7 +36751,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 111,
+     "pred": 114,
      "misses": []
     },
     "US_PASSPORT": {
@@ -36923,7 +36761,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 3,
+     "pred": 127,
      "misses": []
     },
     "US_SSN": {
@@ -36933,200 +36771,222 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 709,
+     "pred": 930,
      "misses": []
     }
    },
    "structured": {
     "n": 2672,
-    "recall": 0.7245508982035929,
+    "recall": 0.8925898203592815,
     "ci": [
-     0.7072984105246973,
-     0.7411586281879081
+     0.8802805961686034,
+     0.9037717931806016
     ]
    },
    "names": {
     "n": 5845,
-    "recall": 0.625491873396065,
+    "recall": 0.6260051325919589,
     "ci": [
-     0.6130051506773039,
-     0.6378137465210748
+     0.613521488492011,
+     0.638323252866688
     ]
    },
-   "precision_any": 0.7743848017340303,
+   "precision_any": 0.7971819691849475,
    "precision_any_ci": [
-    0.7677767982663811,
-    0.780858440982943
+    0.7911523308815253,
+    0.8030808550851846
    ],
-   "masked_fragments": 15686,
-   "masked_fragments_ok": 12147,
-   "precision_chars": 0.8062344495529538,
-   "leak_rate": 0.9820359281437125,
+   "masked_fragments": 17459,
+   "masked_fragments_ok": 13918,
+   "precision_chars": 0.8280463034826692,
+   "leak_rate": 0.3003992015968064,
    "leak_ci": [
-    0.9717825882288574,
-    0.9886071987912856
+    0.27282002546487516,
+    0.3295030440920014
    ],
    "docs": 1002,
    "leak_examples": [
     [
      "us-employment-000",
      [
-      "834-515-9940",
-      "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815",
-      "233-357-3523"
+      "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
      ]
     ],
     [
      "us-employment-001",
      [
-      "(954) 744-3505",
-      "(857) 773-0140",
       "42 465 027"
      ]
     ],
     [
      "us-employment-002",
      [
-      "887-810-7351",
       "KING, Timothy",
-      "397-823-3181"
+      "397-823-3181",
+      "Timothy King"
      ]
     ],
     [
      "us-employment-003",
      [
-      "471-326-9629",
-      "465-241-5774",
       "Q 315 404 755 203"
      ]
     ],
     [
      "us-employment-004",
      [
-      "315-935-0474",
-      "522-560-6824",
       "40 438 819"
-     ]
-    ],
-    [
-     "us-employment-005",
-     [
-      "626-479-1196",
-      "(683) 858-8814",
-      "065305407"
-     ]
-    ],
-    [
-     "us-employment-006",
-     [
-      "(728) 938-4033",
-      "402905882",
-      "800.401.8141"
-     ]
-    ],
-    [
-     "us-employment-007",
-     [
-      "(577) 669-0986",
-      "(969) 484-0366",
-      "126076109"
      ]
     ],
     [
      "us-employment-008",
      [
-      "(785) 393-6572",
-      "993-507-2617",
       "95 780 349"
      ]
     ],
     [
      "us-employment-009",
      [
-      "(877) 449-2259",
-      "(702) 204-6792",
       "523 312 865"
-     ]
-    ],
-    [
-     "us-employment-010",
-     [
-      "(892) 730-0806",
-      "248439336"
-     ]
-    ],
-    [
-     "us-employment-011",
-     [
-      "494-608-8457",
-      "1-697-794-0169",
-      "229302657"
      ]
     ],
     [
      "us-employment-012",
      [
-      "666-697-5357",
-      "647-943-0064",
       "23 932 497"
      ]
     ],
     [
      "us-employment-013",
      [
-      "(264) 900-3898",
-      "100488823"
-     ]
-    ],
-    [
-     "us-employment-014",
-     [
-      "(901) 960-2189",
-      "(819) 228-4864",
-      "028554130"
-     ]
-    ],
-    [
-     "us-employment-015",
-     [
-      "217-428-9600",
-      "882-722-9790",
-      "649910823"
-     ]
-    ],
-    [
-     "us-employment-016",
-     [
-      "(876) 422-1201",
-      "525.738.4428",
-      "622045223"
-     ]
-    ],
-    [
-     "us-employment-017",
-     [
-      "674-221-5050",
-      "282332117",
-      "834-463-9829"
-     ]
-    ],
-    [
-     "us-employment-018",
-     [
-      "860-228-0795",
-      "(353) 586-3058",
-      "036934645"
+      "(264) 900-3898"
      ]
     ],
     [
      "us-employment-019",
      [
-      "(542) 402-9729",
-      "741-245-6010",
       "99 804 595"
      ]
+    ],
+    [
+     "us-employment-021",
+     [
+      "(394) 847-2794",
+      "67 620 428"
+     ]
+    ],
+    [
+     "us-employment-022",
+     [
+      "28 729 840"
+     ]
+    ],
+    [
+     "us-employment-023",
+     [
+      "61436 Arias Ways, Unit 166\nWest Kristen, CA 44328"
+     ]
+    ],
+    [
+     "us-employment-024",
+     [
+      "871 625 398"
+     ]
+    ],
+    [
+     "us-employment-032",
+     [
+      "00463 Suarez Fields, West Pamelaville, NY 95645",
+      "017 954 919"
+     ]
+    ],
+    [
+     "us-employment-033",
+     [
+      "B 269 738 339 589"
+     ]
+    ],
+    [
+     "us-employment-037",
+     [
+      "+1 896 654 8942",
+      "99 247 191"
+     ]
+    ],
+    [
+     "us-employment-038",
+     [
+      "H 205 660 879 065"
+     ]
+    ],
+    [
+     "us-employment-039",
+     [
+      "397-694-1507"
+     ]
+    ],
+    [
+     "us-employment-040",
+     [
+      "29 279 517"
+     ]
     ]
-   ]
+   ],
+   "config": {
+    "version": "2.2.364",
+    "score_threshold": 0.0,
+    "nlp": {
+     "nlp_engine_name": "spacy",
+     "models": [
+      {
+       "lang_code": "ru",
+       "model_name": "ru_core_news_lg"
+      },
+      {
+       "lang_code": "en",
+       "model_name": "en_core_web_lg"
+      }
+     ],
+     "ner_model_configuration": {
+      "model_to_presidio_entity_mapping": {
+       "PER": "PERSON",
+       "PERSON": "PERSON",
+       "LOC": "LOCATION",
+       "GPE": "LOCATION",
+       "FAC": "LOCATION",
+       "ORG": "ORGANIZATION",
+       "DATE": "DATE_TIME"
+      },
+      "low_confidence_score_multiplier": 0.4,
+      "low_score_entity_names": [],
+      "labels_to_ignore": []
+     }
+    },
+    "ru_custom": [
+     "PASSPORT_RU",
+     "SNILS (checksum)",
+     "INN (checksum)",
+     "BANK_ACCOUNT_RU",
+     "CARD Mir 2200-2204 (Luhn)",
+     "DATE"
+    ],
+    "uk_added": [
+     "UK_NINO",
+     "UK_POSTCODE",
+     "UK_PASSPORT",
+     "UK_DRIVING_LICENCE"
+    ],
+    "uk_phone_regions": [
+     "US",
+     "GB",
+     "DE",
+     "FE",
+     "IL",
+     "IN",
+     "CA",
+     "BR"
+    ]
+   }
   }
  },
  "pii_guard": {

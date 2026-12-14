@@ -48,3 +48,7 @@
 {"set": "holdout8", "tool": "privacy_filter", "commit": "c17177371168a22cbf59e69a73b447dcc73b5918", "time": "2026-12-14T15:58:50+00:00"}
 {"set": "holdout8", "tool": "prompt_anonymizer", "commit": "c17177371168a22cbf59e69a73b447dcc73b5918", "time": "2026-12-14T15:58:50+00:00"}
 {"set": "holdout8", "tool": "pii_roundtrip", "commit": "c17177371168a22cbf59e69a73b447dcc73b5918", "time": "2026-12-14T15:58:50+00:00"}
+{"set": "holdout8", "tool": "presidio", "commit": "7ba5a208dbf0a1ffb33268d629da9a04a23bd79b", "time": "2026-12-14T17:50:20+00:00", "rerun_reason": "Presidio looked for phone numbers with region GB only; for American documents region US added (PresidioUSRunner). pii-roundtrip, the tool under test, was not rerun."}
+{"set": "holdout8", "tool": "presidio", "commit": "415a645ac961d1ca494f56dd8ff0aeb964e2b52e", "time": "2026-12-14T17:52:50+00:00", "rerun_reason": "Second rerun: for American documents Presidio's own defaults (threshold 0, all its phone regions, GB in place of UK), chosen on the dev set us_dev. The first rerun (region US, threshold 0.3) gave 79.3% of documents with a leak. pii-roundtrip was not rerun."}
+{"set": "holdout8", "tool": "presidio", "rescore": true, "commit": "27ca2b943e48c6c80d7c628a4cf093e7773099fa", "time": "2026-12-14T17:56:34+00:00"}
+{"set": "holdout8", "tool": "presidio", "rescore": true, "commit": "29d95fe838ae4b3ce2fe18713826538a74864a23", "time": "2026-12-14T17:56:52+00:00"}

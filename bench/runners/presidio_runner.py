@@ -5,6 +5,8 @@ settlement account (Presidio has no Russian recognizers), built-in
 email, card, IBAN, phone with language ru.
 UK: spaCy en_core_web_lg + built-in UK_NHS, UK_NINO, IBAN, card, email,
 phone with supported_regions=["GB"] (works around the bug with region "UK").
+US (held-out set 8, PresidioUSRunner): Presidio's own defaults for the threshold (0) and
+the phone regions (with GB in place of "UK"), chosen on the US dev set data/us_dev.
 The confidence threshold is low: recall matters more than precision.
 """
 
@@ -120,6 +122,8 @@ def ru_recognizers() -> list:
 
 class PresidioRunner(Runner):
     name = "presidio"
+    phone_regions: tuple[str, ...] = ("GB",)
+    score_threshold: float = SCORE_THRESHOLD
 
     def __init__(self):
         nlp = NlpEngineProvider(nlp_configuration=NLP_CONFIG).create_engine()
@@ -127,7 +131,7 @@ class PresidioRunner(Runner):
         registry.load_predefined_recognizers(languages=["en"], nlp_engine=nlp)
         # phone: region GB instead of the erroneous "UK"
         registry.remove_recognizer("PhoneRecognizer")
-        registry.add_recognizer(PhoneRecognizer(supported_language="en", supported_regions=["GB"]))
+        registry.add_recognizer(PhoneRecognizer(supported_language="en", supported_regions=list(self.phone_regions)))
         # UK recognizers that are not in the default set
         for cls in (UkNinoRecognizer, UkPostcodeRecognizer, UkPassportRecognizer, UkDrivingLicenceRecognizer):
             loaded = {type(r) for r in registry.recognizers}
@@ -145,7 +149,7 @@ class PresidioRunner(Runner):
     def config(self) -> dict:
         return {
             "version": importlib.metadata.version("presidio-analyzer"),
-            "score_threshold": SCORE_THRESHOLD,
+            "score_threshold": self.score_threshold,
             "nlp": NLP_CONFIG,
             "ru_custom": [
                 "PASSPORT_RU",
@@ -156,11 +160,18 @@ class PresidioRunner(Runner):
                 "DATE",
             ],
             "uk_added": ["UK_NINO", "UK_POSTCODE", "UK_PASSPORT", "UK_DRIVING_LICENCE"],
-            "uk_phone_regions": ["GB"],
+            "uk_phone_regions": list(self.phone_regions),
         }
 
     def detect(self, text: str, lang: str) -> list[Span]:
         language = "ru" if lang == "ru" else "en"
-        res = self.engine.analyze(text=text, language=language, score_threshold=SCORE_THRESHOLD)
+        res = self.engine.analyze(text=text, language=language, score_threshold=self.score_threshold)
         spans = [Span(TYPE_MAP.get(r.entity_type, r.entity_type), r.start, r.end) for r in res]
         return resolve_overlaps(spans)
+
+
+class PresidioUSRunner(PresidioRunner):
+    """For American documents: Presidio's default threshold and phone regions."""
+
+    phone_regions = ("US", "GB", "DE", "FE", "IL", "IN", "CA", "BR")
+    score_threshold = 0.0

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import re
@@ -44,6 +45,8 @@ SETS = {
 # file language -> language given to the tools and to the scoring
 LANGS = {"holdout8": {"us": "uk"}}
 DEFAULT_LANGS = {"ru": "ru", "uk": "uk"}
+# tool configuration for a set's formats (results stay under the tool's name)
+TOOL_CLASSES = {"holdout8": {"presidio": "bench.runners.presidio_runner:PresidioUSRunner"}}
 
 
 def set_langs(name: str) -> dict[str, str]:
@@ -61,8 +64,33 @@ def set_langs(name: str) -> dict[str, str]:
 def register(name: str, folder: str) -> list[str]:
     """Adds the set's files to run.DATASETS; returns the dataset names."""
     langs = set_langs(name)
+    run.TOOLS.update(TOOL_CLASSES.get(name, {}))
     run.DATASETS.update({f"{name}_{f}": (str(ROOT / folder / f"{f}.jsonl"), t) for f, t in langs.items()})
     return [f"{name}_{f}" for f in langs]
+
+
+def run_tools(name: str, argv: list[str]) -> None:
+    """run.main(); a set-specific tool configuration is kept with the set, not as the tool's _config."""
+    summary = ROOT / "results/metrics.json"
+    before = json.loads(summary.read_text()) if summary.exists() else {}
+    sys.argv = argv
+    run.main()
+    special = TOOL_CLASSES.get(name, {})
+    if not special:
+        return
+    after = json.loads(summary.read_text())
+    for tool, target in special.items():
+        if tool not in after:
+            continue
+        mod, cls = target.split(":")
+        # config() reads class attributes only, so the model is not loaded for it
+        cfg = object.__new__(getattr(importlib.import_module(mod), cls)).config()
+        for ds in after[tool]:
+            if ds.startswith(f"{name}_"):
+                after[tool][ds]["config"] = cfg
+        if "_config" in before.get(tool, {}):
+            after[tool]["_config"] = before[tool]["_config"]
+    summary.write_text(json.dumps(after, ensure_ascii=False, indent=1))
 
 
 def check_hashes(folder: str) -> None:
@@ -104,8 +132,7 @@ def rescore(name: str, folder: str, tools: list[str]) -> None:
                 sys.exit(
                     f"{t} / {name}_{f}: {len(missing)} predictions of the current version are missing; rescoring is not possible"
                 )
-    sys.argv = [sys.argv[0], "--tools", ",".join(tools), "--datasets", ",".join(register(name, folder))]
-    run.main()
+    run_tools(name, [sys.argv[0], "--tools", ",".join(tools), "--datasets", ",".join(register(name, folder))])
     stamp = datetime.now(UTC).isoformat(timespec="seconds")
     with LOG.open("a", encoding="utf-8") as f:
         for t in tools:
@@ -139,8 +166,7 @@ def main() -> None:
     commit, dirty = _git("rev-parse", "HEAD"), bool(_git("status", "--porcelain", "--untracked-files=no"))
     if dirty:
         sys.exit("The working tree is not committed: a run on a held-out set is made only from a clean commit.")
-    sys.argv = [sys.argv[0], "--tools", args.tools, "--datasets", ",".join(register(name, folder)), *rest]
-    run.main()
+    run_tools(name, [sys.argv[0], "--tools", args.tools, "--datasets", ",".join(register(name, folder)), *rest])
     LOG.parent.mkdir(exist_ok=True)
     stamp = datetime.now(UTC).isoformat(timespec="seconds")
     with LOG.open("a", encoding="utf-8") as f:
