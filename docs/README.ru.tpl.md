@@ -93,7 +93,7 @@ uv run pii-roundtrip download-models          # один раз, нужна се
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # один раз, нужна сеть
 # полная установка с русским модулем через pip, без клонирования, на конкретном выпуске:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.2.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.0"
 pii-roundtrip download-models
 ```
 

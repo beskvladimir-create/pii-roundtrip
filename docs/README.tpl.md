@@ -91,7 +91,7 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.2.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.0"
 pii-roundtrip download-models
 ```
 
