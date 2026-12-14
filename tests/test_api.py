@@ -16,8 +16,19 @@ def test_language_codes():
     assert canonical("ru") == "ru" and canonical("en-GB") == "en-GB" and canonical("en") == "en-GB"
     with pytest.warns(DeprecationWarning, match="Ukrainian"):
         assert canonical("uk") == "en-GB"
-    with pytest.raises(UnsupportedLanguageError):
-        canonical("de")
+    for code in ("en-US", "en_us", "EN-us", "us", "american", "en-AU", "en-IE"):
+        assert canonical(code) == "en-GB", code
+    for bad in ("de", "en-", "eng-US", ""):
+        with pytest.raises(UnsupportedLanguageError):
+            canonical(bad)
+
+
+def test_american_document_end_to_end():
+    eng = Engine(Models(use_pii_guard=False, use_gliner=False))
+    text = "SSN 123-45-6789, call (415) 555-0132."
+    masked, s = eng.anonymize(text, "en-US")
+    assert "123-45-6789" not in masked and "555-0132" not in masked
+    assert eng.deanonymize(masked, s) == text
 
 
 def test_session_round_trip_and_format_version():

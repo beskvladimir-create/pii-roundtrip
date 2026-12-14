@@ -176,3 +176,32 @@ Set 7 is the last held-out set for this paper. Its result is published whatever 
 > Added after the push, before the first run: the public pre-registration commit 13c42b8 was pushed to GitHub on 23 October 2026 at 12:01:01 UTC (16:01:01 +04). Its `pii_roundtrip` and `bench` trees are the ones given above.
 
 > Added on 25 October 2026, after the run: set 7 was analysed by hand and version 0.5.1 was written after it, so set 7 is now development data. The verdicts of version 0.5 on set 7 are unchanged.
+
+## Set 8 (American English, version 1.3.0, outside the paper)
+
+Set 8 checks the American formats of release 1.3.0. It is not part of the paper: the stopping rule of set 7 stays in force for the paper, and this set adds no new cycle to it. Its result is published whatever it is.
+
+Generated on 14 December 2026 by the US generator `bench/generator/us.py` with a new seed: six document types (employee onboarding form, new patient intake, residential lease, direct deposit authorization, insurance claim, tax engagement letter), 167 documents of each, 1,002 in all; 386 of them (38.5%) with noise. The US rules (SSN, ITIN, ABA routing and account numbers, NANP phones, USPS addresses, passport and driver's licence numbers in context) were developed from version 1.1 on the development set `data/us_dev` (seed 20261206, 300 documents) made by the same generator. Set 8 therefore checks new values and new combinations in the same document templates, not new templates. No tool has been run on it. Regenerating with this command gives the same hash (checked); the development set also regenerates byte for byte with the fixed date 6 December 2026.
+
+```bash
+uv run python -m bench.generator.us --seed 20261214 --per-type 167 --now 2026-12-14 --out data/holdout8
+```
+
+| File | SHA-256 |
+|---|---|
+| data/holdout8/us.jsonl | `f8b7d0ff8dc6453453d9dfbb443bf3df20c4abe273c72b6fcaebf132811b6ab2` |
+
+Code under test: engine 1.3.0, private commit 5a7c0e7. Git tree hashes (`git rev-parse <commit>:pii_roundtrip` and `:bench`): `pii_roundtrip` 05f94864bdd5f4d7056ec01defd0285f9a8cb7f3, `bench` 4aae41c22641b7ce657affba8be37dc4102ab355. The run uses the commit that records this section; these trees are the same in it. The public pre-registration commit and the push time are added below after the push.
+
+### Rules fixed before the run
+
+- The tools receive the documents as English (the benchmark code "uk"); the engine runs as `Engine()` with default settings, the same as for sets 1 to 7.
+- Thresholds: identifiers (SSN, ITIN, bank account and routing number, driver's licence, payment card) at least 99%; names, addresses and organisations at least 95%; documents with a leak at most 2%. Phones, e-mail addresses and dates of birth count towards leaks and are reported by type, without a threshold of their own.
+- Intervals and the verdict rule as for set 6: document-level cluster bootstrap for recall (2,000 resamples, seed 0) with the borderline rule over seeds 0 to 5; Wilson for the share of documents with a leak. A verdict is "met" when the whole 95% interval is on the right side of the threshold, "not met" when it is wholly on the wrong side, and "undetermined" otherwise.
+- Detection only. The round trip with an LLM is not run on this set: placeholders and restoration do not depend on the national format of a value, and they were checked on sets 4 to 7.
+
+### Run plan (each step once, from committed code)
+
+1. Detection by every tool: `uv run python -m bench.eval.holdout --set 8 --tools regex_baseline,presidio,pii_guard,gliner_guard,privacy_filter,prompt_anonymizer,pii_roundtrip`.
+2. Intervals: `uv run python -m bench.eval.cluster_ci > results/cluster_ci.json`.
+3. After the run: a manual check of every leak of the engine. Errors found are fixed only in a later version, and set 8 then becomes development data.

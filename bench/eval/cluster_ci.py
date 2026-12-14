@@ -16,6 +16,7 @@ import sys
 
 from bench import ROOT
 from bench.eval import metrics
+from bench.eval.holdout import set_langs as _set_langs
 from bench.eval.run import DATASETS, load_docs
 
 SETS = dict(DATASETS)
@@ -27,6 +28,10 @@ SETS["holdout6_ru"] = (str(ROOT / "data/holdout6/ru.jsonl"), "ru")
 SETS["holdout6_uk"] = (str(ROOT / "data/holdout6/uk.jsonl"), "uk")
 SETS["holdout7_ru"] = (str(ROOT / "data/holdout7/ru.jsonl"), "ru")
 SETS["holdout7_uk"] = (str(ROOT / "data/holdout7/uk.jsonl"), "uk")
+# set 8, American English: scored as English with the US identifiers (bench/eval/holdout.py);
+# the other sets have no US values, so their figures do not change
+SETS["holdout8_us"] = (str(ROOT / "data/holdout8/us.jsonl"), "uk")
+_set_langs("holdout8")
 TOOLS = [
     "regex_baseline",
     "presidio",

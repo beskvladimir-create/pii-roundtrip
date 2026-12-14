@@ -23,9 +23,12 @@ from pathlib import Path
 from faker import Faker
 
 from bench.generator import ids
+from bench.generator.persons import _fix_faker_now
 from bench.generator.render import Doc, Noise
 
 DEFAULT_SEED = 20261206
+# The date Faker treats as today (see persons.py); the development set was made on it.
+DEFAULT_NOW = dt.date(2026, 12, 6)
 PER_TYPE = 50
 NOISY_SHARE = 0.4
 
@@ -128,7 +131,8 @@ class PersonUS:
 
 
 class WorldUS:
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, now: dt.date = DEFAULT_NOW):
+        _fix_faker_now(now)
         self.rng = random.Random(seed)
         self.f = Faker("en_US")
         self.f.seed_instance(seed)
@@ -380,8 +384,8 @@ DOC_TYPES = {
 }
 
 
-def generate(seed: int = DEFAULT_SEED, per_type: int = PER_TYPE) -> list[dict]:
-    w = WorldUS(seed)
+def generate(seed: int = DEFAULT_SEED, per_type: int = PER_TYPE, now: dt.date = DEFAULT_NOW) -> list[dict]:
+    w = WorldUS(seed, now)
     docs = []
     for doc_type, build in DOC_TYPES.items():
         for i in range(per_type):
@@ -407,9 +411,15 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--per-type", type=int, default=PER_TYPE)
     ap.add_argument("--out", type=Path, default=Path("data/us_dev"))
+    ap.add_argument(
+        "--now",
+        type=dt.date.fromisoformat,
+        default=DEFAULT_NOW,
+        help="the date Faker treats as today (YYYY-MM-DD)",
+    )
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    docs = generate(a.seed, a.per_type)
+    docs = generate(a.seed, a.per_type, a.now)
     with (a.out / "us.jsonl").open("w", encoding="utf-8") as f:
         for doc in docs:
             f.write(json.dumps(doc, ensure_ascii=False) + "\n")

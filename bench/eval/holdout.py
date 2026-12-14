@@ -10,6 +10,10 @@ into the log, and the report must mention it.
 --rescore recomputes the metrics from already stored predictions (for example, after a
 metric fix) and does not run the tools: if even one prediction for the current code version
 is missing, the recomputation is not performed.
+
+Set 8 is American English: one file us.jsonl, given to the tools as English ("uk", the
+benchmark's code for English) and scored with the US identifiers (SSN, ITIN, bank account,
+driver's licence) among the identifiers, as on the development set data/us_dev.
 """
 
 from __future__ import annotations
@@ -35,7 +39,30 @@ SETS = {
     "5": "holdout5",
     "6": "holdout6",
     "7": "holdout7",
+    "8": "holdout8",
 }
+# file language -> language given to the tools and to the scoring
+LANGS = {"holdout8": {"us": "uk"}}
+DEFAULT_LANGS = {"ru": "ru", "uk": "uk"}
+
+
+def set_langs(name: str) -> dict[str, str]:
+    langs = LANGS.get(name, DEFAULT_LANGS)
+    if "us" in langs:
+        from bench.eval import metrics
+        from bench.generator.us import US_NUMBERS
+        from bench.runners.base import TYPES
+
+        TYPES.update(US_NUMBERS)
+        metrics.STRUCTURED["uk"] = tuple(dict.fromkeys(metrics.STRUCTURED["uk"] + US_NUMBERS))
+    return langs
+
+
+def register(name: str, folder: str) -> list[str]:
+    """Adds the set's files to run.DATASETS; returns the dataset names."""
+    langs = set_langs(name)
+    run.DATASETS.update({f"{name}_{f}": (str(ROOT / folder / f"{f}.jsonl"), t) for f, t in langs.items()})
+    return [f"{name}_{f}" for f in langs]
 
 
 def check_hashes(folder: str) -> None:
@@ -64,21 +91,20 @@ def rescore(name: str, folder: str, tools: list[str]) -> None:
     """Metrics from stored predictions only; refuses if any prediction is missing or stale."""
     for t in tools:
         version = run.code_version(t)
-        for lang in ("ru", "uk"):
+        for f, lang in set_langs(name).items():
             if not run.LazyTool(t).supports(lang):
                 continue
-            docs = run.load_docs(str(ROOT / folder / f"{lang}.jsonl"))
-            cache = ROOT / "results" / t / f"{name}_{lang}.jsonl"
+            docs = run.load_docs(str(ROOT / folder / f"{f}.jsonl"))
+            cache = ROOT / "results" / t / f"{name}_{f}.jsonl"
             have = set()
             if cache.exists():
                 have = {(c["id"], c["h"]) for c in run.load_docs(str(cache)) if c.get("v") == version}
             missing = [d["id"] for d in docs if (d["id"], run.text_hash(d["text"])) not in have]
             if missing:
                 sys.exit(
-                    f"{t} / {name}_{lang}: {len(missing)} predictions of the current version are missing; rescoring is not possible"
+                    f"{t} / {name}_{f}: {len(missing)} predictions of the current version are missing; rescoring is not possible"
                 )
-    run.DATASETS.update({f"{name}_{lang}": (str(ROOT / folder / f"{lang}.jsonl"), lang) for lang in ("ru", "uk")})
-    sys.argv = [sys.argv[0], "--tools", ",".join(tools), "--datasets", f"{name}_ru,{name}_uk"]
+    sys.argv = [sys.argv[0], "--tools", ",".join(tools), "--datasets", ",".join(register(name, folder))]
     run.main()
     stamp = datetime.now(UTC).isoformat(timespec="seconds")
     with LOG.open("a", encoding="utf-8") as f:
@@ -113,8 +139,7 @@ def main() -> None:
     commit, dirty = _git("rev-parse", "HEAD"), bool(_git("status", "--porcelain", "--untracked-files=no"))
     if dirty:
         sys.exit("The working tree is not committed: a run on a held-out set is made only from a clean commit.")
-    run.DATASETS.update({f"{name}_{lang}": (str(ROOT / folder / f"{lang}.jsonl"), lang) for lang in ("ru", "uk")})
-    sys.argv = [sys.argv[0], "--tools", args.tools, "--datasets", f"{name}_ru,{name}_uk", *rest]
+    sys.argv = [sys.argv[0], "--tools", args.tools, "--datasets", ",".join(register(name, folder)), *rest]
     run.main()
     LOG.parent.mkdir(exist_ok=True)
     stamp = datetime.now(UTC).isoformat(timespec="seconds")
