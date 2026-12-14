@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("download-models", help="download the models once (needs network)")
     a = sub.add_parser("anonymize", help="replace personal data with placeholders")
-    a.add_argument("-l", "--lang", required=True, help="ru or en-GB")
+    a.add_argument("-l", "--lang", required=True, help="ru, en-GB or en-US (one English engine for UK and US formats)")
     a.add_argument("-i", "--input", help="input file (default: stdin)")
     a.add_argument("-o", "--output", help="output file (default: stdout)")
     a.add_argument("--vault", required=True, help="encrypted vault file")

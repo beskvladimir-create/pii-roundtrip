@@ -2,7 +2,7 @@
 
 ## Description
 
-Local reversible anonymisation of Russian and UK English documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
+Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
 
 pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
 
@@ -47,6 +47,19 @@ UK English:
 
 A threshold is met when the whole 95% confidence interval is on the right side of it, not met when the whole interval is on the wrong side, and undetermined when the interval spans it. Restoration comes from a round trip with qwen3.5:9b and gemma4:12b at temperature 0: for pii-roundtrip 380 answers per model on documents of held-out set 7, for the other tools 40 answers per model on set 5. The last row has no threshold: it shows how much of the masked text is personal data, so that a tool cannot reach high recall by masking everything.
 
+American English (held-out set 8, version 1.3.0, outside the paper; 1,002 documents):
+
+| Tool | Identifiers (≥99%) | Names, addresses, organisations (≥95%) | Documents with a leak (≤2%) |
+|---|---|---|---|
+| **pii-roundtrip** | {=pii_roundtrip|uk:holdout8_us|struct+} | {=pii_roundtrip|uk:holdout8_us|names+} | {=pii_roundtrip|uk:holdout8_us|leak+} |
+| OpenAI privacy-filter | {=privacy_filter|uk:holdout8_us|struct} | {=privacy_filter|uk:holdout8_us|names} | {=privacy_filter|uk:holdout8_us|leak} |
+| GLiNER Guard Omni | {=gliner_guard|uk:holdout8_us|struct} | {=gliner_guard|uk:holdout8_us|names} | {=gliner_guard|uk:holdout8_us|leak} |
+| Presidio | {=presidio|uk:holdout8_us|struct} | {=presidio|uk:holdout8_us|names} | {=presidio|uk:holdout8_us|leak} |
+| Prompt Anonymizer | {=prompt_anonymizer|uk:holdout8_us|struct} | {=prompt_anonymizer|uk:holdout8_us|names} | {=prompt_anonymizer|uk:holdout8_us|leak} |
+| Regular expressions with checksums | {=regex_baseline|uk:holdout8_us|struct} | {=regex_baseline|uk:holdout8_us|names} | {=regex_baseline|uk:holdout8_us|leak} |
+
+Set 8 checks the US rules added in 1.1 (SSN, ITIN, bank and routing numbers, driver's licences, NANP phones, USPS addresses) on documents generated after they were fixed, with a public pre-registration ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). It uses the same document templates as the US development set, so it checks new values, not new kinds of documents. The one document with a leak is a signature with a misspelt first name ("Jno V. Hill": the surname was masked, "Jno" was not). The engine also masks text that is not annotated as personal data: {#pii_roundtrip|uk:holdout8_us|prec} of masked fragments are personal data, the rest are mostly policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". No round trip with an LLM was run on this set.
+
 ## Desktop app for macOS and Windows
 
 For people who do not use the command line: drop in a Word file, a PDF or text, send the cleaned version to any AI tool, drop or paste its answer back and get it with the real values. Formatting is kept where the file allows it, the models are inside the installer, and the app works offline. Download the installer for macOS (Apple silicon, macOS 14 or later) or Windows 10 or 11 (beta) from the [Releases page](https://github.com/beskvladimir-create/pii-roundtrip/releases); details in [desktop/README.md](desktop/README.md). On a Mac it can also be installed with Homebrew:
@@ -72,7 +85,7 @@ uv sync --extra all
 uv run pii-roundtrip download-models          # once, needs network
 ```
 
-Without Russian NER the package can also be installed from PyPI. It has the rules and GLiNER Guard Omni, which is enough for UK English. For Russian it lacks pii-guard, and that setup was not measured in the benchmark, so use the full install for Russian documents.
+Without Russian NER the package can also be installed from PyPI. It has the rules and GLiNER Guard Omni, which is enough for English. For Russian it lacks pii-guard, and that setup was not measured in the benchmark, so use the full install for Russian documents.
 
 ```bash
 pip install "pii-roundtrip[gliner]"
@@ -92,7 +105,7 @@ uv run pii-roundtrip anonymize -l en-GB -i letter.txt -o letter.clean.txt --vaul
 uv run pii-roundtrip restore -i answer.txt -o answer.restored.txt --vault letter.vault
 ```
 
-The vault password is read from `--password-file`, from `PII_ROUNDTRIP_PASSWORD`, or asked interactively. Output files are written with mode 0600. Use `-l ru` for Russian, `--append` to continue the same conversation, `--force` to overwrite an existing vault, and `--encoding cp1251` for legacy files.
+The vault password is read from `--password-file`, from `PII_ROUNDTRIP_PASSWORD`, or asked interactively. Output files are written with mode 0600. Use `-l ru` for Russian; `-l en-US` and `-l en-GB` run the same English engine, which recognises both UK and US formats. `--append` to continue the same conversation, `--force` to overwrite an existing vault, and `--encoding cp1251` for legacy files.
 
 ### Python
 

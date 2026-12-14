@@ -17978,6 +17978,1084 @@
      ]
     ]
    ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.0,
+     "recall_masked_ci": [
+      0.0,
+      0.0020868715700470913
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "033 Lee Square, Port Jacob, SD 38982"
+      ],
+      [
+       "us-employment-000",
+       "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
+      ],
+      [
+       "us-employment-001",
+       "51208 Diaz Greens, Reginaldport, WA 98275"
+      ],
+      [
+       "us-employment-001",
+       "23861 Moss Lake, Suite 412, Cherylton, PA 84007"
+      ],
+      [
+       "us-employment-002",
+       "6799 Lindsey Walk, Sherristad, PA 49775"
+      ],
+      [
+       "us-employment-002",
+       "6962 Rodriguez Meadow, Suite 383\nNorth Kelly, ME 97402"
+      ],
+      [
+       "us-employment-003",
+       "8884 Stephen Bypass, Alvaradotown, MT 14831"
+      ],
+      [
+       "us-employment-003",
+       "38023 Jessica Pine, Suite 496, South Jerry, MI 25306"
+      ],
+      [
+       "us-employment-004",
+       "628 Andrea Garden, West Karen, NE 12376"
+      ],
+      [
+       "us-employment-004",
+       "5852 Breanna Rue, Unit 283, Edwardsfort, PA 50467"
+      ],
+      [
+       "us-employment-005",
+       "00143 Little Villages, Port Victoria, NH 95871"
+      ],
+      [
+       "us-employment-005",
+       "2465 Glenn Mission, Calebville, VT 54026"
+      ],
+      [
+       "us-employment-006",
+       "01355 Michelle Branch, Fieldsshire, OR 34258"
+      ],
+      [
+       "us-employment-006",
+       "51361 Samantha Courts, Suite 141, Joyceland, IL 88859-7950"
+      ],
+      [
+       "us-employment-007",
+       "127 Pham Course, North Ashleyfurt, FL 32950"
+      ],
+      [
+       "us-employment-007",
+       "01090 Roy Flat, Unit 541, West Andreborough, IL 38032-0329"
+      ],
+      [
+       "us-employment-008",
+       "80209 Ortega Union, Moralestown, NV 93554"
+      ],
+      [
+       "us-employment-008",
+       "6278 Johnson Mission, Suite 771, Lisafort, CA 77977"
+      ],
+      [
+       "us-employment-009",
+       "56972 Le Pass, North Michael, AR 38583"
+      ],
+      [
+       "us-employment-009",
+       "4624 Snyder Avenue, Apt 5D\nLake John, NY 09424"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 0.17065868263473055,
+     "recall_masked_ci": [
+      0.1486325764839452,
+      0.19520048828490108
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "252559037"
+      ],
+      [
+       "us-employment-000",
+       "525120855494"
+      ],
+      [
+       "us-employment-001",
+       "659259312"
+      ],
+      [
+       "us-employment-002",
+       "327471901"
+      ],
+      [
+       "us-employment-002",
+       "02380209"
+      ],
+      [
+       "us-employment-003",
+       "16462792"
+      ],
+      [
+       "us-employment-004",
+       "257876362"
+      ],
+      [
+       "us-employment-004",
+       "170369591"
+      ],
+      [
+       "us-employment-005",
+       "1361817513"
+      ],
+      [
+       "us-employment-006",
+       "662706221"
+      ],
+      [
+       "us-employment-006",
+       "962041038642"
+      ],
+      [
+       "us-employment-007",
+       "126076109"
+      ],
+      [
+       "us-employment-008",
+       "700017780"
+      ],
+      [
+       "us-employment-009",
+       "713716885"
+      ],
+      [
+       "us-employment-009",
+       "9389167641"
+      ],
+      [
+       "us-employment-010",
+       "248439336"
+      ],
+      [
+       "us-employment-011",
+       "229302657"
+      ],
+      [
+       "us-employment-011",
+       "169053714"
+      ],
+      [
+       "us-employment-012",
+       "241157288"
+      ],
+      [
+       "us-employment-013",
+       "100488823"
+      ]
+     ]
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 167,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 0.0,
+     "recall_masked_ci": [
+      0.0,
+      0.007609515539131481
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "10/03/1999"
+      ],
+      [
+       "us-employment-001",
+       "05/23/1951"
+      ],
+      [
+       "us-employment-002",
+       "1967-08-16"
+      ],
+      [
+       "us-employment-003",
+       "1990-04-21"
+      ],
+      [
+       "us-employment-004",
+       "2001-02-11"
+      ],
+      [
+       "us-employment-005",
+       "1966-10-03"
+      ],
+      [
+       "us-employment-006",
+       "September 28, 1980"
+      ],
+      [
+       "us-employment-007",
+       "March 11, 1978"
+      ],
+      [
+       "us-employment-008",
+       "12/14/1986"
+      ],
+      [
+       "us-employment-009",
+       "1979-09-25"
+      ],
+      [
+       "us-employment-010",
+       "02/01/1998"
+      ],
+      [
+       "us-employment-011",
+       "November 24, 1979"
+      ],
+      [
+       "us-employment-012",
+       "June 1, 1952"
+      ],
+      [
+       "us-employment-013",
+       "1966-12-10"
+      ],
+      [
+       "us-employment-014",
+       "08/27/1954"
+      ],
+      [
+       "us-employment-015",
+       "August 1, 1962"
+      ],
+      [
+       "us-employment-016",
+       "1958-07-20"
+      ],
+      [
+       "us-employment-017",
+       "04/25/1987"
+      ],
+      [
+       "us-employment-018",
+       "February 3, 1977"
+      ],
+      [
+       "us-employment-019",
+       "08/06/1974"
+      ]
+     ]
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 0.007984031936127744,
+     "recall_masked_ci": [
+      0.0031090381700533843,
+      0.02034703201116781
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "T9908621"
+      ],
+      [
+       "us-employment-001",
+       "42 465 027"
+      ],
+      [
+       "us-employment-002",
+       "H5784012"
+      ],
+      [
+       "us-employment-003",
+       "Q 315 404 755 203"
+      ],
+      [
+       "us-employment-004",
+       "40 438 819"
+      ],
+      [
+       "us-employment-005",
+       "L5794 02242 46692"
+      ],
+      [
+       "us-employment-006",
+       "F649-2103-0636"
+      ],
+      [
+       "us-employment-007",
+       "E750-3981-0678"
+      ],
+      [
+       "us-employment-008",
+       "95 780 349"
+      ],
+      [
+       "us-employment-009",
+       "523 312 865"
+      ],
+      [
+       "us-employment-010",
+       "X2046979"
+      ],
+      [
+       "us-employment-011",
+       "I136-746-09-696-5"
+      ],
+      [
+       "us-employment-012",
+       "23 932 497"
+      ],
+      [
+       "us-employment-013",
+       "P823-9025-1868"
+      ],
+      [
+       "us-employment-014",
+       "F840-5749-7379"
+      ],
+      [
+       "us-employment-015",
+       "42191970"
+      ],
+      [
+       "us-employment-016",
+       "X0583152"
+      ],
+      [
+       "us-employment-017",
+       "Y211-3934-8500"
+      ],
+      [
+       "us-employment-018",
+       "G6184904"
+      ],
+      [
+       "us-employment-019",
+       "99 804 595"
+      ]
+     ]
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 501,
+     "misses": []
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 0.0,
+     "recall_masked_ci": [
+      0.0,
+      0.01543793320730939
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-lease-002",
+       "944-94-4587"
+      ],
+      [
+       "us-lease-005",
+       "945-82-4477"
+      ],
+      [
+       "us-lease-008",
+       "986-58-7522"
+      ],
+      [
+       "us-lease-010",
+       "918790505"
+      ],
+      [
+       "us-lease-013",
+       "984-73-6319"
+      ],
+      [
+       "us-lease-014",
+       "933 81 4280"
+      ],
+      [
+       "us-lease-015",
+       "996618526"
+      ],
+      [
+       "us-lease-017",
+       "937-80-7998"
+      ],
+      [
+       "us-lease-020",
+       "965 77 6924"
+      ],
+      [
+       "us-lease-023",
+       "935-74-4868"
+      ],
+      [
+       "us-lease-026",
+       "969969725"
+      ],
+      [
+       "us-lease-027",
+       "946-83-1480"
+      ],
+      [
+       "us-lease-029",
+       "945-58-4884"
+      ],
+      [
+       "us-lease-031",
+       "930-63-6402"
+      ],
+      [
+       "us-lease-036",
+       "936-88-0586"
+      ],
+      [
+       "us-lease-037",
+       "956815125"
+      ],
+      [
+       "us-lease-039",
+       "987 74 5203"
+      ],
+      [
+       "us-lease-040",
+       "925-54-1166"
+      ],
+      [
+       "us-lease-042",
+       "970-92-4465"
+      ],
+      [
+       "us-lease-043",
+       "936 55 7309"
+      ]
+     ]
+    },
+    "NHS": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 83,
+     "misses": []
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 0.0,
+     "recall_masked_ci": [
+      0.0,
+      0.004579648887227339
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "Durham Group"
+      ],
+      [
+       "us-employment-001",
+       "Allen, Walters and Gomez"
+      ],
+      [
+       "us-employment-002",
+       "Hull-Martinez"
+      ],
+      [
+       "us-employment-003",
+       "Christensen, Smith and Peters"
+      ],
+      [
+       "us-employment-004",
+       "Bishop-Howard"
+      ],
+      [
+       "us-employment-005",
+       "Miller-Bryant"
+      ],
+      [
+       "us-employment-006",
+       "Brewer Group"
+      ],
+      [
+       "us-employment-007",
+       "Lee, Elliott and Bennett"
+      ],
+      [
+       "us-employment-008",
+       "Horton-Gonzalez"
+      ],
+      [
+       "us-employment-009",
+       "Nguyen-Moore"
+      ],
+      [
+       "us-employment-010",
+       "Taylor-Chavez"
+      ],
+      [
+       "us-employment-011",
+       "Vaughn Inc"
+      ],
+      [
+       "us-employment-012",
+       "Cunningham, Fowler and Evans"
+      ],
+      [
+       "us-employment-013",
+       "Holden-Hayes"
+      ],
+      [
+       "us-employment-014",
+       "Burns-Mills"
+      ],
+      [
+       "us-employment-015",
+       "Jones and Sons"
+      ],
+      [
+       "us-employment-016",
+       "Dean, Owen and Morgan"
+      ],
+      [
+       "us-employment-017",
+       "Walls, Mullins and Tran"
+      ],
+      [
+       "us-employment-018",
+       "Patterson Ltd"
+      ],
+      [
+       "us-employment-019",
+       "Riddle, Nichols and Fox"
+      ]
+     ]
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.0,
+     "recall_masked_ci": [
+      0.0,
+      0.0012092513520346748
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "Brandon G. Keith"
+      ],
+      [
+       "us-employment-000",
+       "Brandon Keith"
+      ],
+      [
+       "us-employment-001",
+       "ROGERS, Daniel"
+      ],
+      [
+       "us-employment-001",
+       "Daniel Rogers"
+      ],
+      [
+       "us-employment-002",
+       "KING, Timothy"
+      ],
+      [
+       "us-employment-002",
+       "Timothy King"
+      ],
+      [
+       "us-employment-003",
+       "Gregory Daniels"
+      ],
+      [
+       "us-employment-003",
+       "Gregory Daniels"
+      ],
+      [
+       "us-employment-004",
+       "Melissa A. Bass"
+      ],
+      [
+       "us-employment-004",
+       "Melissa Bass"
+      ],
+      [
+       "us-employment-005",
+       "JONES, Brandon"
+      ],
+      [
+       "us-employment-005",
+       "Brandon Jones"
+      ],
+      [
+       "us-employment-006",
+       "Jerry Franklin"
+      ],
+      [
+       "us-employment-006",
+       "Jerry Franklin"
+      ],
+      [
+       "us-employment-007",
+       "David A. Weber"
+      ],
+      [
+       "us-employment-007",
+       "David Weber"
+      ],
+      [
+       "us-employment-008",
+       "Christopher Martin"
+      ],
+      [
+       "us-employment-008",
+       "Christopher Martin"
+      ],
+      [
+       "us-employment-009",
+       "MARTINEZ, Natalie"
+      ],
+      [
+       "us-employment-009",
+       "Natalie Martinez"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 0.0385894876912841,
+     "recall_masked_ci": [
+      0.029969458558051297,
+      0.049562192280364646
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": 0.0,
+     "pred": 182,
+     "misses": [
+      [
+       "us-employment-000",
+       "834-515-9940"
+      ],
+      [
+       "us-employment-000",
+       "233-357-3523"
+      ],
+      [
+       "us-employment-001",
+       "(954) 744-3505"
+      ],
+      [
+       "us-employment-001",
+       "(857) 773-0140"
+      ],
+      [
+       "us-employment-002",
+       "887-810-7351"
+      ],
+      [
+       "us-employment-002",
+       "397-823-3181"
+      ],
+      [
+       "us-employment-003",
+       "471-326-9629"
+      ],
+      [
+       "us-employment-003",
+       "465-241-5774"
+      ],
+      [
+       "us-employment-004",
+       "315-935-0474"
+      ],
+      [
+       "us-employment-004",
+       "522-560-6824"
+      ],
+      [
+       "us-employment-005",
+       "626-479-1196"
+      ],
+      [
+       "us-employment-005",
+       "(683) 858-8814"
+      ],
+      [
+       "us-employment-006",
+       "(728) 938-4033"
+      ],
+      [
+       "us-employment-006",
+       "800.401.8141"
+      ],
+      [
+       "us-employment-007",
+       "(577) 669-0986"
+      ],
+      [
+       "us-employment-007",
+       "(969) 484-0366"
+      ],
+      [
+       "us-employment-008",
+       "(785) 393-6572"
+      ],
+      [
+       "us-employment-008",
+       "993-507-2617"
+      ],
+      [
+       "us-employment-009",
+       "(877) 449-2259"
+      ],
+      [
+       "us-employment-009",
+       "(702) 204-6792"
+      ]
+     ]
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 0.007926023778071334,
+     "recall_masked_ci": [
+      0.003637434698655604,
+      0.01718371913941003
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "063 84 8988"
+      ],
+      [
+       "us-employment-001",
+       "368-10-1462"
+      ],
+      [
+       "us-employment-002",
+       "019-37-0279"
+      ],
+      [
+       "us-employment-003",
+       "149-80-8345"
+      ],
+      [
+       "us-employment-004",
+       "172-14-3514"
+      ],
+      [
+       "us-employment-005",
+       "203-75-9069"
+      ],
+      [
+       "us-employment-006",
+       "402905882"
+      ],
+      [
+       "us-employment-007",
+       "551-20-1948"
+      ],
+      [
+       "us-employment-008",
+       "673-09-5063"
+      ],
+      [
+       "us-employment-009",
+       "284-74-9957"
+      ],
+      [
+       "us-employment-010",
+       "880-90-1923"
+      ],
+      [
+       "us-employment-011",
+       "696 10 6914"
+      ],
+      [
+       "us-employment-012",
+       "088-01-5240"
+      ],
+      [
+       "us-employment-013",
+       "408-78-6972"
+      ],
+      [
+       "us-employment-014",
+       "343-80-6751"
+      ],
+      [
+       "us-employment-015",
+       "108 14 8826"
+      ],
+      [
+       "us-employment-016",
+       "833-09-1278"
+      ],
+      [
+       "us-employment-017",
+       "282332117"
+      ],
+      [
+       "us-employment-018",
+       "558-92-3704"
+      ],
+      [
+       "us-employment-019",
+       "118-37-8820"
+      ]
+     ]
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 0.13023952095808383,
+    "ci": [
+     0.1180067754528136,
+     0.1435339674670961
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.0,
+    "ci": [
+     0.0,
+     0.0006568138210479149
+    ]
+   },
+   "precision_any": 1.0,
+   "precision_any_ci": [
+    0.9958994135187849,
+    1.0
+   ],
+   "masked_fragments": 933,
+   "masked_fragments_ok": 933,
+   "precision_chars": 1.0,
+   "leak_rate": 1.0,
+   "leak_ci": [
+    0.9961807107600241,
+    0.9999999999999999
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-employment-000",
+     [
+      "Durham Group",
+      "033 Lee Square, Port Jacob, SD 38982",
+      "834-515-9940"
+     ]
+    ],
+    [
+     "us-employment-001",
+     [
+      "Allen, Walters and Gomez",
+      "51208 Diaz Greens, Reginaldport, WA 98275",
+      "(954) 744-3505"
+     ]
+    ],
+    [
+     "us-employment-002",
+     [
+      "Hull-Martinez",
+      "6799 Lindsey Walk, Sherristad, PA 49775",
+      "887-810-7351"
+     ]
+    ],
+    [
+     "us-employment-003",
+     [
+      "Christensen, Smith and Peters",
+      "8884 Stephen Bypass, Alvaradotown, MT 14831",
+      "471-326-9629"
+     ]
+    ],
+    [
+     "us-employment-004",
+     [
+      "Bishop-Howard",
+      "628 Andrea Garden, West Karen, NE 12376",
+      "315-935-0474"
+     ]
+    ],
+    [
+     "us-employment-005",
+     [
+      "Miller-Bryant",
+      "00143 Little Villages, Port Victoria, NH 95871",
+      "626-479-1196"
+     ]
+    ],
+    [
+     "us-employment-006",
+     [
+      "Brewer Group",
+      "01355 Michelle Branch, Fieldsshire, OR 34258",
+      "(728) 938-4033"
+     ]
+    ],
+    [
+     "us-employment-007",
+     [
+      "Lee, Elliott and Bennett",
+      "127 Pham Course, North Ashleyfurt, FL 32950",
+      "(577) 669-0986"
+     ]
+    ],
+    [
+     "us-employment-008",
+     [
+      "Horton-Gonzalez",
+      "80209 Ortega Union, Moralestown, NV 93554",
+      "(785) 393-6572"
+     ]
+    ],
+    [
+     "us-employment-009",
+     [
+      "Nguyen-Moore",
+      "56972 Le Pass, North Michael, AR 38583",
+      "(877) 449-2259"
+     ]
+    ],
+    [
+     "us-employment-010",
+     [
+      "Taylor-Chavez",
+      "282 John Burgs, Sotoland, MS 41438",
+      "Aaron Hampton"
+     ]
+    ],
+    [
+     "us-employment-011",
+     [
+      "Vaughn Inc",
+      "347 Martinez Station, New James, OR 35809",
+      "494-608-8457"
+     ]
+    ],
+    [
+     "us-employment-012",
+     [
+      "Cunningham, Fowler and Evans",
+      "9330 Courtney Manors, Lake Michaelburgh, MH 37006",
+      "666-697-5357"
+     ]
+    ],
+    [
+     "us-employment-013",
+     [
+      "Holden-Hayes",
+      "0951 White Mills, Monroeburgh, CT 28610",
+      "Carrie Smith"
+     ]
+    ],
+    [
+     "us-employment-014",
+     [
+      "Burns-Mills",
+      "33878 Butler Junctions, Benjaminchester, DC 65344",
+      "(901) 960-2189"
+     ]
+    ],
+    [
+     "us-employment-015",
+     [
+      "Jones and Sons",
+      "295 Howell Creek, New Anthonyfurt, OR 52451",
+      "217-428-9600"
+     ]
+    ],
+    [
+     "us-employment-016",
+     [
+      "Dean, Owen and Morgan",
+      "7940 Melissa Inlet, West Sheri, MO 53185",
+      "(876) 422-1201"
+     ]
+    ],
+    [
+     "us-employment-017",
+     [
+      "Walls, Mullins and Tran",
+      "3153 Mark Glen, Lake Jonathanville, WV 29889",
+      "674-221-5050"
+     ]
+    ],
+    [
+     "us-employment-018",
+     [
+      "Patterson Ltd",
+      "231 Martinez Freeway, Schmidtview, AK 47733",
+      "860-228-0795"
+     ]
+    ],
+    [
+     "us-employment-019",
+     [
+      "Riddle, Nichols and Fox",
+      "31839 Kent Fields, Ariasland, SC 49214",
+      "(542) 402-9729"
+     ]
+    ]
+   ]
   }
  },
  "presidio": {
@@ -35057,6 +36135,995 @@
      [
       "09 Hill Pass, Colemanchester KA7V 9FE",
       "09 Hill Pass, Colemanchester KA7V 9FE"
+     ]
+    ]
+   ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.027762656505171474,
+     "recall_masked_ci": [
+      0.021178490835517327,
+      0.03631781954773346
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.658138268916712,
+     "precision_partial": 0.8383942357179619,
+     "pred": 1943,
+     "misses": [
+      [
+       "us-employment-000",
+       "033 Lee Square, Port Jacob, SD 38982"
+      ],
+      [
+       "us-employment-000",
+       "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
+      ],
+      [
+       "us-employment-001",
+       "51208 Diaz Greens, Reginaldport, WA 98275"
+      ],
+      [
+       "us-employment-001",
+       "23861 Moss Lake, Suite 412, Cherylton, PA 84007"
+      ],
+      [
+       "us-employment-002",
+       "6799 Lindsey Walk, Sherristad, PA 49775"
+      ],
+      [
+       "us-employment-002",
+       "6962 Rodriguez Meadow, Suite 383\nNorth Kelly, ME 97402"
+      ],
+      [
+       "us-employment-003",
+       "8884 Stephen Bypass, Alvaradotown, MT 14831"
+      ],
+      [
+       "us-employment-003",
+       "38023 Jessica Pine, Suite 496, South Jerry, MI 25306"
+      ],
+      [
+       "us-employment-004",
+       "628 Andrea Garden, West Karen, NE 12376"
+      ],
+      [
+       "us-employment-004",
+       "5852 Breanna Rue, Unit 283, Edwardsfort, PA 50467"
+      ],
+      [
+       "us-employment-005",
+       "00143 Little Villages, Port Victoria, NH 95871"
+      ],
+      [
+       "us-employment-005",
+       "2465 Glenn Mission, Calebville, VT 54026"
+      ],
+      [
+       "us-employment-006",
+       "01355 Michelle Branch, Fieldsshire, OR 34258"
+      ],
+      [
+       "us-employment-006",
+       "51361 Samantha Courts, Suite 141, Joyceland, IL 88859-7950"
+      ],
+      [
+       "us-employment-007",
+       "127 Pham Course, North Ashleyfurt, FL 32950"
+      ],
+      [
+       "us-employment-007",
+       "01090 Roy Flat, Unit 541, West Andreborough, IL 38032-0329"
+      ],
+      [
+       "us-employment-008",
+       "80209 Ortega Union, Moralestown, NV 93554"
+      ],
+      [
+       "us-employment-008",
+       "6278 Johnson Mission, Suite 771, Lisafort, CA 77977"
+      ],
+      [
+       "us-employment-009",
+       "56972 Le Pass, North Michael, AR 38583"
+      ],
+      [
+       "us-employment-009",
+       "4624 Snyder Avenue, Apt 5D\nLake John, NY 09424"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 0.5838323353293413,
+     "recall_masked_ci": [
+      0.5530476942390959,
+      0.6139766165470159
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "252559037"
+      ],
+      [
+       "us-employment-001",
+       "659259312"
+      ],
+      [
+       "us-employment-002",
+       "327471901"
+      ],
+      [
+       "us-employment-003",
+       "091390868"
+      ],
+      [
+       "us-employment-004",
+       "257876362"
+      ],
+      [
+       "us-employment-005",
+       "065305407"
+      ],
+      [
+       "us-employment-006",
+       "662706221"
+      ],
+      [
+       "us-employment-007",
+       "126076109"
+      ],
+      [
+       "us-employment-008",
+       "035203526"
+      ],
+      [
+       "us-employment-009",
+       "713716885"
+      ],
+      [
+       "us-employment-010",
+       "248439336"
+      ],
+      [
+       "us-employment-011",
+       "229302657"
+      ],
+      [
+       "us-employment-012",
+       "241157288"
+      ],
+      [
+       "us-employment-013",
+       "100488823"
+      ],
+      [
+       "us-employment-014",
+       "028554130"
+      ],
+      [
+       "us-employment-015",
+       "649910823"
+      ],
+      [
+       "us-employment-016",
+       "622045223"
+      ],
+      [
+       "us-employment-017",
+       "708630620"
+      ],
+      [
+       "us-employment-018",
+       "036934645"
+      ],
+      [
+       "us-employment-019",
+       "667034956"
+      ]
+     ]
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 167,
+     "misses": []
+    },
+    "DATE": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 2990,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 0.998003992015968,
+     "recall_masked_ci": [
+      0.988781268091048,
+      0.9996475777092978
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-intake-040",
+       "March 7, 1991"
+      ]
+     ]
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 0.40718562874251496,
+     "recall_masked_ci": [
+      0.3650278663734525,
+      0.4507559359122544
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-001",
+       "42 465 027"
+      ],
+      [
+       "us-employment-003",
+       "Q 315 404 755 203"
+      ],
+      [
+       "us-employment-004",
+       "40 438 819"
+      ],
+      [
+       "us-employment-005",
+       "L5794 02242 46692"
+      ],
+      [
+       "us-employment-006",
+       "F649-2103-0636"
+      ],
+      [
+       "us-employment-007",
+       "E750-3981-0678"
+      ],
+      [
+       "us-employment-008",
+       "95 780 349"
+      ],
+      [
+       "us-employment-009",
+       "523 312 865"
+      ],
+      [
+       "us-employment-011",
+       "I136-746-09-696-5"
+      ],
+      [
+       "us-employment-012",
+       "23 932 497"
+      ],
+      [
+       "us-employment-013",
+       "P823-9025-1868"
+      ],
+      [
+       "us-employment-014",
+       "F840-5749-7379"
+      ],
+      [
+       "us-employment-017",
+       "Y211-3934-8500"
+      ],
+      [
+       "us-employment-019",
+       "99 804 595"
+      ],
+      [
+       "us-employment-020",
+       "N375-679-97-407-9"
+      ],
+      [
+       "us-employment-021",
+       "67 620 428"
+      ],
+      [
+       "us-employment-022",
+       "28 729 840"
+      ],
+      [
+       "us-employment-024",
+       "871 625 398"
+      ],
+      [
+       "us-employment-026",
+       "U176-9873-7498"
+      ],
+      [
+       "us-employment-029",
+       "D001-492-55-710-4"
+      ]
+     ]
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 501,
+     "misses": []
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9845620667926908,
+      1.0
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "MEDICAL_LICENSE": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 2,
+     "misses": []
+    },
+    "NHS": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 83,
+     "misses": []
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 0.548502994011976,
+     "recall_masked_ci": [
+      0.514603163237306,
+      0.5819585714215376
+     ],
+     "recall_exact": 0.29820359281437125,
+     "recall_partial": 0.5952095808383233,
+     "precision_partial": 0.20841525756979945,
+     "pred": 2543,
+     "misses": [
+      [
+       "us-employment-001",
+       "Allen, Walters and Gomez"
+      ],
+      [
+       "us-employment-003",
+       "Christensen, Smith and Peters"
+      ],
+      [
+       "us-employment-007",
+       "Lee, Elliott and Bennett"
+      ],
+      [
+       "us-employment-012",
+       "Cunningham, Fowler and Evans"
+      ],
+      [
+       "us-employment-015",
+       "Jones and Sons"
+      ],
+      [
+       "us-employment-016",
+       "Dean, Owen and Morgan"
+      ],
+      [
+       "us-employment-017",
+       "Walls, Mullins and Tran"
+      ],
+      [
+       "us-employment-019",
+       "Riddle, Nichols and Fox"
+      ],
+      [
+       "us-employment-021",
+       "Fitzgerald, Alexander and Taylor"
+      ],
+      [
+       "us-employment-022",
+       "Gonzales, Moon and Castro"
+      ],
+      [
+       "us-employment-023",
+       "Ramos, Sanchez and Middleton"
+      ],
+      [
+       "us-employment-028",
+       "Jarvis and Sons"
+      ],
+      [
+       "us-employment-029",
+       "Horton, Sutton and Hernandez"
+      ],
+      [
+       "us-employment-032",
+       "Watson, Harris and Duncan"
+      ],
+      [
+       "us-employment-033",
+       "Green, Forbes and Hood"
+      ],
+      [
+       "us-employment-037",
+       "Houston, Norris and Meza"
+      ],
+      [
+       "us-employment-039",
+       "Allison, Mcclain and Perez"
+      ],
+      [
+       "us-employment-040",
+       "Smith, Johnson and Jackson"
+      ],
+      [
+       "us-employment-044",
+       "Diaz, Gonzalez and Woods"
+      ],
+      [
+       "us-employment-047",
+       "Yu, Bennett and Ford"
+      ]
+     ]
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.99180586196029,
+     "recall_masked_ci": [
+      0.9880203353086231,
+      0.9944019548049289
+     ],
+     "recall_exact": 0.9060825716987079,
+     "recall_partial": 0.9908603844941696,
+     "precision_partial": 0.5915932452276065,
+     "pred": 5448,
+     "misses": [
+      [
+       "us-employment-002",
+       "KING, Timothy"
+      ],
+      [
+       "us-employment-043",
+       "DUKE, Michael"
+      ],
+      [
+       "us-employment-069",
+       "MILLS, Julie"
+      ],
+      [
+       "us-employment-075",
+       "Christian R. Wheeler"
+      ],
+      [
+       "us-employment-075",
+       "Christian Wheeler"
+      ],
+      [
+       "us-employment-159",
+       "BANKS, Dawn"
+      ],
+      [
+       "us-employment-159",
+       "Dawn Banks"
+      ],
+      [
+       "us-intake-002",
+       "Christian Cooper"
+      ],
+      [
+       "us-intake-020",
+       "WHEELER, Kerri"
+      ],
+      [
+       "us-intake-026",
+       "Angle C. Stone"
+      ],
+      [
+       "us-intake-028",
+       "FULLER, James"
+      ],
+      [
+       "us-intake-030",
+       "BROWN, Jared"
+      ],
+      [
+       "us-intake-034",
+       "PERKINS, Kevin"
+      ],
+      [
+       "us-intake-051",
+       "GOOD, Sarah"
+      ],
+      [
+       "us-intake-054",
+       "ARCHER, Devin"
+      ],
+      [
+       "us-intake-059",
+       "BURKE, Brian"
+      ],
+      [
+       "us-intake-067",
+       "ROMERO, Emily"
+      ],
+      [
+       "us-intake-072",
+       "WARD, Brandi"
+      ],
+      [
+       "us-intake-077",
+       "Francisco Little"
+      ],
+      [
+       "us-intake-112",
+       "BROWN, Joyce"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 0.07451763140385895,
+     "recall_masked_ci": [
+      0.062298310644502086,
+      0.08890643443288362
+     ],
+     "recall_exact": 0.029940119760479042,
+     "recall_partial": 0.029940119760479042,
+     "precision_partial": 0.9375,
+     "pred": 48,
+     "misses": [
+      [
+       "us-employment-000",
+       "834-515-9940"
+      ],
+      [
+       "us-employment-000",
+       "233-357-3523"
+      ],
+      [
+       "us-employment-001",
+       "(954) 744-3505"
+      ],
+      [
+       "us-employment-001",
+       "(857) 773-0140"
+      ],
+      [
+       "us-employment-002",
+       "887-810-7351"
+      ],
+      [
+       "us-employment-002",
+       "397-823-3181"
+      ],
+      [
+       "us-employment-003",
+       "471-326-9629"
+      ],
+      [
+       "us-employment-003",
+       "465-241-5774"
+      ],
+      [
+       "us-employment-004",
+       "315-935-0474"
+      ],
+      [
+       "us-employment-004",
+       "522-560-6824"
+      ],
+      [
+       "us-employment-005",
+       "626-479-1196"
+      ],
+      [
+       "us-employment-005",
+       "(683) 858-8814"
+      ],
+      [
+       "us-employment-006",
+       "(728) 938-4033"
+      ],
+      [
+       "us-employment-006",
+       "800.401.8141"
+      ],
+      [
+       "us-employment-007",
+       "(577) 669-0986"
+      ],
+      [
+       "us-employment-007",
+       "(969) 484-0366"
+      ],
+      [
+       "us-employment-008",
+       "(785) 393-6572"
+      ],
+      [
+       "us-employment-008",
+       "993-507-2617"
+      ],
+      [
+       "us-employment-009",
+       "(877) 449-2259"
+      ],
+      [
+       "us-employment-009",
+       "(702) 204-6792"
+      ]
+     ]
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 0.9709379128137384,
+     "recall_masked_ci": [
+      0.956389282919567,
+      0.9807308745481633
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-006",
+       "402905882"
+      ],
+      [
+       "us-employment-017",
+       "282332117"
+      ],
+      [
+       "us-employment-044",
+       "272908778"
+      ],
+      [
+       "us-employment-050",
+       "363323532"
+      ],
+      [
+       "us-employment-061",
+       "764226980"
+      ],
+      [
+       "us-employment-077",
+       "776328665"
+      ],
+      [
+       "us-employment-127",
+       "786403340"
+      ],
+      [
+       "us-intake-029",
+       "693521123"
+      ],
+      [
+       "us-intake-054",
+       "788409142"
+      ],
+      [
+       "us-intake-058",
+       "761538207"
+      ],
+      [
+       "us-intake-084",
+       "141900773"
+      ],
+      [
+       "us-intake-090",
+       "112936368"
+      ],
+      [
+       "us-intake-130",
+       "603720977"
+      ],
+      [
+       "us-intake-137",
+       "336690754"
+      ],
+      [
+       "us-deposit-066",
+       "791251752"
+      ],
+      [
+       "us-deposit-089",
+       "069770356"
+      ],
+      [
+       "us-deposit-103",
+       "710490253"
+      ],
+      [
+       "us-deposit-116",
+       "054873048"
+      ],
+      [
+       "us-deposit-126",
+       "272726328"
+      ],
+      [
+       "us-deposit-128",
+       "671720760"
+      ]
+     ]
+    },
+    "US_BANK_NUMBER": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 433,
+     "misses": []
+    },
+    "US_DRIVER_LICENSE": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 705,
+     "misses": []
+    },
+    "US_ITIN": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 111,
+     "misses": []
+    },
+    "US_PASSPORT": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 3,
+     "misses": []
+    },
+    "US_SSN": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 709,
+     "misses": []
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 0.7245508982035929,
+    "ci": [
+     0.7072984105246973,
+     0.7411586281879081
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.625491873396065,
+    "ci": [
+     0.6130051506773039,
+     0.6378137465210748
+    ]
+   },
+   "precision_any": 0.7743848017340303,
+   "precision_any_ci": [
+    0.7677767982663811,
+    0.780858440982943
+   ],
+   "masked_fragments": 15686,
+   "masked_fragments_ok": 12147,
+   "precision_chars": 0.8062344495529538,
+   "leak_rate": 0.9820359281437125,
+   "leak_ci": [
+    0.9717825882288574,
+    0.9886071987912856
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-employment-000",
+     [
+      "834-515-9940",
+      "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815",
+      "233-357-3523"
+     ]
+    ],
+    [
+     "us-employment-001",
+     [
+      "(954) 744-3505",
+      "(857) 773-0140",
+      "42 465 027"
+     ]
+    ],
+    [
+     "us-employment-002",
+     [
+      "887-810-7351",
+      "KING, Timothy",
+      "397-823-3181"
+     ]
+    ],
+    [
+     "us-employment-003",
+     [
+      "471-326-9629",
+      "465-241-5774",
+      "Q 315 404 755 203"
+     ]
+    ],
+    [
+     "us-employment-004",
+     [
+      "315-935-0474",
+      "522-560-6824",
+      "40 438 819"
+     ]
+    ],
+    [
+     "us-employment-005",
+     [
+      "626-479-1196",
+      "(683) 858-8814",
+      "065305407"
+     ]
+    ],
+    [
+     "us-employment-006",
+     [
+      "(728) 938-4033",
+      "402905882",
+      "800.401.8141"
+     ]
+    ],
+    [
+     "us-employment-007",
+     [
+      "(577) 669-0986",
+      "(969) 484-0366",
+      "126076109"
+     ]
+    ],
+    [
+     "us-employment-008",
+     [
+      "(785) 393-6572",
+      "993-507-2617",
+      "95 780 349"
+     ]
+    ],
+    [
+     "us-employment-009",
+     [
+      "(877) 449-2259",
+      "(702) 204-6792",
+      "523 312 865"
+     ]
+    ],
+    [
+     "us-employment-010",
+     [
+      "(892) 730-0806",
+      "248439336"
+     ]
+    ],
+    [
+     "us-employment-011",
+     [
+      "494-608-8457",
+      "1-697-794-0169",
+      "229302657"
+     ]
+    ],
+    [
+     "us-employment-012",
+     [
+      "666-697-5357",
+      "647-943-0064",
+      "23 932 497"
+     ]
+    ],
+    [
+     "us-employment-013",
+     [
+      "(264) 900-3898",
+      "100488823"
+     ]
+    ],
+    [
+     "us-employment-014",
+     [
+      "(901) 960-2189",
+      "(819) 228-4864",
+      "028554130"
+     ]
+    ],
+    [
+     "us-employment-015",
+     [
+      "217-428-9600",
+      "882-722-9790",
+      "649910823"
+     ]
+    ],
+    [
+     "us-employment-016",
+     [
+      "(876) 422-1201",
+      "525.738.4428",
+      "622045223"
+     ]
+    ],
+    [
+     "us-employment-017",
+     [
+      "674-221-5050",
+      "282332117",
+      "834-463-9829"
+     ]
+    ],
+    [
+     "us-employment-018",
+     [
+      "860-228-0795",
+      "(353) 586-3058",
+      "036934645"
+     ]
+    ],
+    [
+     "us-employment-019",
+     [
+      "(542) 402-9729",
+      "741-245-6010",
+      "99 804 595"
      ]
     ]
    ]
@@ -60499,6 +62566,867 @@
      ]
     ]
    ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.7887860642351661,
+     "recall_masked_ci": [
+      0.7695275358434257,
+      0.80683927377235
+     ],
+     "recall_exact": 0.24115405552531302,
+     "recall_partial": 1.0,
+     "precision_partial": 0.9654227557411273,
+     "pred": 7664,
+     "misses": [
+      [
+       "us-employment-000",
+       "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
+      ],
+      [
+       "us-employment-001",
+       "23861 Moss Lake, Suite 412, Cherylton, PA 84007"
+      ],
+      [
+       "us-employment-003",
+       "38023 Jessica Pine, Suite 496, South Jerry, MI 25306"
+      ],
+      [
+       "us-employment-006",
+       "01355 Michelle Branch, Fieldsshire, OR 34258"
+      ],
+      [
+       "us-employment-007",
+       "127 Pham Course, North Ashleyfurt, FL 32950"
+      ],
+      [
+       "us-employment-007",
+       "01090 Roy Flat, Unit 541, West Andreborough, IL 38032-0329"
+      ],
+      [
+       "us-employment-008",
+       "80209 Ortega Union, Moralestown, NV 93554"
+      ],
+      [
+       "us-employment-008",
+       "6278 Johnson Mission, Suite 771, Lisafort, CA 77977"
+      ],
+      [
+       "us-employment-009",
+       "56972 Le Pass, North Michael, AR 38583"
+      ],
+      [
+       "us-employment-011",
+       "347 Martinez Station, New James, OR 35809"
+      ],
+      [
+       "us-employment-012",
+       "35575 Anthony Canyon, Suite 420, East Brittany, PW 95096"
+      ],
+      [
+       "us-employment-013",
+       "0951 White Mills, Monroeburgh, CT 28610"
+      ],
+      [
+       "us-employment-020",
+       "118 Cox Station, South Mariaport, FL 19588"
+      ],
+      [
+       "us-employment-021",
+       "67876 Joan Divide, North Tylermouth, CA 73427"
+      ],
+      [
+       "us-employment-023",
+       "492 Taylor Knoll, Emmatown, AL 79228"
+      ],
+      [
+       "us-employment-026",
+       "9284 Craig Lock, Veronicaport, WI 96897"
+      ],
+      [
+       "us-employment-026",
+       "5039 Alexander Summit, Suite 569, Danielside, IL 42087"
+      ],
+      [
+       "us-employment-031",
+       "85025 Meghan Springs, Unit 656\nFletcherhaven, FL 16879-1209"
+      ],
+      [
+       "us-employment-034",
+       "56398 Gabriel Mount, Apt 17A, North Julia, MI 55902"
+      ],
+      [
+       "us-employment-037",
+       "859 Guerrero Prairie, North Gail, NH 63664"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 0.7295409181636726,
+     "recall_masked_ci": [
+      0.7011986888400495,
+      0.7561297811695423
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "252559037"
+      ],
+      [
+       "us-employment-003",
+       "091390868"
+      ],
+      [
+       "us-employment-004",
+       "257876362"
+      ],
+      [
+       "us-employment-010",
+       "248439336"
+      ],
+      [
+       "us-employment-014",
+       "028554130"
+      ],
+      [
+       "us-employment-015",
+       "649910823"
+      ],
+      [
+       "us-employment-018",
+       "036934645"
+      ],
+      [
+       "us-employment-020",
+       "698348776"
+      ],
+      [
+       "us-employment-021",
+       "662061212"
+      ],
+      [
+       "us-employment-022",
+       "702702253"
+      ],
+      [
+       "us-employment-025",
+       "112669724"
+      ],
+      [
+       "us-employment-026",
+       "128750737"
+      ],
+      [
+       "us-employment-028",
+       "291312235"
+      ],
+      [
+       "us-employment-031",
+       "034330199"
+      ],
+      [
+       "us-employment-033",
+       "240803313"
+      ],
+      [
+       "us-employment-034",
+       "302927441"
+      ],
+      [
+       "us-employment-035",
+       "079016274"
+      ],
+      [
+       "us-employment-036",
+       "256222726"
+      ],
+      [
+       "us-employment-038",
+       "329773461"
+      ],
+      [
+       "us-employment-039",
+       "019925587"
+      ]
+     ]
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 0.15251141552511416,
+     "pred": 1095,
+     "misses": []
+    },
+    "CRYPTO": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 164,
+     "misses": []
+    },
+    "DATE": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 1011,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 0.998003992015968,
+     "recall_masked_ci": [
+      0.988781268091048,
+      0.9996475777092978
+     ],
+     "recall_exact": 0.998003992015968,
+     "recall_partial": 0.998003992015968,
+     "precision_partial": 0.998003992015968,
+     "pred": 501,
+     "misses": [
+      [
+       "us-employment-036",
+       "1955-08-23"
+      ]
+     ]
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "DOCUMENT_ID": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 375,
+     "misses": []
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 501,
+     "misses": []
+    },
+    "IBAN": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 576,
+     "misses": []
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 0.763265306122449,
+     "recall_masked_ci": [
+      0.7062291570093501,
+      0.8121729108121075
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-lease-013",
+       "984-73-6319"
+      ],
+      [
+       "us-lease-090",
+       "908 55 4645"
+      ],
+      [
+       "us-lease-106",
+       "912-83-5285"
+      ],
+      [
+       "us-tax-002",
+       "995-64-4611"
+      ],
+      [
+       "us-tax-005",
+       "966-92-3185"
+      ],
+      [
+       "us-tax-007",
+       "985-77-8334"
+      ],
+      [
+       "us-tax-010",
+       "924-77-0665"
+      ],
+      [
+       "us-tax-011",
+       "952 92 9808"
+      ],
+      [
+       "us-tax-012",
+       "925-57-9634"
+      ],
+      [
+       "us-tax-016",
+       "951-52-2212"
+      ],
+      [
+       "us-tax-017",
+       "959 64 8774"
+      ],
+      [
+       "us-tax-022",
+       "962-65-9678"
+      ],
+      [
+       "us-tax-026",
+       "949-92-7176"
+      ],
+      [
+       "us-tax-032",
+       "953-64-9759"
+      ],
+      [
+       "us-tax-033",
+       "933-77-8600"
+      ],
+      [
+       "us-tax-034",
+       "954-88-3623"
+      ],
+      [
+       "us-tax-036",
+       "988-80-0521"
+      ],
+      [
+       "us-tax-039",
+       "962 76 4899"
+      ],
+      [
+       "us-tax-043",
+       "975-56-8651"
+      ],
+      [
+       "us-tax-045",
+       "986-92-5214"
+      ]
+     ]
+    },
+    "NATIONAL_ID": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 1001,
+     "misses": []
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 0.948502994011976,
+     "recall_masked_ci": [
+      0.9313522497080804,
+      0.9615457658409814
+     ],
+     "recall_exact": 0.681437125748503,
+     "recall_partial": 0.9425149700598803,
+     "precision_partial": 0.9692118226600985,
+     "pred": 812,
+     "misses": [
+      [
+       "us-intake-004",
+       "Gordon-Waters"
+      ],
+      [
+       "us-intake-013",
+       "Bush-Price"
+      ],
+      [
+       "us-intake-014",
+       "Waters-Galloway"
+      ],
+      [
+       "us-intake-041",
+       "Stone-Larson"
+      ],
+      [
+       "us-intake-047",
+       "Torres-Singleton"
+      ],
+      [
+       "us-intake-053",
+       "Russell-Vazquez"
+      ],
+      [
+       "us-intake-057",
+       "Lane-Lucero"
+      ],
+      [
+       "us-intake-063",
+       "Jones, Bishop and Collins"
+      ],
+      [
+       "us-intake-066",
+       "Chung, Lee and Durham"
+      ],
+      [
+       "us-intake-068",
+       "Greene-Rivera"
+      ],
+      [
+       "us-intake-078",
+       "Martinez-Arnold"
+      ],
+      [
+       "us-intake-081",
+       "Gomez-Wells"
+      ],
+      [
+       "us-intake-087",
+       "Lee, Garcia and Garcia"
+      ],
+      [
+       "us-intake-088",
+       "Collins, Cross and Gaines"
+      ],
+      [
+       "us-intake-089",
+       "West, Booth and Stephens"
+      ],
+      [
+       "us-intake-090",
+       "Arroyo-Jackson"
+      ],
+      [
+       "us-intake-095",
+       "Duncan-Glenn"
+      ],
+      [
+       "us-intake-109",
+       "Harris, Diaz and Berry"
+      ],
+      [
+       "us-intake-114",
+       "Hernandez, Hood and Neal"
+      ],
+      [
+       "us-intake-133",
+       "Jimenez, Ochoa and Floyd"
+      ]
+     ]
+    },
+    "PASSPORT": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 209,
+     "misses": []
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.9955877718247715,
+     "recall_masked_ci": [
+      0.9926070744530365,
+      0.9973698888302448
+     ],
+     "recall_exact": 0.8963126378821304,
+     "recall_partial": 0.9974787267570123,
+     "precision_partial": 0.7897727272727273,
+     "pred": 4400,
+     "misses": [
+      [
+       "us-intake-070",
+       "Jno V. Hill"
+      ],
+      [
+       "us-lease-037",
+       "Spencre"
+      ],
+      [
+       "us-lease-090",
+       "Christopher D. Townesnd"
+      ],
+      [
+       "us-lease-144",
+       "Zachary R. Sims"
+      ],
+      [
+       "us-lease-145",
+       "Drew D. Matrin"
+      ],
+      [
+       "us-deposit-051",
+       "Sarah S. hSannon"
+      ],
+      [
+       "us-deposit-128",
+       "Thomas D. Cunninghma"
+      ],
+      [
+       "us-claim-032",
+       "Young"
+      ],
+      [
+       "us-claim-034",
+       "Perez"
+      ],
+      [
+       "us-claim-041",
+       "Long"
+      ],
+      [
+       "us-claim-046",
+       "Shannon"
+      ],
+      [
+       "us-claim-117",
+       "Day"
+      ],
+      [
+       "us-claim-137",
+       "Robles"
+      ],
+      [
+       "us-tax-045",
+       "Roberto Wise"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 0.9933466400532269,
+     "recall_masked_ci": [
+      0.9877956992281755,
+      0.9963820670347153
+     ],
+     "recall_exact": 0.9600798403193613,
+     "recall_partial": 0.9600798403193613,
+     "precision_partial": 0.9876796714579056,
+     "pred": 1461,
+     "misses": [
+      [
+       "us-lease-015",
+       "835.940.9300"
+      ],
+      [
+       "us-lease-054",
+       "503.200.2971"
+      ],
+      [
+       "us-lease-120",
+       "663.993.4766"
+      ],
+      [
+       "us-lease-123",
+       "943.696.1825"
+      ],
+      [
+       "us-lease-139",
+       "904.892.4513"
+      ],
+      [
+       "us-claim-031",
+       "729.727.4524"
+      ],
+      [
+       "us-claim-143",
+       "1-541-411-5602"
+      ],
+      [
+       "us-tax-021",
+       "286-416-9047"
+      ],
+      [
+       "us-tax-113",
+       "222-265-0929"
+      ],
+      [
+       "us-tax-116",
+       "206-350-4637"
+      ]
+     ]
+    },
+    "PRODUCT": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 234,
+     "misses": []
+    },
+    "SOCIAL": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 65,
+     "misses": []
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 0.9828269484808454,
+     "recall_masked_ci": [
+      0.9708411346970124,
+      0.9899370351612077
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-016",
+       "833-09-1278"
+      ],
+      [
+       "us-employment-032",
+       "460 26 5573"
+      ],
+      [
+       "us-employment-036",
+       "077 90 1504"
+      ],
+      [
+       "us-employment-050",
+       "363323532"
+      ],
+      [
+       "us-employment-055",
+       "329-66-0028"
+      ],
+      [
+       "us-employment-089",
+       "872-20-5232"
+      ],
+      [
+       "us-employment-112",
+       "259 21 7831"
+      ],
+      [
+       "us-employment-140",
+       "597-55-2927"
+      ],
+      [
+       "us-employment-153",
+       "809-21-0352"
+      ],
+      [
+       "us-deposit-006",
+       "025-36-7080"
+      ],
+      [
+       "us-deposit-027",
+       "074 99 6910"
+      ],
+      [
+       "us-deposit-102",
+       "329-29-5706"
+      ],
+      [
+       "us-deposit-116",
+       "054873048"
+      ]
+     ]
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 0.8720059880239521,
+    "ci": [
+     0.8588022050574123,
+     0.8841416224098039
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.9238665526090676,
+    "ci": [
+     0.9167855107782374,
+     0.9303907916198306
+    ]
+   },
+   "precision_any": 0.8238576909661667,
+   "precision_any_ci": [
+    0.8185253581480212,
+    0.8290660620921504
+   ],
+   "masked_fragments": 20069,
+   "masked_fragments_ok": 16534,
+   "precision_chars": 0.8451749327181853,
+   "leak_rate": 0.3502994011976048,
+   "leak_ci": [
+    0.3213828837967633,
+    0.38035941837089415
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-employment-000",
+     [
+      "252559037"
+     ]
+    ],
+    [
+     "us-employment-003",
+     [
+      "091390868"
+     ]
+    ],
+    [
+     "us-employment-004",
+     [
+      "257876362"
+     ]
+    ],
+    [
+     "us-employment-010",
+     [
+      "248439336"
+     ]
+    ],
+    [
+     "us-employment-014",
+     [
+      "028554130"
+     ]
+    ],
+    [
+     "us-employment-015",
+     [
+      "649910823"
+     ]
+    ],
+    [
+     "us-employment-016",
+     [
+      "833-09-1278"
+     ]
+    ],
+    [
+     "us-employment-018",
+     [
+      "036934645"
+     ]
+    ],
+    [
+     "us-employment-020",
+     [
+      "698348776"
+     ]
+    ],
+    [
+     "us-employment-021",
+     [
+      "662061212"
+     ]
+    ],
+    [
+     "us-employment-022",
+     [
+      "702702253"
+     ]
+    ],
+    [
+     "us-employment-025",
+     [
+      "112669724"
+     ]
+    ],
+    [
+     "us-employment-026",
+     [
+      "128750737"
+     ]
+    ],
+    [
+     "us-employment-028",
+     [
+      "291312235"
+     ]
+    ],
+    [
+     "us-employment-031",
+     [
+      "034330199"
+     ]
+    ],
+    [
+     "us-employment-032",
+     [
+      "460 26 5573"
+     ]
+    ],
+    [
+     "us-employment-033",
+     [
+      "240803313"
+     ]
+    ],
+    [
+     "us-employment-034",
+     [
+      "302927441"
+     ]
+    ],
+    [
+     "us-employment-035",
+     [
+      "079016274"
+     ]
+    ],
+    [
+     "us-employment-036",
+     [
+      "1955-08-23",
+      "077 90 1504",
+      "256222726"
+     ]
+    ]
+   ]
   }
  },
  "privacy_filter": {
@@ -78379,6 +81307,762 @@
      ]
     ]
    ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ACCOUNT_NUMBER": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 3789,
+     "misses": []
+    },
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.763745236799129,
+     "recall_masked_ci": [
+      0.7437820856024923,
+      0.7826075831229428
+     ],
+     "recall_exact": 0.6646706586826348,
+     "recall_partial": 0.9139902014153511,
+     "precision_partial": 0.9722567287784679,
+     "pred": 2415,
+     "misses": [
+      [
+       "us-employment-000",
+       "033 Lee Square, Port Jacob, SD 38982"
+      ],
+      [
+       "us-employment-001",
+       "51208 Diaz Greens, Reginaldport, WA 98275"
+      ],
+      [
+       "us-employment-006",
+       "01355 Michelle Branch, Fieldsshire, OR 34258"
+      ],
+      [
+       "us-employment-011",
+       "347 Martinez Station, New James, OR 35809"
+      ],
+      [
+       "us-employment-012",
+       "9330 Courtney Manors, Lake Michaelburgh, MH 37006"
+      ],
+      [
+       "us-employment-015",
+       "295 Howell Creek, New Anthonyfurt, OR 52451"
+      ],
+      [
+       "us-employment-016",
+       "7940 Melissa Inlet, West Sheri, MO 53185"
+      ],
+      [
+       "us-employment-017",
+       "3153 Mark Glen, Lake Jonathanville, WV 29889"
+      ],
+      [
+       "us-employment-018",
+       "231 Martinez Freeway, Schmidtview, AK 47733"
+      ],
+      [
+       "us-employment-018",
+       "342 Warren Drive, Shannonland, CA 80412"
+      ],
+      [
+       "us-employment-019",
+       "523 Michael Island, Apt 34D, Jessicafurt, WV 14260"
+      ],
+      [
+       "us-employment-024",
+       "917 Myers Groves, East Kristen, IN 95700"
+      ],
+      [
+       "us-employment-031",
+       "4996 Rangel Lakes, Port James, IN 16798"
+      ],
+      [
+       "us-employment-032",
+       "3969 Tyler Square, Lake Rachelhaven, SD 94373"
+      ],
+      [
+       "us-employment-035",
+       "5413 Phillips Hill, Shelbybury, DC 66889"
+      ],
+      [
+       "us-employment-037",
+       "859 Guerrero Prairie, North Gail, NH 63664"
+      ],
+      [
+       "us-employment-041",
+       "93249 Wang Drives, Josephmouth, NH 37845"
+      ],
+      [
+       "us-employment-046",
+       "406 Olivia Grove, Port Wendy, NE 08496"
+      ],
+      [
+       "us-employment-048",
+       "554 John Route, Carrollton, NJ 11721"
+      ],
+      [
+       "us-employment-049",
+       "7703 Tammy Cove, Lake Paula, KS 20660"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 0.9960079840319361,
+     "recall_masked_ci": [
+      0.9897806260798043,
+      0.9984465460713574
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-deposit-000",
+       "214229826"
+      ],
+      [
+       "us-tax-036",
+       "707380900"
+      ],
+      [
+       "us-tax-047",
+       "126695632"
+      ],
+      [
+       "us-tax-055",
+       "239210108"
+      ]
+     ]
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "DATE": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 1548,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 0.9960079840319361,
+     "recall_masked_ci": [
+      0.9855626224788891,
+      0.9989045846609343
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-claim-049",
+       "87 700 881"
+      ],
+      [
+       "us-claim-091",
+       "YS605898"
+      ]
+     ]
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 0.812375249500998,
+     "recall_masked_ci": [
+      0.775858723638953,
+      0.8441377267328071
+     ],
+     "recall_exact": 0.810379241516966,
+     "recall_partial": 0.810379241516966,
+     "precision_partial": 1.0,
+     "pred": 406,
+     "misses": [
+      [
+       "us-claim-001",
+       "claims@woods.com"
+      ],
+      [
+       "us-claim-002",
+       "claims@cross.com"
+      ],
+      [
+       "us-claim-003",
+       "claims@jones.info"
+      ],
+      [
+       "us-claim-005",
+       "claims@harper-miller.com"
+      ],
+      [
+       "us-claim-007",
+       "claims@crosby.org"
+      ],
+      [
+       "us-claim-008",
+       "claims@leblanc.com"
+      ],
+      [
+       "us-claim-011",
+       "claims@olsen-mccoy.com"
+      ],
+      [
+       "us-claim-012",
+       "claims@dudley-crawford.com"
+      ],
+      [
+       "us-claim-014",
+       "claims@booth.com"
+      ],
+      [
+       "us-claim-015",
+       "claims@smith.net"
+      ],
+      [
+       "us-claim-016",
+       "claims@brown.org"
+      ],
+      [
+       "us-claim-019",
+       "claims@koch.com"
+      ],
+      [
+       "us-claim-020",
+       "claims@scott-black.info"
+      ],
+      [
+       "us-claim-024",
+       "claims@horne-mendoza.com"
+      ],
+      [
+       "us-claim-027",
+       "claims@myers.biz"
+      ],
+      [
+       "us-claim-030",
+       "claims@booker.com"
+      ],
+      [
+       "us-claim-031",
+       "claims@castaneda.org"
+      ],
+      [
+       "us-claim-036",
+       "claims@payne.com"
+      ],
+      [
+       "us-claim-038",
+       "claims@brown-gray.net"
+      ],
+      [
+       "us-claim-041",
+       "claims@burns.com"
+      ]
+     ]
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 0.9836734693877551,
+     "recall_masked_ci": [
+      0.9587799131142327,
+      0.9936331882321661
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-tax-033",
+       "933-77-8600"
+      ],
+      [
+       "us-tax-055",
+       "980-75-1276"
+      ],
+      [
+       "us-tax-108",
+       "995-60-6998"
+      ],
+      [
+       "us-tax-145",
+       "911 79 7276"
+      ]
+     ]
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 0.3197604790419162,
+     "recall_masked_ci": [
+      0.2890134915058084,
+      0.35215833402120406
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "Durham Group"
+      ],
+      [
+       "us-employment-001",
+       "Allen, Walters and Gomez"
+      ],
+      [
+       "us-employment-003",
+       "Christensen, Smith and Peters"
+      ],
+      [
+       "us-employment-005",
+       "Miller-Bryant"
+      ],
+      [
+       "us-employment-006",
+       "Brewer Group"
+      ],
+      [
+       "us-employment-007",
+       "Lee, Elliott and Bennett"
+      ],
+      [
+       "us-employment-011",
+       "Vaughn Inc"
+      ],
+      [
+       "us-employment-012",
+       "Cunningham, Fowler and Evans"
+      ],
+      [
+       "us-employment-013",
+       "Holden-Hayes"
+      ],
+      [
+       "us-employment-014",
+       "Burns-Mills"
+      ],
+      [
+       "us-employment-015",
+       "Jones and Sons"
+      ],
+      [
+       "us-employment-016",
+       "Dean, Owen and Morgan"
+      ],
+      [
+       "us-employment-018",
+       "Patterson Ltd"
+      ],
+      [
+       "us-employment-019",
+       "Riddle, Nichols and Fox"
+      ],
+      [
+       "us-employment-020",
+       "Torres, Grant and Cannon"
+      ],
+      [
+       "us-employment-021",
+       "Fitzgerald, Alexander and Taylor"
+      ],
+      [
+       "us-employment-022",
+       "Gonzales, Moon and Castro"
+      ],
+      [
+       "us-employment-023",
+       "Ramos, Sanchez and Middleton"
+      ],
+      [
+       "us-employment-024",
+       "White Group"
+      ],
+      [
+       "us-employment-027",
+       "Knapp-Cooper"
+      ]
+     ]
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.9968484084462653,
+     "recall_masked_ci": [
+      0.994207977789861,
+      0.9982872098833299
+     ],
+     "recall_exact": 0.8736211786952411,
+     "recall_partial": 0.9968484084462653,
+     "precision_partial": 0.7701093560145807,
+     "pred": 4115,
+     "misses": [
+      [
+       "us-intake-026",
+       "Angle C. Stone"
+      ],
+      [
+       "us-intake-031",
+       "Lauren K. Rosario"
+      ],
+      [
+       "us-intake-078",
+       "MORENO, Travis"
+      ],
+      [
+       "us-intake-144",
+       "Linda V. Day"
+      ],
+      [
+       "us-lease-006",
+       "Olivia English"
+      ],
+      [
+       "us-lease-101",
+       "Cindy Lane"
+      ],
+      [
+       "us-lease-106",
+       "Victor Woods"
+      ],
+      [
+       "us-lease-160",
+       "Lacey Cole"
+      ],
+      [
+       "us-claim-030",
+       "Klein"
+      ],
+      [
+       "us-claim-117",
+       "Day"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 0.8423153692614771,
+     "recall_masked_ci": [
+      0.8230204280960404,
+      0.8598648864585884
+     ],
+     "recall_exact": 0.7731204258150366,
+     "recall_partial": 0.7751164337990686,
+     "precision_partial": 0.9931798806479113,
+     "pred": 1173,
+     "misses": [
+      [
+       "us-employment-000",
+       "834-515-9940"
+      ],
+      [
+       "us-employment-015",
+       "217-428-9600"
+      ],
+      [
+       "us-employment-024",
+       "648-242-6760"
+      ],
+      [
+       "us-employment-032",
+       "539-810-8798"
+      ],
+      [
+       "us-employment-041",
+       "412-797-8833"
+      ],
+      [
+       "us-employment-060",
+       "923-940-8234"
+      ],
+      [
+       "us-employment-069",
+       "(784) 735-0765"
+      ],
+      [
+       "us-employment-073",
+       "(978) 843-3593"
+      ],
+      [
+       "us-employment-089",
+       "(866) 475-6490"
+      ],
+      [
+       "us-employment-105",
+       "(393) 486-8251"
+      ],
+      [
+       "us-employment-112",
+       "410-599-4732"
+      ],
+      [
+       "us-employment-114",
+       "(480) 217-4718"
+      ],
+      [
+       "us-employment-121",
+       "900-740-3844"
+      ],
+      [
+       "us-employment-122",
+       "(739) 768-1903"
+      ],
+      [
+       "us-employment-132",
+       "(386) 867-3229"
+      ],
+      [
+       "us-employment-146",
+       "(335) 356-2687"
+      ],
+      [
+       "us-employment-154",
+       "525-367-2525"
+      ],
+      [
+       "us-employment-161",
+       "(313) 510-5930"
+      ],
+      [
+       "us-intake-082",
+       "(622) 504-3901"
+      ],
+      [
+       "us-intake-091",
+       "(558) 610-2996"
+      ]
+     ]
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9949508544222607,
+      1.0
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "URL": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 1,
+     "misses": []
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 0.9962574850299402,
+    "ci": [
+     0.9931241874969085,
+     0.9979658680579494
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.8268605645851155,
+    "ci": [
+     0.8169465490470768,
+     0.8363452070504042
+    ]
+   },
+   "precision_any": 0.8339406559083811,
+   "precision_any_ci": [
+    0.8275555730937266,
+    0.8401349898521636
+   ],
+   "masked_fragments": 13447,
+   "masked_fragments_ok": 11214,
+   "precision_chars": 0.867141616345438,
+   "leak_rate": 0.4880239520958084,
+   "leak_ci": [
+    0.45717832407202336,
+    0.5189610601013892
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-employment-000",
+     [
+      "Durham Group",
+      "033 Lee Square, Port Jacob, SD 38982",
+      "834-515-9940"
+     ]
+    ],
+    [
+     "us-employment-005",
+     [
+      "Miller-Bryant"
+     ]
+    ],
+    [
+     "us-employment-006",
+     [
+      "Brewer Group",
+      "01355 Michelle Branch, Fieldsshire, OR 34258"
+     ]
+    ],
+    [
+     "us-employment-011",
+     [
+      "Vaughn Inc",
+      "347 Martinez Station, New James, OR 35809"
+     ]
+    ],
+    [
+     "us-employment-012",
+     [
+      "Cunningham, Fowler and Evans"
+     ]
+    ],
+    [
+     "us-employment-013",
+     [
+      "Holden-Hayes"
+     ]
+    ],
+    [
+     "us-employment-014",
+     [
+      "Burns-Mills"
+     ]
+    ],
+    [
+     "us-employment-015",
+     [
+      "Jones and Sons",
+      "295 Howell Creek, New Anthonyfurt, OR 52451",
+      "217-428-9600"
+     ]
+    ],
+    [
+     "us-employment-018",
+     [
+      "Patterson Ltd",
+      "231 Martinez Freeway, Schmidtview, AK 47733"
+     ]
+    ],
+    [
+     "us-employment-024",
+     [
+      "White Group",
+      "917 Myers Groves, East Kristen, IN 95700",
+      "648-242-6760"
+     ]
+    ],
+    [
+     "us-employment-027",
+     [
+      "Knapp-Cooper"
+     ]
+    ],
+    [
+     "us-employment-028",
+     [
+      "Jarvis and Sons"
+     ]
+    ],
+    [
+     "us-employment-031",
+     [
+      "Black LLC",
+      "4996 Rangel Lakes, Port James, IN 16798"
+     ]
+    ],
+    [
+     "us-employment-032",
+     [
+      "Watson, Harris and Duncan",
+      "3969 Tyler Square, Lake Rachelhaven, SD 94373",
+      "539-810-8798"
+     ]
+    ],
+    [
+     "us-employment-034",
+     [
+      "Rosales PLC"
+     ]
+    ],
+    [
+     "us-employment-035",
+     [
+      "Simmons Inc",
+      "5413 Phillips Hill, Shelbybury, DC 66889"
+     ]
+    ],
+    [
+     "us-employment-037",
+     [
+      "Houston, Norris and Meza",
+      "859 Guerrero Prairie, North Gail, NH 63664"
+     ]
+    ],
+    [
+     "us-employment-041",
+     [
+      "Smith LLC",
+      "93249 Wang Drives, Josephmouth, NH 37845",
+      "412-797-8833"
+     ]
+    ],
+    [
+     "us-employment-044",
+     [
+      "Diaz, Gonzalez and Woods",
+      "Jeffery Woods",
+      "Jeffery Woods"
+     ]
+    ],
+    [
+     "us-employment-046",
+     [
+      "Rogers Group",
+      "406 Olivia Grove, Port Wendy, NE 08496"
+     ]
+    ]
+   ]
   }
  },
  "prompt_anonymizer": {
@@ -87418,6 +91102,1084 @@
      ]
     ]
    ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.001633097441480675,
+     "recall_masked_ci": [
+      0.0005555424411056325,
+      0.004790707882659322
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.6271094175285792,
+     "precision_partial": 0.8293228875209849,
+     "pred": 1787,
+     "misses": [
+      [
+       "us-employment-000",
+       "033 Lee Square, Port Jacob, SD 38982"
+      ],
+      [
+       "us-employment-000",
+       "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
+      ],
+      [
+       "us-employment-001",
+       "51208 Diaz Greens, Reginaldport, WA 98275"
+      ],
+      [
+       "us-employment-001",
+       "23861 Moss Lake, Suite 412, Cherylton, PA 84007"
+      ],
+      [
+       "us-employment-002",
+       "6799 Lindsey Walk, Sherristad, PA 49775"
+      ],
+      [
+       "us-employment-002",
+       "6962 Rodriguez Meadow, Suite 383\nNorth Kelly, ME 97402"
+      ],
+      [
+       "us-employment-003",
+       "8884 Stephen Bypass, Alvaradotown, MT 14831"
+      ],
+      [
+       "us-employment-003",
+       "38023 Jessica Pine, Suite 496, South Jerry, MI 25306"
+      ],
+      [
+       "us-employment-004",
+       "628 Andrea Garden, West Karen, NE 12376"
+      ],
+      [
+       "us-employment-004",
+       "5852 Breanna Rue, Unit 283, Edwardsfort, PA 50467"
+      ],
+      [
+       "us-employment-005",
+       "00143 Little Villages, Port Victoria, NH 95871"
+      ],
+      [
+       "us-employment-005",
+       "2465 Glenn Mission, Calebville, VT 54026"
+      ],
+      [
+       "us-employment-006",
+       "01355 Michelle Branch, Fieldsshire, OR 34258"
+      ],
+      [
+       "us-employment-006",
+       "51361 Samantha Courts, Suite 141, Joyceland, IL 88859-7950"
+      ],
+      [
+       "us-employment-007",
+       "127 Pham Course, North Ashleyfurt, FL 32950"
+      ],
+      [
+       "us-employment-007",
+       "01090 Roy Flat, Unit 541, West Andreborough, IL 38032-0329"
+      ],
+      [
+       "us-employment-008",
+       "80209 Ortega Union, Moralestown, NV 93554"
+      ],
+      [
+       "us-employment-008",
+       "6278 Johnson Mission, Suite 771, Lisafort, CA 77977"
+      ],
+      [
+       "us-employment-009",
+       "56972 Le Pass, North Michael, AR 38583"
+      ],
+      [
+       "us-employment-009",
+       "4624 Snyder Avenue, Apt 5D\nLake John, NY 09424"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 0.25449101796407186,
+     "recall_masked_ci": [
+      0.22849367017404154,
+      0.2823637053809166
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "252559037"
+      ],
+      [
+       "us-employment-000",
+       "525120855494"
+      ],
+      [
+       "us-employment-001",
+       "659259312"
+      ],
+      [
+       "us-employment-002",
+       "327471901"
+      ],
+      [
+       "us-employment-004",
+       "257876362"
+      ],
+      [
+       "us-employment-004",
+       "170369591"
+      ],
+      [
+       "us-employment-005",
+       "1361817513"
+      ],
+      [
+       "us-employment-006",
+       "662706221"
+      ],
+      [
+       "us-employment-006",
+       "962041038642"
+      ],
+      [
+       "us-employment-007",
+       "126076109"
+      ],
+      [
+       "us-employment-008",
+       "700017780"
+      ],
+      [
+       "us-employment-009",
+       "713716885"
+      ],
+      [
+       "us-employment-010",
+       "248439336"
+      ],
+      [
+       "us-employment-010",
+       "037075413741"
+      ],
+      [
+       "us-employment-011",
+       "229302657"
+      ],
+      [
+       "us-employment-012",
+       "241157288"
+      ],
+      [
+       "us-employment-013",
+       "100488823"
+      ],
+      [
+       "us-employment-013",
+       "776027067875"
+      ],
+      [
+       "us-employment-014",
+       "979701513"
+      ],
+      [
+       "us-employment-015",
+       "649910823"
+      ]
+     ]
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 167,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 0.007984031936127744,
+     "recall_masked_ci": [
+      0.0031090381700533843,
+      0.02034703201116781
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "10/03/1999"
+      ],
+      [
+       "us-employment-001",
+       "05/23/1951"
+      ],
+      [
+       "us-employment-002",
+       "1967-08-16"
+      ],
+      [
+       "us-employment-003",
+       "1990-04-21"
+      ],
+      [
+       "us-employment-004",
+       "2001-02-11"
+      ],
+      [
+       "us-employment-005",
+       "1966-10-03"
+      ],
+      [
+       "us-employment-006",
+       "September 28, 1980"
+      ],
+      [
+       "us-employment-007",
+       "March 11, 1978"
+      ],
+      [
+       "us-employment-008",
+       "12/14/1986"
+      ],
+      [
+       "us-employment-009",
+       "1979-09-25"
+      ],
+      [
+       "us-employment-010",
+       "02/01/1998"
+      ],
+      [
+       "us-employment-011",
+       "November 24, 1979"
+      ],
+      [
+       "us-employment-012",
+       "June 1, 1952"
+      ],
+      [
+       "us-employment-013",
+       "1966-12-10"
+      ],
+      [
+       "us-employment-014",
+       "08/27/1954"
+      ],
+      [
+       "us-employment-015",
+       "August 1, 1962"
+      ],
+      [
+       "us-employment-016",
+       "1958-07-20"
+      ],
+      [
+       "us-employment-017",
+       "04/25/1987"
+      ],
+      [
+       "us-employment-018",
+       "February 3, 1977"
+      ],
+      [
+       "us-employment-019",
+       "08/06/1974"
+      ]
+     ]
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 0.03592814371257485,
+     "recall_masked_ci": [
+      0.022844943335997257,
+      0.05607406809253795
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "T9908621"
+      ],
+      [
+       "us-employment-001",
+       "42 465 027"
+      ],
+      [
+       "us-employment-002",
+       "H5784012"
+      ],
+      [
+       "us-employment-003",
+       "Q 315 404 755 203"
+      ],
+      [
+       "us-employment-004",
+       "40 438 819"
+      ],
+      [
+       "us-employment-005",
+       "L5794 02242 46692"
+      ],
+      [
+       "us-employment-006",
+       "F649-2103-0636"
+      ],
+      [
+       "us-employment-007",
+       "E750-3981-0678"
+      ],
+      [
+       "us-employment-008",
+       "95 780 349"
+      ],
+      [
+       "us-employment-009",
+       "523 312 865"
+      ],
+      [
+       "us-employment-010",
+       "X2046979"
+      ],
+      [
+       "us-employment-011",
+       "I136-746-09-696-5"
+      ],
+      [
+       "us-employment-012",
+       "23 932 497"
+      ],
+      [
+       "us-employment-013",
+       "P823-9025-1868"
+      ],
+      [
+       "us-employment-014",
+       "F840-5749-7379"
+      ],
+      [
+       "us-employment-015",
+       "42191970"
+      ],
+      [
+       "us-employment-016",
+       "X0583152"
+      ],
+      [
+       "us-employment-017",
+       "Y211-3934-8500"
+      ],
+      [
+       "us-employment-018",
+       "G6184904"
+      ],
+      [
+       "us-employment-019",
+       "99 804 595"
+      ]
+     ]
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 501,
+     "misses": []
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 0.012244897959183673,
+     "recall_masked_ci": [
+      0.004172872119330246,
+      0.0353767851726981
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-lease-002",
+       "944-94-4587"
+      ],
+      [
+       "us-lease-005",
+       "945-82-4477"
+      ],
+      [
+       "us-lease-008",
+       "986-58-7522"
+      ],
+      [
+       "us-lease-010",
+       "918790505"
+      ],
+      [
+       "us-lease-013",
+       "984-73-6319"
+      ],
+      [
+       "us-lease-014",
+       "933 81 4280"
+      ],
+      [
+       "us-lease-015",
+       "996618526"
+      ],
+      [
+       "us-lease-017",
+       "937-80-7998"
+      ],
+      [
+       "us-lease-020",
+       "965 77 6924"
+      ],
+      [
+       "us-lease-023",
+       "935-74-4868"
+      ],
+      [
+       "us-lease-026",
+       "969969725"
+      ],
+      [
+       "us-lease-027",
+       "946-83-1480"
+      ],
+      [
+       "us-lease-029",
+       "945-58-4884"
+      ],
+      [
+       "us-lease-031",
+       "930-63-6402"
+      ],
+      [
+       "us-lease-036",
+       "936-88-0586"
+      ],
+      [
+       "us-lease-037",
+       "956815125"
+      ],
+      [
+       "us-lease-039",
+       "987 74 5203"
+      ],
+      [
+       "us-lease-040",
+       "925-54-1166"
+      ],
+      [
+       "us-lease-042",
+       "970-92-4465"
+      ],
+      [
+       "us-lease-043",
+       "936 55 7309"
+      ]
+     ]
+    },
+    "JP_MY_NUMBER": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 13,
+     "misses": []
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 0.1592814371257485,
+     "recall_masked_ci": [
+      0.13602851602630678,
+      0.18565510099983973
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-000",
+       "Durham Group"
+      ],
+      [
+       "us-employment-001",
+       "Allen, Walters and Gomez"
+      ],
+      [
+       "us-employment-003",
+       "Christensen, Smith and Peters"
+      ],
+      [
+       "us-employment-004",
+       "Bishop-Howard"
+      ],
+      [
+       "us-employment-005",
+       "Miller-Bryant"
+      ],
+      [
+       "us-employment-006",
+       "Brewer Group"
+      ],
+      [
+       "us-employment-007",
+       "Lee, Elliott and Bennett"
+      ],
+      [
+       "us-employment-011",
+       "Vaughn Inc"
+      ],
+      [
+       "us-employment-012",
+       "Cunningham, Fowler and Evans"
+      ],
+      [
+       "us-employment-014",
+       "Burns-Mills"
+      ],
+      [
+       "us-employment-015",
+       "Jones and Sons"
+      ],
+      [
+       "us-employment-016",
+       "Dean, Owen and Morgan"
+      ],
+      [
+       "us-employment-017",
+       "Walls, Mullins and Tran"
+      ],
+      [
+       "us-employment-018",
+       "Patterson Ltd"
+      ],
+      [
+       "us-employment-019",
+       "Riddle, Nichols and Fox"
+      ],
+      [
+       "us-employment-020",
+       "Torres, Grant and Cannon"
+      ],
+      [
+       "us-employment-021",
+       "Fitzgerald, Alexander and Taylor"
+      ],
+      [
+       "us-employment-022",
+       "Gonzales, Moon and Castro"
+      ],
+      [
+       "us-employment-023",
+       "Ramos, Sanchez and Middleton"
+      ],
+      [
+       "us-employment-024",
+       "White Group"
+      ]
+     ]
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.9814056098329657,
+     "recall_masked_ci": [
+      0.9760899634966902,
+      0.9855569754001061
+     ],
+     "recall_exact": 0.9060825716987079,
+     "recall_partial": 0.9908603844941696,
+     "precision_partial": 0.5915932452276065,
+     "pred": 5448,
+     "misses": [
+      [
+       "us-employment-001",
+       "ROGERS, Daniel"
+      ],
+      [
+       "us-employment-002",
+       "KING, Timothy"
+      ],
+      [
+       "us-employment-012",
+       "MILLER, Dylan"
+      ],
+      [
+       "us-employment-019",
+       "MOORE, Paul"
+      ],
+      [
+       "us-employment-034",
+       "LYNCH, Laruen"
+      ],
+      [
+       "us-employment-043",
+       "DUKE, Michael"
+      ],
+      [
+       "us-employment-054",
+       "MCDONALD, Daniel"
+      ],
+      [
+       "us-employment-065",
+       "SAUNDERS, Joseph"
+      ],
+      [
+       "us-employment-069",
+       "MILLS, Julie"
+      ],
+      [
+       "us-employment-075",
+       "Christian R. Wheeler"
+      ],
+      [
+       "us-employment-075",
+       "Christian Wheeler"
+      ],
+      [
+       "us-employment-080",
+       "THOMPSON, Lori"
+      ],
+      [
+       "us-employment-090",
+       "DAVIDSON, David"
+      ],
+      [
+       "us-employment-095",
+       "BELL, Christopher"
+      ],
+      [
+       "us-employment-111",
+       "HAYNES, Michelle"
+      ],
+      [
+       "us-employment-159",
+       "BANKS, Dawn"
+      ],
+      [
+       "us-employment-159",
+       "Dawn Banks"
+      ],
+      [
+       "us-intake-002",
+       "Christian Cooper"
+      ],
+      [
+       "us-intake-020",
+       "WHEELER, Kerri"
+      ],
+      [
+       "us-intake-022",
+       "TORRES, Stephen"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 0.9820359281437125,
+     "recall_masked_ci": [
+      0.9739889561911437,
+      0.9876250581817008
+     ],
+     "recall_exact": 0.9507651363938789,
+     "recall_partial": 1.0,
+     "precision_partial": 0.819672131147541,
+     "pred": 1891,
+     "misses": [
+      [
+       "us-employment-078",
+       "1-768-397-2009"
+      ],
+      [
+       "us-employment-143",
+       "1-462-727-4324"
+      ],
+      [
+       "us-intake-027",
+       "1-355-474-7157"
+      ],
+      [
+       "us-intake-050",
+       "1-955-831-4265"
+      ],
+      [
+       "us-intake-088",
+       "1-245-734-4239"
+      ],
+      [
+       "us-intake-110",
+       "1-841-919-7504"
+      ],
+      [
+       "us-intake-140",
+       "1-752-307-6637"
+      ],
+      [
+       "us-intake-147",
+       "1-338-673-9244"
+      ],
+      [
+       "us-intake-147",
+       "1-987-363-3133"
+      ],
+      [
+       "us-intake-151",
+       "1-649-724-6183"
+      ],
+      [
+       "us-lease-009",
+       "1-674-499-9670"
+      ],
+      [
+       "us-lease-017",
+       "1-982-315-1256"
+      ],
+      [
+       "us-lease-019",
+       "1-255-237-7310"
+      ],
+      [
+       "us-lease-021",
+       "1-427-544-1032"
+      ],
+      [
+       "us-lease-043",
+       "1-665-963-4026"
+      ],
+      [
+       "us-lease-051",
+       "1-381-488-1901"
+      ],
+      [
+       "us-lease-097",
+       "1-861-754-4324"
+      ],
+      [
+       "us-lease-109",
+       "1-966-485-9676"
+      ],
+      [
+       "us-lease-136",
+       "1-834-479-6263"
+      ],
+      [
+       "us-lease-144",
+       "1-436-595-4364"
+      ]
+     ]
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 0.07001321003963012,
+     "recall_masked_ci": [
+      0.05392310771580325,
+      0.09044544416148634
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": [
+      [
+       "us-employment-001",
+       "368-10-1462"
+      ],
+      [
+       "us-employment-002",
+       "019-37-0279"
+      ],
+      [
+       "us-employment-003",
+       "149-80-8345"
+      ],
+      [
+       "us-employment-004",
+       "172-14-3514"
+      ],
+      [
+       "us-employment-005",
+       "203-75-9069"
+      ],
+      [
+       "us-employment-006",
+       "402905882"
+      ],
+      [
+       "us-employment-007",
+       "551-20-1948"
+      ],
+      [
+       "us-employment-008",
+       "673-09-5063"
+      ],
+      [
+       "us-employment-009",
+       "284-74-9957"
+      ],
+      [
+       "us-employment-010",
+       "880-90-1923"
+      ],
+      [
+       "us-employment-011",
+       "696 10 6914"
+      ],
+      [
+       "us-employment-013",
+       "408-78-6972"
+      ],
+      [
+       "us-employment-014",
+       "343-80-6751"
+      ],
+      [
+       "us-employment-015",
+       "108 14 8826"
+      ],
+      [
+       "us-employment-016",
+       "833-09-1278"
+      ],
+      [
+       "us-employment-017",
+       "282332117"
+      ],
+      [
+       "us-employment-018",
+       "558-92-3704"
+      ],
+      [
+       "us-employment-019",
+       "118-37-8820"
+      ],
+      [
+       "us-employment-020",
+       "322-55-7250"
+      ],
+      [
+       "us-employment-021",
+       "766565622"
+      ]
+     ]
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 0.18562874251497005,
+    "ci": [
+     0.1713412291638155,
+     0.20081891663853685
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.5560307955517536,
+    "ci": [
+     0.5432604641752932,
+     0.5687275233263687
+    ]
+   },
+   "precision_any": 0.9729784847557866,
+   "precision_any_ci": [
+    0.9695793870290694,
+    0.976007177124611
+   ],
+   "masked_fragments": 9807,
+   "masked_fragments_ok": 9542,
+   "precision_chars": 0.9859979309969328,
+   "leak_rate": 0.9960079840319361,
+   "leak_ci": [
+    0.9897806260798043,
+    0.9984465460713574
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-employment-000",
+     [
+      "Durham Group",
+      "10/03/1999",
+      "21480 Samantha Crescent, Apt 16B, New Richardland, CA 22815"
+     ]
+    ],
+    [
+     "us-employment-001",
+     [
+      "ROGERS, Daniel",
+      "05/23/1951",
+      "368-10-1462"
+     ]
+    ],
+    [
+     "us-employment-002",
+     [
+      "KING, Timothy",
+      "1967-08-16",
+      "019-37-0279"
+     ]
+    ],
+    [
+     "us-employment-003",
+     [
+      "1990-04-21",
+      "149-80-8345",
+      "Q 315 404 755 203"
+     ]
+    ],
+    [
+     "us-employment-004",
+     [
+      "Bishop-Howard",
+      "2001-02-11",
+      "172-14-3514"
+     ]
+    ],
+    [
+     "us-employment-005",
+     [
+      "Miller-Bryant",
+      "1966-10-03",
+      "203-75-9069"
+     ]
+    ],
+    [
+     "us-employment-006",
+     [
+      "Brewer Group",
+      "September 28, 1980",
+      "402905882"
+     ]
+    ],
+    [
+     "us-employment-007",
+     [
+      "March 11, 1978",
+      "551-20-1948",
+      "E750-3981-0678"
+     ]
+    ],
+    [
+     "us-employment-008",
+     [
+      "80209 Ortega Union, Moralestown, NV 93554",
+      "12/14/1986",
+      "673-09-5063"
+     ]
+    ],
+    [
+     "us-employment-009",
+     [
+      "1979-09-25",
+      "284-74-9957",
+      "523 312 865"
+     ]
+    ],
+    [
+     "us-employment-010",
+     [
+      "02/01/1998",
+      "880-90-1923",
+      "65041 Thomas Corners\nNew Christopher, CA 51892"
+     ]
+    ],
+    [
+     "us-employment-011",
+     [
+      "Vaughn Inc",
+      "November 24, 1979",
+      "696 10 6914"
+     ]
+    ],
+    [
+     "us-employment-012",
+     [
+      "MILLER, Dylan",
+      "June 1, 1952",
+      "23 932 497"
+     ]
+    ],
+    [
+     "us-employment-013",
+     [
+      "1966-12-10",
+      "408-78-6972",
+      "P823-9025-1868"
+     ]
+    ],
+    [
+     "us-employment-014",
+     [
+      "Burns-Mills",
+      "33878 Butler Junctions, Benjaminchester, DC 65344",
+      "08/27/1954"
+     ]
+    ],
+    [
+     "us-employment-015",
+     [
+      "295 Howell Creek, New Anthonyfurt, OR 52451",
+      "August 1, 1962",
+      "108 14 8826"
+     ]
+    ],
+    [
+     "us-employment-016",
+     [
+      "1958-07-20",
+      "833-09-1278",
+      "X0583152"
+     ]
+    ],
+    [
+     "us-employment-017",
+     [
+      "04/25/1987",
+      "282332117",
+      "Y211-3934-8500"
+     ]
+    ],
+    [
+     "us-employment-018",
+     [
+      "Patterson Ltd",
+      "February 3, 1977",
+      "558-92-3704"
+     ]
+    ],
+    [
+     "us-employment-019",
+     [
+      "MOORE, Paul",
+      "08/06/1974",
+      "118-37-8820"
+     ]
+    ]
+   ]
   }
  },
  "pii_roundtrip": {
@@ -87619,7 +92381,7 @@
    "leak_examples": []
   },
   "_config": {
-   "version": "0.5.0",
+   "version": "1.3.0",
    "components": {
     "pii_guard_model": "redmadrobot-rnd/rubert-base-pii-ner@c802e8cd26f85d1cf920973ea6f83965a0618d63",
     "gliner": "hivetrace/gliner-guard-omni@763f8aa9a7714dd2c3264f3751acdd5d854c5ac4 thr=0.4"
@@ -93878,6 +98640,307 @@
      "uk-contract-022",
      [
       "Frakn Bond"
+     ]
+    ]
+   ]
+  },
+  "holdout8_us": {
+   "per_type": {
+    "ACCOUNT": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 1168,
+     "misses": []
+    },
+    "ADDRESS": {
+     "n": 1837,
+     "recall_masked": 0.9814915623298857,
+     "recall_masked_ci": [
+      0.9742482022328334,
+      0.9867253003216503
+     ],
+     "recall_exact": 0.9265106151333696,
+     "recall_partial": 0.9455634186173109,
+     "precision_partial": 1.0,
+     "pred": 1769,
+     "misses": [
+      [
+       "us-employment-012",
+       "9330 Courtney Manors, Lake Michaelburgh, MH 37006"
+      ],
+      [
+       "us-employment-012",
+       "35575 Anthony Canyon, Suite 420, East Brittany, PW 95096"
+      ],
+      [
+       "us-employment-047",
+       "224 Villa Avenue, Ebonyville, PW 96902"
+      ],
+      [
+       "us-employment-077",
+       "0890 Harmon Hills, South John, PW 49801"
+      ],
+      [
+       "us-employment-084",
+       "371 Anthony Landing, South Cynthia, PW 39892"
+      ],
+      [
+       "us-employment-085",
+       "3736 Ford Locks, Perryhaven, MH 09861"
+      ],
+      [
+       "us-employment-138",
+       "6401 Jerry Coves, Michaelfurt, FM 77689"
+      ],
+      [
+       "us-employment-140",
+       "4142 Stephen Forks, New Matthew, MH 85994"
+      ],
+      [
+       "us-intake-008",
+       "0050 Smith Hollow, New Robinton, PW 70228"
+      ],
+      [
+       "us-intake-019",
+       "2201 Amanda Islands, West Josephside, FM 68982"
+      ],
+      [
+       "us-intake-030",
+       "73094 Kara Glen, Lake Meganside, MH 40283"
+      ],
+      [
+       "us-intake-052",
+       "6755 Robert Alley, Lake Paul, FM 45170"
+      ],
+      [
+       "us-intake-061",
+       "72440 Jason Circles, New Seantown, MH 29931"
+      ],
+      [
+       "us-intake-080",
+       "366 Brandon Mill, Unit 690, North Nancymouth, FM 62172"
+      ],
+      [
+       "us-intake-097",
+       "950 Branch Locks, Lake Justinchester, PW 80316"
+      ],
+      [
+       "us-intake-107",
+       "7782 Stafford Fords, Apt 37A, West Vincentport, FM 92889"
+      ],
+      [
+       "us-intake-131",
+       "6696 Adams Union, North Valerie, MH 44358-2739"
+      ],
+      [
+       "us-intake-163",
+       "87279 Ortega Mountain, West Tammy, MH 97965"
+      ],
+      [
+       "us-lease-024",
+       "5359 Davis Street, Apt 4B, Kennedyshire, MH 18267"
+      ],
+      [
+       "us-lease-109",
+       "96699 Sellers Garden, Unit 820, Lake Melissaview, PW 21762-6279"
+      ]
+     ]
+    },
+    "BANK_ACCOUNT_US": {
+     "n": 1002,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9961807107600241,
+      0.9999999999999999
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "CARD": {
+     "n": 167,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.977513673484678,
+      0.9999999999999999
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 0.16420845624385447,
+     "pred": 1017,
+     "misses": []
+    },
+    "DATE_OF_BIRTH": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 0.9940119760479041,
+     "recall_partial": 0.9940119760479041,
+     "precision_partial": 0.47564469914040114,
+     "pred": 1047,
+     "misses": []
+    },
+    "DL_US": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 0.0,
+     "recall_partial": 0.0,
+     "precision_partial": null,
+     "pred": 0,
+     "misses": []
+    },
+    "EMAIL": {
+     "n": 501,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9923904844608684,
+      1.0
+     ],
+     "recall_exact": 1.0,
+     "recall_partial": 1.0,
+     "precision_partial": 1.0,
+     "pred": 501,
+     "misses": []
+    },
+    "ID": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 649,
+     "misses": []
+    },
+    "ITIN": {
+     "n": 245,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9845620667926908,
+      1.0
+     ],
+     "recall_exact": 0.7591836734693878,
+     "recall_partial": 1.0,
+     "precision_partial": 0.9459459459459459,
+     "pred": 259,
+     "misses": []
+    },
+    "NHS": {
+     "n": 0,
+     "recall_masked": null,
+     "recall_masked_ci": null,
+     "recall_exact": null,
+     "recall_partial": null,
+     "precision_partial": 0.0,
+     "pred": 79,
+     "misses": []
+    },
+    "ORG": {
+     "n": 835,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9954203511127725,
+      0.9999999999999999
+     ],
+     "recall_exact": 0.7520958083832335,
+     "recall_partial": 0.9988023952095808,
+     "precision_partial": 0.9006479481641468,
+     "pred": 926,
+     "misses": []
+    },
+    "PERSON": {
+     "n": 3173,
+     "recall_masked": 0.9996848408446265,
+     "recall_masked_ci": [
+      0.9982168266154824,
+      0.9999443659350057
+     ],
+     "recall_exact": 0.9429561928774031,
+     "recall_partial": 0.9993696816892531,
+     "precision_partial": 0.863177977650586,
+     "pred": 3669,
+     "misses": [
+      [
+       "us-intake-070",
+       "Jno V. Hill"
+      ]
+     ]
+    },
+    "PHONE": {
+     "n": 1503,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9974505614923296,
+      1.0
+     ],
+     "recall_exact": 0.9301397205588823,
+     "recall_partial": 0.9301397205588823,
+     "precision_partial": 0.8973042362002568,
+     "pred": 1558,
+     "misses": []
+    },
+    "SSN": {
+     "n": 757,
+     "recall_masked": 1.0,
+     "recall_masked_ci": [
+      0.9949508544222607,
+      1.0
+     ],
+     "recall_exact": 0.7833553500660502,
+     "recall_partial": 0.9484808454425363,
+     "precision_partial": 1.0,
+     "pred": 718,
+     "misses": []
+    }
+   },
+   "structured": {
+    "n": 2672,
+    "recall": 1.0,
+    "ci": [
+     0.9985643395334012,
+     0.9999999999999998
+    ]
+   },
+   "names": {
+    "n": 5845,
+    "recall": 0.9940119760479041,
+    "ci": [
+     0.9916838182468675,
+     0.995691186061678
+    ]
+   },
+   "precision_any": 0.8267964071856287,
+   "precision_any_ci": [
+    0.8202857217957916,
+    0.8331192093132392
+   ],
+   "masked_fragments": 13360,
+   "masked_fragments_ok": 11046,
+   "precision_chars": 0.8871174139330564,
+   "leak_rate": 0.000998003992015968,
+   "leak_ci": [
+    0.00017618940669051437,
+    0.005631484485500859
+   ],
+   "docs": 1002,
+   "leak_examples": [
+    [
+     "us-intake-070",
+     [
+      "Jno V. Hill"
      ]
     ]
    ]

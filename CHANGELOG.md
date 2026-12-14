@@ -4,6 +4,22 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-14
+
+### Added
+
+- American English as a language code: `en-US`, `en_us`, `us`, `american` and any `en-*` code are accepted and run the English engine, which recognises UK and US formats alike. `canonical()` still returns "en-GB" for every English code, so existing code and saved sessions are unaffected.
+- Held-out set 8 (`data/holdout8`, 1,002 US documents, outside the paper), published with its decision rules before the first run ([HOLDOUT.en.md](HOLDOUT.en.md), section "Set 8"). Result of `Engine()`: identifiers 100.0%, names, addresses and organisations 99.4%, documents with a leak 0.1% (1 of 1,002: a signature with a misspelt first name). The best other tools: OpenAI privacy-filter, identifiers 99.6% and 48.8% of documents with a leak; GLiNER Guard Omni, 35.0% of documents with a leak.
+- The US generator `bench/generator/us.py` fixes the date Faker treats as today (`--now`), so every US set regenerates byte for byte.
+
+### Changed
+
+- The engine itself is unchanged from 1.2.0: the US rules were added in 1.1. The desktop app is unchanged; its language menu will say "English" from the next build.
+
+### Known limitations
+
+- On set 8, 82.7% of masked fragments are personal data: the engine also masks policy, invoice and case numbers, document dates and the words "Landlord" and "Tenants". These are not leaks, but they hide more of the text than necessary. Set 8 uses the templates of the US development set, so it checks new values, not new kinds of documents.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added
