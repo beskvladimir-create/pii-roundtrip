@@ -4,9 +4,9 @@ RU: spaCy ru_core_news_lg + custom recognizers for passport, SNILS, INN and
 settlement account (Presidio has no Russian recognizers), built-in
 email, card, IBAN, phone with language ru.
 UK: spaCy en_core_web_lg + built-in UK_NHS, UK_NINO, IBAN, card, email,
-phone with supported_regions=["GB"] (works around the bug with region "UK").
-US (held-out set 8, PresidioUSRunner): Presidio's own defaults for the threshold (0) and
-the phone regions (with GB in place of "UK"), chosen on the US dev set data/us_dev.
+phone with supported_regions=["GB"] only.
+US (held-out set 8, PresidioUSRunner): Presidio's default threshold (0) and default phone
+regions, chosen on the US dev set data/us_dev; organisations are kept, as on the other sets.
 It differs from Presidio's defaults in three ways: the confidence threshold is 0.3 (default 0),
 organisations from spaCy are kept (ignored by default) and, for the British sets, phone region GB
 only. bench/presidio_configs/ compares this configuration with the defaults.
@@ -131,7 +131,7 @@ class PresidioRunner(Runner):
         nlp = NlpEngineProvider(nlp_configuration=NLP_CONFIG).create_engine()
         registry = RecognizerRegistry(supported_languages=["en", "ru"])
         registry.load_predefined_recognizers(languages=["en"], nlp_engine=nlp)
-        # phone: region GB instead of the erroneous "UK"
+        # phone: the regions of the configuration (GB for the British sets)
         registry.remove_recognizer("PhoneRecognizer")
         registry.add_recognizer(PhoneRecognizer(supported_language="en", supported_regions=list(self.phone_regions)))
         # UK recognizers that are not in the default set
@@ -173,7 +173,7 @@ class PresidioRunner(Runner):
 
 
 class PresidioUSRunner(PresidioRunner):
-    """For American documents: Presidio's default threshold and phone regions."""
+    """For American documents: Presidio's default threshold and phone regions, organisations kept."""
 
-    phone_regions = ("US", "GB", "DE", "FE", "IL", "IN", "CA", "BR")
+    phone_regions = ("US", "GB", "DE", "FR", "IL", "IN", "CA", "BR")
     score_threshold = 0.0

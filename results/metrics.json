@@ -36268,7 +36268,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 2950,
+     "pred": 2949,
      "misses": []
     },
     "DATE_OF_BIRTH": {
@@ -36626,8 +36626,8 @@
      ],
      "recall_exact": 0.8622754491017964,
      "recall_partial": 0.8629407850964738,
-     "precision_partial": 0.8572372769332453,
-     "pred": 1513,
+     "precision_partial": 0.8566710700132101,
+     "pred": 1514,
      "misses": [
       [
        "us-employment-002",
@@ -36731,7 +36731,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 452,
+     "pred": 484,
      "misses": []
     },
     "US_DRIVER_LICENSE": {
@@ -36741,7 +36741,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 696,
+     "pred": 692,
      "misses": []
     },
     "US_ITIN": {
@@ -36751,7 +36751,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 114,
+     "pred": 111,
      "misses": []
     },
     "US_PASSPORT": {
@@ -36761,7 +36761,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 127,
+     "pred": 111,
      "misses": []
     },
     "US_SSN": {
@@ -36771,7 +36771,7 @@
      "recall_exact": null,
      "recall_partial": null,
      "precision_partial": 0.0,
-     "pred": 930,
+     "pred": 921,
      "misses": []
     }
    },
@@ -36980,7 +36980,7 @@
      "US",
      "GB",
      "DE",
-     "FE",
+     "FR",
      "IL",
      "IN",
      "CA",
