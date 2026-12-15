@@ -212,7 +212,7 @@ If you use pii-roundtrip or its benchmark, please cite the software (see also [C
 
 ```bibtex
 @software{beskorovainyi2026piiroundtrip,
-  title   = {pii-roundtrip: reversible anonymisation of Russian and UK English documents for external LLMs, and an open benchmark of existing tools},
+  title   = {pii-roundtrip: reversible anonymisation of Russian and English documents for external LLMs, and an open benchmark of existing tools},
   author  = {Beskorovainyi, Vladimir},
   year    = {2026},
   publisher = {Zenodo},
