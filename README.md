@@ -1,12 +1,8 @@
 # pii-roundtrip
 
-## Description
+**Send documents to ChatGPT, Gemini or any other LLM without the names, ID numbers and addresses in them, and get the real values back in the answer.**
 
-Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
-
-pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
-
-[Русская версия](README.ru.md)
+Runs on your machine. English (UK and US formats) with the install below; Russian needs the [full install](#install). Apache 2.0. [Русская версия](README.ru.md)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23478192.svg)](https://doi.org/10.5281/zenodo.23478192)
 [![PyPI](https://img.shields.io/pypi/v/pii-roundtrip)](https://pypi.org/project/pii-roundtrip/)
@@ -14,6 +10,48 @@ pii-roundtrip replaces personal data in a document with consistent placeholders 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Dataset on Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/besktech/pii-roundtrip-holdout7)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.34012-b31b1b)](https://arxiv.org/abs/2610.34012)
+
+```bash
+pip install "pii-roundtrip[gliner]"
+pii-roundtrip download-models   # once, then it works offline
+```
+
+```python
+from pii_roundtrip import anonymize, deanonymize
+
+clean, session = anonymize(text, "en-GB")   # names, NI, NHS, IBAN, email, phone, address -> [PERSON_2], [NHS_1] ...
+answer = call_your_llm(clean)               # the model never sees the real values
+print(deanonymize(answer, session))         # they come back here, locally
+```
+
+## What the model sees
+
+| Your letter | What the LLM gets | The answer you read |
+|---|---|---|
+| I confirm that Daniel Reeve (NI number QQ 12 34 56 C, NHS number 999 000 0018) will join the team on Monday. | I confirm that [PERSON_2] (NI number [ID_1], NHS number [NHS_1]) will join the team on Monday. | Confirm that Daniel Reeve (NI number QQ 12 34 56 C, NHS number 999 000 0018) will join the team on Monday. |
+| His salary will be paid to GB82 WEST 1234 5698 7654 32. | His salary will be paid to [IBAN_1]. | Ensure the salary is paid to GB82 WEST 1234 5698 7654 32. |
+
+Output of version 1.3.0 with a local Qwen3 4B model; all values are invented. Script: [examples/roundtrip_demo.py](examples/roundtrip_demo.py).
+
+## How it compares
+
+On 2,333 texts from NVIDIA's Nemotron-PII with injected UK identifiers, the share of texts in which a name, address, phone number, email or ID number was left after masking (organisations are not counted, because Presidio ignores them by default):
+
+| | Texts with a leak |
+|---|---|
+| Presidio, default settings | 20.2% |
+| Presidio with GLiNER Guard Omni, about 30 lines of code | 0.6% |
+| **pii-roundtrip 1.3.0** | **0.4%** |
+
+The last two differ by less than their confidence intervals; what pii-roundtrip adds is the way back: consistent placeholders, an encrypted local vault and restoration of the values in the model's answer. Intervals and the other datasets: [bench/presidio_configs](bench/presidio_configs/README.md) and [REPORT.en.md](REPORT.en.md).
+
+If pii-roundtrip is useful to you, a star on GitHub helps other developers find it.
+
+## Description
+
+Local reversible anonymisation of Russian and English (UK and US formats) documents for use with external LLMs, and an open, reproducible benchmark of existing tools.
+
+pii-roundtrip replaces personal data in a document with consistent placeholders such as `[PERSON_1]` or `[NHS_1]`, keeps the mapping in an encrypted local vault, and restores the original values in the model's answer. The document can be sent to any external LLM, while the personal data stay on the machine. The desktop app includes the models and works offline from the first launch; an installation from source downloads them once and then runs offline too.
 
 DOI 10.5281/zenodo.23478192 covers all versions and always resolves to the latest one; each release also has its own version DOI on Zenodo.
 
@@ -121,7 +159,7 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.1"
 pii-roundtrip download-models
 ```
 

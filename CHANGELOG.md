@@ -4,6 +4,18 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-15
+
+### Fixed
+
+- Russian names restored after a verb that takes the dative are now in the dative: "позвонить Смирнову Андрею Петровичу", not "позвонить Смирнова Андрея Петровича". pii-guard's parse took such a name for a direct object and put it in the accusative, which for men's names looks like the genitive. The rule covers verbs such as позвонить, написать, сообщить, передать, ответить and помочь in the infinitive, the imperative, the gerund and the first and second person, and nouns of transfer followed by their object ("передачу письма Смирнову"). Verbs that also take a person in the accusative ("направить Иванова в командировку") are not covered, and after a verb in the third person or the past tense the syntax still decides, because the name may be the subject ("отвечает Зайцева Акулина Ниловна").
+- Checked on the 760 saved Russian answers of held-out set 7 that contain a name (for reference only, the set was seen before): the rule changed one occurrence, from a wrong case to the right one ("адресовать Журавлеву Денису"), and no correct occurrence.
+
+### Added
+
+- `examples/roundtrip_demo.py`: a round trip through a local LLM with Ollama.
+- A new first screen of the README: install, four lines of code, an example of what the model sees, and a short comparison with Presidio.
+
 ## [1.3.0] - 2026-12-14
 
 ### Added

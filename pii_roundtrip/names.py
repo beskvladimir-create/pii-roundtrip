@@ -712,10 +712,53 @@ _LEFT_CASE = [
 ]
 
 
+# Verbs whose person object right after them is in the dative: "позвонить Смирнову", "сообщить
+# Ивановой". The syntax parse takes such a name for a direct object and puts it in the accusative
+# ("позвонить Смирнова Андрея Петровича"). Verbs that also take a person in the accusative
+# ("направить Иванова в командировку", "показать Иванова врачу") are not in the list.
+_DATIVE_VERBS = frozenset(
+    {
+        "звонить", "позвонить", "перезвонить", "написать", "писать", "ответить", "отвечать",
+        "сообщить", "сообщать", "передать", "передавать", "переслать", "пересылать", "выслать",
+        "высылать", "напомнить", "напоминать", "помочь", "помогать", "пожелать", "поручить",
+        "доверить", "объяснить", "объяснять", "рассказать", "рассказывать", "сказать", "говорить",
+        "предложить", "предлагать", "выплатить", "выплачивать", "вручить", "вручать", "выдать",
+        "выдавать", "предоставить", "предоставлять", "отказать", "отказывать", "разрешить",
+        "запретить", "дать", "давать", "адресовать", "подчиняться", "подчиниться",
+    }
+)  # fmt: skip
+_LAST_WORD = re.compile(r"([А-Яа-яЁё]+)[\s*]*$")
+# The same after a noun of transfer and its object: "передачу письма Смирнову", "выплату зарплаты
+# Ивановой". The parse leaves such a name in the nominative.
+_DATIVE_AFTER_NOUN = re.compile(
+    r"(?:^|[\s(«\"])(?:передач|отправк|пересылк|направлени|выдач|вручени|выплат)[а-яё]*\s+[а-яё]+[\s*]*$", re.I
+)
+
+
+def _dative_verb_before(tail: str) -> bool:
+    if _DATIVE_AFTER_NOUN.search(tail):
+        return True
+    m = _LAST_WORD.search(tail)
+    if not m:
+        return False
+    for p in morph().parse(m.group(1).lower()):
+        if p.normal_form not in _DATIVE_VERBS:
+            continue
+        # an infinitive, an imperative, a gerund or the first or second person; after "отвечает" or
+        # "позвонил" the name may be the subject ("отвечает Зайцева Акулина Ниловна", held-out set 7)
+        if p.tag.POS in ("INFN", "GRND") or (
+            p.tag.POS == "VERB" and (p.tag.mood == "impr" or p.tag.person in ("1per", "2per"))
+        ):
+            return True
+    return False
+
+
 def case_from_left(left: str) -> str:
     """The case a name takes after these words, or "" when the syntax has to decide."""
     tail = left[-80:]
     for pattern, case in _LEFT_CASE:
         if pattern.search(tail):
             return case
+    if _dative_verb_before(tail):
+        return "datv"
     return ""

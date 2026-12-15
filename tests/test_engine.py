@@ -657,6 +657,47 @@ def test_restore_ru_case_from_the_words_before_the_name(eng, answer, expected):
     assert eng.deanonymize(answer, s) == expected
 
 
+@pytest.mark.parametrize(
+    "answer,expected",
+    [
+        # the parse took a name after these verbs for a direct object: "позвонить Смирнова Андрея Петровича"
+        ("Нужно позвонить [PERSON_1] по номеру.", "Нужно позвонить Смирнову Андрею Петровичу по номеру."),
+        ("Позвоните [PERSON_1] завтра.", "Позвоните Смирнову Андрею Петровичу завтра."),
+        ("Сообщить [PERSON_1] о решении.", "Сообщить Смирнову Андрею Петровичу о решении."),
+        ("Передать [PERSON_1] договор.", "Передать Смирнову Андрею Петровичу договор."),
+        ("Написать [PERSON_1] письмо.", "Написать Смирнову Андрею Петровичу письмо."),
+        ("Ответить [PERSON_1] до пятницы.", "Ответить Смирнову Андрею Петровичу до пятницы."),
+        ("Подтвердить передачу письма [PERSON_1].", "Подтвердить передачу письма Смирнову Андрею Петровичу."),
+        # other cases stay with the syntax
+        ("Уточнить у [PERSON_1] дату.", "Уточнить у Смирнова Андрея Петровича дату."),
+        ("Принять [PERSON_1] на работу.", "Принять Смирнова Андрея Петровича на работу."),
+        ("Направить [PERSON_1] в командировку.", "Направить Смирнова Андрея Петровича в командировку."),
+        ("[PERSON_1] выходит в понедельник.", "Смирнов Андрей Петрович выходит в понедельник."),
+        # held-out set 7: the name after a verb in the third person is the subject
+        ("За наблюдение отвечает [PERSON_1].", "За наблюдение отвечает Смирнов Андрей Петрович."),
+    ],
+)
+def test_restore_ru_dative_after_a_verb(eng, answer, expected):
+    from pii_roundtrip.adapters.pii_guard import PiiGuardInflector
+
+    if not PiiGuardInflector.available():
+        pytest.skip("pii-guard is not installed")
+    s = Session("ru", {"[PERSON_1]": "Смирнов Андрей Петрович"})
+    s.genders = {"[PERSON_1]": "male"}
+    assert eng.deanonymize(answer, s) == expected
+
+
+def test_restore_ru_dative_after_a_verb_female(eng):
+    from pii_roundtrip.adapters.pii_guard import PiiGuardInflector
+
+    if not PiiGuardInflector.available():
+        pytest.skip("pii-guard is not installed")
+    s = Session("ru", {"[PERSON_1]": "Кузнецова Ирина Сергеевна"})
+    s.genders = {"[PERSON_1]": "female"}
+    out = eng.deanonymize("Позвонить [PERSON_1]. Направить [PERSON_1] на обучение.", s)
+    assert out == "Позвонить Кузнецовой Ирине Сергеевне. Направить Кузнецову Ирину Сергеевну на обучение.", out
+
+
 def test_download_models_skips_a_package_that_is_not_installed(monkeypatch, capsys):
     """A pip install with only the gliner extra has no pii-guard: download-models fetches what is
     installed and names what was skipped; a download error is still an error."""
