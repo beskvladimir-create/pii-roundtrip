@@ -1,4 +1,4 @@
-"""Presidio (data-privacy-stack/presidio), the best configuration per the documentation.
+"""Presidio (data-privacy-stack/presidio) in the benchmark's configuration.
 
 RU: spaCy ru_core_news_lg + custom recognizers for passport, SNILS, INN and
 settlement account (Presidio has no Russian recognizers), built-in
@@ -7,7 +7,9 @@ UK: spaCy en_core_web_lg + built-in UK_NHS, UK_NINO, IBAN, card, email,
 phone with supported_regions=["GB"] (works around the bug with region "UK").
 US (held-out set 8, PresidioUSRunner): Presidio's own defaults for the threshold (0) and
 the phone regions (with GB in place of "UK"), chosen on the US dev set data/us_dev.
-The confidence threshold is low: recall matters more than precision.
+It differs from Presidio's defaults in three ways: the confidence threshold is 0.3 (default 0),
+organisations from spaCy are kept (ignored by default) and, for the British sets, phone region GB
+only. bench/presidio_configs/ compares this configuration with the defaults.
 """
 
 from __future__ import annotations

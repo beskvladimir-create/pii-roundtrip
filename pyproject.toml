@@ -65,7 +65,7 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["vendor", "manual"]
+extend-exclude = ["vendor", "manual", "bench/presidio_configs/snippet.py"]  # snippet.py: the code of an article, kept verbatim
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
