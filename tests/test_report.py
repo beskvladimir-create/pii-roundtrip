@@ -10,7 +10,8 @@ from bench.eval import report
 
 @pytest.mark.skipif(not (ROOT / "results/metrics.json").exists(), reason="no benchmark results")
 def test_committed_documents_match_the_generator():
-    for name, text in report.render().items():
+    # outreach/ holds the frozen 0.2 preprint and article, which are not rebuilt (see report.main)
+    for name, text in report.render(outreach=False).items():
         assert (ROOT / name).read_text(encoding="utf-8") == text, f"{name} differs: run python -m bench.eval.report"
         assert not re.search(r"\{[A-Z_]{4,}\}", text), f"{name} has an unfilled placeholder"
 

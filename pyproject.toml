@@ -47,7 +47,7 @@ Repository = "https://github.com/beskvladimir-create/pii-roundtrip"
 
 [dependency-groups]
 # the tests use the synthetic document generator (faker)
-dev = ["pytest>=8", "faker>=30", "ruff==0.6.9", "mypy==1.13.0"]
+dev = ["pytest>=8", "faker>=30", "ruff==0.6.9", "mypy==1.13.0", "pydantic>=2"]
 
 [build-system]
 requires = ["setuptools>=77"]

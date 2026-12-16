@@ -61,7 +61,7 @@ Existing open-source tools work well on short messages but leak personal data in
 
 {TABLE_HEADLINE}
 
-Presidio runs here in the benchmark's configuration: confidence threshold 0.3 instead of the default 0, organisations kept although the defaults ignore them, and UK phone numbers only. With Presidio's own defaults its UK English share is 83.6% [81.2; 85.8]; with GLiNER Guard Omni added to Presidio in about 30 lines of code it is 30.3% [27.5; 33.2]. On the external Nemotron-PII texts the same two figures are 49.1% and 0.6%, against 0.4% for pii-roundtrip 1.3.0. On set 7 the leaks of Presidio with GLiNER are concentrated in the 420 documents whose numbers are written in words, with dots or with typos: 59.5% of them leak, against 9.1% of the other 580. Set 7 comes from the same generator that the rules of pii-roundtrip were written for. Code, predictions and all figures: [bench/presidio_configs](bench/presidio_configs/README.md).
+Presidio runs here in the benchmark's configuration: confidence threshold 0.3 instead of the default 0, organisations kept although the defaults ignore them, and UK phone numbers only. With Presidio's own defaults its UK English share is 83.6% [81.2; 85.8]; with GLiNER Guard Omni added to Presidio in about 30 lines of code it is 30.3% [27.5; 33.2]. On the external Nemotron-PII texts the same two figures are 49.1% and 0.6%, against 0.4% for pii-roundtrip 1.3.0. On set 7 the leaks of Presidio with GLiNER are concentrated in the 420 documents whose numbers are written in words, with dots or with typos: 59.5% of them leak, against 9.1% of the other 580. Set 7 comes from the same generator that the rules of pii-roundtrip were written for. Code and all figures: [bench/presidio_configs](bench/presidio_configs/README.md); predictions: [results/presidio_configs](results/presidio_configs).
 
 Full results, method and limitations are in [REPORT.en.md](REPORT.en.md). The complete tables in Russian are in [REPORT.md](REPORT.md).
 
@@ -158,6 +158,23 @@ print(deanonymize(answer, session))   # originals restored locally
 ```
 
 Pass the same `session` to `anonymize` for follow-up messages so that known people and numbers keep their placeholders.
+
+### Use with Open WebUI
+
+[integrations/openwebui/pii_roundtrip_filter.py](integrations/openwebui/pii_roundtrip_filter.py) is a filter function for [Open WebUI](https://openwebui.com) 0.12.0 or later. Before each call to the model it replaces personal data in the chat with placeholders, and it puts the real values back into the finished answer. The model sees `[PERSON_1]` and `[PHONE_1]`, while the user gets the real names and numbers.
+
+To install it, open **Settings > Functions** (admin section) (Admin Panel > Functions before 0.14), create a new function, paste the file and save. Open WebUI installs `pii-roundtrip[gliner]` from the `requirements` line. If package installs are disabled (`ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False` or `OFFLINE_MODE=True`), run `pip install "pii-roundtrip[gliner]"` yourself in Open WebUI's Python environment; in `OFFLINE_MODE`, put the models into the Hugging Face cache beforehand. Then switch the function on and make it global, or select it for particular models in **Workspace > Models**. The first message downloads the detection models (about 2.3 GB) from Hugging Face and loads them. It took about 14 minutes on a Mac running Open WebUI 0.14.0 in Docker. Later messages take seconds.
+
+Every message the model receives is masked, including the text of attached files, retrieved chunks, web search results and tool results. Each chat has its own session, so the same person keeps the same placeholder across turns. The settings (valves) choose the language (`en-GB`, `en-US` or `ru`), turn restoring on or off, set how long a chat's placeholders are kept, and allow or block the model download.
+
+What the filter does not cover:
+
+- Open WebUI runs no filter on its background calls. Chat titles, tags, follow-up suggestions, autocomplete and context compaction are generated from the unmasked chat. If the chat model is external, point the system model at a local model in **Settings > System Model** (admin section), or switch these features off there.
+- The system prompt of a workspace model is added after the filter and reaches the model as written.
+- Images and audio are not masked.
+- Sessions live in the memory of the Open WebUI process. After a restart, placeholders from earlier turns are no longer restored. Run Open WebUI with one worker, since with several workers a chat's request and its response can end up in different processes.
+- Direct calls to `/api/chat/completions` get placeholders in the HTTP response, because Open WebUI applies the restored answer only to the saved chat.
+- The PyPI package has no Russian NER (see Install). For Russian chats, install the full version into Open WebUI's Python environment.
 
 ### Reproduce the benchmark
 

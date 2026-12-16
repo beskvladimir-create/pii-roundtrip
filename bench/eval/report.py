@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
 
 from bench import ROOT
 from bench.eval.external import HOME_TOOL
@@ -986,7 +987,9 @@ def render(outreach: bool = True) -> dict[str, str]:
 
 
 def main() -> None:
-    docs = render()
+    # The preprint and the article in outreach/ are frozen at the version they were published
+    # with (0.2); they are rebuilt only on request, because later code changes their figures.
+    docs = render(outreach="--outreach" in sys.argv)
     for name, text in docs.items():
         (ROOT / name).write_text(text, encoding="utf-8")
     left = [name for name, text in docs.items() if re.search(r"\{[A-Z_]{4,}\}|\{[=#~%][a-z_]+\|", text)]
