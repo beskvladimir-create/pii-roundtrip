@@ -131,7 +131,7 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.3.1"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.4.0"
 pii-roundtrip download-models
 ```
 
@@ -163,7 +163,7 @@ Pass the same `session` to `anonymize` for follow-up messages so that known peop
 
 [integrations/openwebui/pii_roundtrip_filter.py](integrations/openwebui/pii_roundtrip_filter.py) is a filter function for [Open WebUI](https://openwebui.com) 0.12.0 or later. Before each call to the model it replaces personal data in the chat with placeholders, and it puts the real values back into the finished answer. The model sees `[PERSON_1]` and `[PHONE_1]`, while the user gets the real names and numbers.
 
-To install it, open **Settings > Functions** (admin section) (Admin Panel > Functions before 0.14), create a new function, paste the file and save. Open WebUI installs `pii-roundtrip[gliner]` from the `requirements` line. If package installs are disabled (`ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False` or `OFFLINE_MODE=True`), run `pip install "pii-roundtrip[gliner]"` yourself in Open WebUI's Python environment; in `OFFLINE_MODE`, put the models into the Hugging Face cache beforehand. Then switch the function on and make it global, or select it for particular models in **Workspace > Models**. The first message downloads the detection models (about 2.3 GB) from Hugging Face and loads them. It took about 14 minutes on a Mac running Open WebUI 0.14.0 in Docker. Later messages take seconds.
+To install it, open **Settings > Functions** in the admin section (**Admin Panel > Functions** before 0.14), create a new function, paste the file's code and save. Open WebUI installs `pii-roundtrip[gliner]` from the `requirements` line. If package installs are disabled (`ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=False` or `OFFLINE_MODE=True`), run `pip install "pii-roundtrip[gliner]"` yourself in Open WebUI's Python environment; in `OFFLINE_MODE`, put the models into the Hugging Face cache beforehand. Then switch the function on and make it global, or select it for particular models in **Workspace > Models**. The first message downloads the detection models (about 2.3 GB) from Hugging Face and loads them into memory. It took about 14 minutes on a Mac running Open WebUI 0.14.0 in Docker. Later messages take seconds.
 
 Every message the model receives is masked, including the text of attached files, retrieved chunks, web search results and tool results. Each chat has its own session, so the same person keeps the same placeholder across turns. The settings (valves) choose the language (`en-GB`, `en-US` or `ru`), turn restoring on or off, set how long a chat's placeholders are kept, and allow or block the model download.
 
@@ -175,6 +175,43 @@ What the filter does not cover:
 - Sessions live in the memory of the Open WebUI process. After a restart, placeholders from earlier turns are no longer restored. Run Open WebUI with one worker, since with several workers a chat's request and its response can end up in different processes.
 - Direct calls to `/api/chat/completions` get placeholders in the HTTP response, because Open WebUI applies the restored answer only to the saved chat.
 - The PyPI package has no Russian NER (see Install). For Russian chats, install the full version into Open WebUI's Python environment.
+
+### Use with LiteLLM
+
+[pii_roundtrip/integrations/litellm_guardrail.py](pii_roundtrip/integrations/litellm_guardrail.py) is a guardrail for the [LiteLLM](https://github.com/BerriAI/litellm) proxy. Before a request goes to the model, it replaces personal data with placeholders in system, user, assistant and tool messages, in the other text fields of messages (such as `name`, `refusal` and reasoning), in tool call arguments, and in `system`, `instructions` and `extra_body`. It then puts the real values back into the response, including streamed responses.
+
+Install the package into the proxy's Python environment with `pip install "pii-roundtrip[gliner]"` and add the guardrail to `config.yaml`:
+
+```yaml
+guardrails:
+  - guardrail_name: pii-roundtrip
+    litellm_params:
+      guardrail: pii_roundtrip.integrations.litellm_guardrail.PiiRoundtripGuardrail
+      mode: [pre_call, post_call]
+      default_on: true
+      language: en-GB   # en-GB, en-US or ru
+```
+
+The full example with every setting is in [integrations/litellm/config.yaml](integrations/litellm/config.yaml). To keep the same placeholders across the turns of a conversation, the client has to send the conversation id as `litellm_session_id` in the request body or as `session_id` in `metadata`. LiteLLM also takes the id from the `x-litellm-session-id` and `x-litellm-trace-id` headers and from `session.id` in a W3C `baggage` header, so requests that share a trace id share placeholders. Without an id, each request gets a session of its own.
+
+Conversations are scoped to the API key, its user and team, and the end user in the `user` field. Within that scope the conversation id is the key to the conversation's stored values, so use ids that cannot be guessed. On the first request the guardrail downloads the detection models (about 2.3 GB) from Hugging Face.
+
+Tested with LiteLLM 1.113.5 and a local Ollama model.
+
+The proxy does not start if a guardrail setting (`language`, `restore`, `session_ttl_minutes`, `download_models`) has an invalid value. `mode` must be a list that contains `pre_call` and contains neither `during_call` nor `logging_only`. `stream_scope` must be `both`. Setting `skip_system_message_in_guardrail`, `skip_tool_message_in_guardrail`, `scan_only_tool_results`, `only_scan_new_messages` or `scan_raw_request` on this guardrail also stops the proxy from starting. If `skip_system_message_in_guardrail` or `skip_tool_message_in_guardrail` is set globally in `litellm_settings`, the guardrail ignores it and masks those messages anyway. An administrator can turn the guardrail off for a key or a team with `disable_global_guardrails` or `opted_out_global_guardrails` in the key or team metadata. A client cannot turn it off from a request. With `default_on: false`, only requests that list the guardrail in `guardrails` are masked.
+
+What the guardrail does not cover:
+
+- Tool definitions in `tools`, schemas in `response_format`, `prediction`, images, audio and files are sent to the model unchanged, and so are other request fields outside `messages`. Signed thinking blocks (thinking with a `signature`) in the history go unchanged too, because the provider rejects them once they are changed. Batch requests and file uploads have not been tested.
+- In streamed responses, tool calls reach the client with placeholders in their arguments. In non-streamed responses the arguments are restored.
+- Streamed responses are restored only on `/v1/chat/completions`, and streams with `n` above 1 have not been tested. On other routes they keep the placeholders, and those routes have not been tested.
+- LiteLLM's logging callbacks receive the masked request and the restored response. If your logs go to an external service, personal data from responses ends up there too.
+- Guardrails and callbacks that run before this one see the original text.
+- A response that comes more than an hour after its request keeps the placeholders.
+- Sessions live in the memory of the proxy process. After a restart, or when a later turn lands on a different worker, the conversation starts with new placeholders. Masking still works, but the model may see different placeholders for the same person in different turns. A process keeps at most 10,000 sessions. When there are more, it first drops sessions idle for over 10 minutes, starting with those of requests without a conversation id.
+- When a new value appears in a long conversation, detection re-runs over the earlier messages, which is slow.
+- Detection can mask ordinary words and miss some personal data.
+- The PyPI package does not include pii-guard, the Russian module (see Install). For Russian, install the full version into the proxy's environment.
 
 ### Reproduce the benchmark
 

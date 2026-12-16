@@ -60,6 +60,35 @@ def placeholder_parts(m: re.Match) -> tuple[str, str, str, bool]:
 _OPF = re.compile(r"^" + lexicon.LEGAL_FORM_RU_RE + r"\s*", re.I)
 _ORG_TAIL = re.compile(r"[\s,]*(?:ltd|limited|llp|plc|inc|group)\.?$", re.I)
 
+_WORDS = re.compile(r"\w+")
+_STOP_WORDS = lexicon.TITLES | lexicon.ROLES | lexicon.ALLOW
+
+
+def _outside(span: Span, own: list[tuple[int, int]], text: str) -> list[Span]:
+    """The parts of a detected span that lie outside the session's own placeholders. A part next to
+    a placeholder is kept when it has a word of two or more letters or digits that is not a title,
+    a role or an allowed word ("Dr [PERSON_1] Carter-Smith" keeps "Carter-Smith", "Bo [PERSON_1]"
+    keeps "Bo"), so that a title or a stray letter is not taken for a value."""
+    cuts = sorted((a, b) for a, b in own if a < span.end and span.start < b)
+    if not cuts:
+        return [span]
+    parts, pos = [], span.start
+    for a, b in cuts:
+        parts.append((pos, max(pos, a)))
+        pos = max(pos, b)
+    parts.append((pos, span.end))
+    kept = []
+    for a, b in parts:
+        piece = text[a:b]
+        lead = len(piece) - len(piece.lstrip(" \t\n,;:.()-"))
+        trail = len(piece) - len(piece.rstrip(" \t\n,;:.()-"))
+        a, b = a + lead, b - trail
+        words = _WORDS.findall(text[a:b])
+        if b > a and any(len(w) >= 2 and w.lower() not in _STOP_WORDS for w in words):
+            kept.append(Span(span.type, a, b, span.source))
+    return kept
+
+
 SESSION_FORMAT = 2  # version 1 existed only before the first public release
 
 
@@ -169,8 +198,15 @@ class Engine:
             raise SessionError(f"The session was created for {session.lang}, but the text is {lang}")
         with session._lock:
             work = Session.from_dict(session.to_dict())  # commit only if everything succeeds
-            work.reserved.update(m.group().strip("[]").upper() for m in LABEL_LIKE.finditer(text))
-            spans = self.spans(text, lang, known=work.known())
+            # placeholders of this session in the text (a text masked before, or an answer with them)
+            # are kept as they are: they are not words of a source text and not personal data
+            own = [(m.start(), m.end()) for label in work.mapping for m in re.finditer(re.escape(label), text)]
+            work.reserved.update(
+                m.group().strip("[]").upper()
+                for m in LABEL_LIKE.finditer(text)
+                if not any(a <= m.start() < b for a, b in own)
+            )
+            spans = [part for s in self.spans(text, lang, known=work.known()) for part in _outside(s, own, text)]
             out, pos = [], 0
             for s in spans:
                 value = text[s.start : s.end]

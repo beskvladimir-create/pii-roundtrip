@@ -4,10 +4,10 @@ author: Vladimir Beskorovainyi
 author_url: https://github.com/beskvladimir-create/pii-roundtrip
 git_url: https://github.com/beskvladimir-create/pii-roundtrip
 description: Replaces names, ID numbers, addresses and other personal data with placeholders before the model sees the chat, and puts the real values back into the answer. Runs on your server. Russian and English.
-version: 1.0.0
+version: 1.0.1
 license: Apache-2.0
 required_open_webui_version: 0.12.0
-requirements: pii-roundtrip[gliner]
+requirements: pii-roundtrip[gliner]>=1.4.0
 """
 
 # Source and documentation: https://github.com/beskvladimir-create/pii-roundtrip

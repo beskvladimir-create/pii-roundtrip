@@ -195,7 +195,7 @@ def test_header_metadata():
         "title: pii-roundtrip",
         "author: Vladimir Beskorovainyi",
         "license: Apache-2.0",
-        "requirements: pii-roundtrip[gliner]",
+        "requirements: pii-roundtrip[gliner]>=1.4.0",
         "https://github.com/beskvladimir-create/pii-roundtrip",
     ):
         assert line in head

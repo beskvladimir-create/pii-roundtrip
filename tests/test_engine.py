@@ -722,3 +722,113 @@ def test_download_models_skips_a_package_that_is_not_installed(monkeypatch, caps
     monkeypatch.setattr(adapters.GlinerDetector, "detect", network_error)
     with pytest.raises(SystemExit, match="not available locally"):
         cli.main(["download-models"])
+
+
+class _PlaceholderGreedyNER(Models):
+    """An NER that, like GLiNER, takes a placeholder in the text for a person."""
+
+    def __init__(self):
+        super().__init__(use_pii_guard=False, use_gliner=False)
+
+    def detect(self, text, lang):
+        import re
+
+        from pii_roundtrip.detect import Span
+
+        pattern = r"Helen Carter|Daniel Reeve|\[?PERSON_\d+\]?"
+        return [Span("PERSON", m.start(), m.end(), "stub") for m in re.finditer(pattern, text)]
+
+
+def test_masking_a_masked_text_keeps_the_session_placeholders():
+    engine = Engine(_PlaceholderGreedyNER())
+    session = Session("en-GB")
+    masked, _ = engine.anonymize("The clinic of Dr Helen Carter.", "en-GB", session)
+    engine.anonymize("Write to Daniel Reeve.", "en-GB", session)
+    again, _ = engine.anonymize(masked, "en-GB", session)
+    assert again == masked == "The clinic of Dr [PERSON_1]."
+    assert set(session.mapping) == {"[PERSON_1]", "[PERSON_2]"}
+    assert "PERSON_1" not in session.reserved
+    assert engine.deanonymize(again, session) == "The clinic of Dr Helen Carter."
+
+
+def test_a_foreign_placeholder_in_a_source_text_is_still_reserved():
+    engine = Engine(Models(use_pii_guard=False, use_gliner=False))
+    session = Session("en-GB")
+    engine.anonymize("The form says [PERSON_7].", "en-GB", session)
+    assert "PERSON_7" in session.reserved
+
+
+class _SpanAcrossPlaceholderNER(Models):
+    """An NER that returns one span covering a placeholder and a new name next to it."""
+
+    def __init__(self):
+        super().__init__(use_pii_guard=False, use_gliner=False)
+
+    def detect(self, text, lang):
+        import re
+
+        from pii_roundtrip.detect import Span
+
+        found = [Span("PERSON", m.start(), m.end(), "stub") for m in re.finditer(r"Helen Carter", text)]
+        found += [
+            Span("PERSON", m.start(), m.end(), "stub") for m in re.finditer(r"Dr \[PERSON_1\] Carter-Smith", text)
+        ]
+        return found
+
+
+def test_a_new_name_next_to_a_placeholder_is_still_masked():
+    engine = Engine(_SpanAcrossPlaceholderNER())
+    session = Session("en-GB")
+    engine.anonymize("Helen Carter called.", "en-GB", session)
+    out, _ = engine.anonymize("Ask Dr [PERSON_1] Carter-Smith.", "en-GB", session)
+    assert out == "Ask Dr [PERSON_1] [PERSON_2]."
+    assert session.mapping["[PERSON_2]"] == "Carter-Smith"
+
+
+class _ShortNameNextToPlaceholderNER(Models):
+    """An NER that returns a short name and the placeholder after it as one span."""
+
+    def __init__(self, first, short):
+        super().__init__(use_pii_guard=False, use_gliner=False)
+        self.first, self.short = first, short
+
+    def detect(self, text, lang):
+        import re
+
+        from pii_roundtrip.detect import Span
+
+        found = [Span("PERSON", m.start(), m.end(), "stub") for m in re.finditer(re.escape(self.first), text)]
+        for name in self.short:
+            pattern = re.escape(name) + r" \[PERSON_1\]"
+            found += [Span("PERSON", m.start(), m.end(), "stub") for m in re.finditer(pattern, text)]
+        return found
+
+
+@pytest.mark.parametrize(
+    ("lang", "first", "text", "short", "expected"),
+    [
+        (
+            "en-GB",
+            "Helen Carter",
+            "Ask Bo [PERSON_1] and Li [PERSON_1].",
+            ("Bo", "Li"),
+            "Ask [PERSON_2] [PERSON_1] and [PERSON_3] [PERSON_1].",
+        ),
+        ("ru", "Елена Иванова", "Спросите Ян [PERSON_1].", ("Ян",), "Спросите [PERSON_2] [PERSON_1]."),
+    ],
+)
+def test_a_short_name_next_to_a_placeholder_is_still_masked(lang, first, text, short, expected):
+    engine = Engine(_ShortNameNextToPlaceholderNER(first, short))
+    session = Session(lang)
+    engine.anonymize(f"{first}.", lang, session)
+    out, _ = engine.anonymize(text, lang, session)
+    assert out == expected
+    assert session.mapping["[PERSON_2]"] == short[0]
+
+
+def test_a_title_next_to_a_placeholder_is_not_masked():
+    engine = Engine(_ShortNameNextToPlaceholderNER("Helen Carter", ("Dr", "Mr")))
+    session = Session("en-GB")
+    engine.anonymize("Helen Carter called.", "en-GB", session)
+    out, _ = engine.anonymize("Ask Dr [PERSON_1] or Mr [PERSON_1].", "en-GB", session)
+    assert out == "Ask Dr [PERSON_1] or Mr [PERSON_1]."

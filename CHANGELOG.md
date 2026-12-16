@@ -4,6 +4,21 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-16
+
+### Fixed
+
+- Masking a text that already contains placeholders of the same session keeps them as they are. Before, GLiNER could take a placeholder such as "[PERSON_1]" for a name and replace it with a new one ("[[PERSON_3]]"), whose value was the old placeholder. This happened when an integration masked a chat again after a later message brought a new value, and it affected the Open WebUI filter with the GLiNER models.
+
+### Added
+
+- An Open WebUI filter, `integrations/openwebui/pii_roundtrip_filter.py`; see "Use with Open WebUI" in the README.
+- A guardrail for the LiteLLM proxy, `pii_roundtrip.integrations.litellm_guardrail.PiiRoundtripGuardrail`: it masks the messages and tool call arguments of a request and restores the answer, streamed answers included. An example configuration is in `integrations/litellm/config.yaml`; see "Use with LiteLLM" in the README. The proxy refuses to start if its configuration would let unmasked requests reach the model.
+
+### Changed
+
+- The Open WebUI filter requires pii-roundtrip 1.4.0 or later.
+
 ## [1.3.1] - 2026-12-15
 
 ### Fixed
@@ -355,6 +370,7 @@ Benchmark:
 
 First public release: the engine, the benchmark of existing tools on Russian and UK English documents, the report and a draft preprint.
 
+[1.4.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.3.1...v1.4.0
 [0.3.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.0...v0.2.1

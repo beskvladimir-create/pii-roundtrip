@@ -4,6 +4,21 @@
 
 Формат по [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по [семантическому версионированию](https://semver.org/lang/ru/).
 
+## [1.4.0] - 2026-12-16
+
+### Исправлено
+
+- Если текст уже содержит метки той же сессии, при повторном маскировании они остаются как есть. Раньше GLiNER мог принять метку вроде «[PERSON_1]» за имя и заменить её новой («[[PERSON_3]]»), значением которой становилась старая метка. Это случалось, когда интеграция заново маскировала чат после того, как в новом сообщении появлялось новое значение, и затрагивало фильтр Open WebUI с моделями GLiNER.
+
+### Добавлено
+
+- Фильтр для Open WebUI, `integrations/openwebui/pii_roundtrip_filter.py`; описание в разделе README «Open WebUI».
+- Guardrail для прокси LiteLLM, `pii_roundtrip.integrations.litellm_guardrail.PiiRoundtripGuardrail`: маскирует сообщения и аргументы вызовов инструментов в запросе и восстанавливает ответ, в том числе потоковый. Пример настройки в `integrations/litellm/config.yaml`, описание в разделе README «LiteLLM». Если настройка пропустила бы запросы в модель без маскирования, прокси не запускается.
+
+### Изменено
+
+- Фильтру Open WebUI нужен pii-roundtrip 1.4.0 или новее.
+
 ## [1.3.1] - 2026-12-15
 
 ### Исправлено
@@ -355,6 +370,7 @@
 
 Первый публичный выпуск: движок, бенчмарк существующих инструментов на русских и британских английских документах, отчёт и черновик препринта.
 
+[1.4.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.3.1...v1.4.0
 [0.3.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.0...v0.2.1

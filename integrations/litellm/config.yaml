@@ -1,0 +1,27 @@
+# LiteLLM proxy with the pii-roundtrip guardrail.
+# Install into the proxy's Python environment:  pip install "pii-roundtrip[gliner]"
+# Start:  litellm --config config.yaml
+# Tested with LiteLLM 1.113.5.
+
+model_list:
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+
+guardrails:
+  - guardrail_name: pii-roundtrip
+    litellm_params:
+      guardrail: pii_roundtrip.integrations.litellm_guardrail.PiiRoundtripGuardrail
+      mode: [pre_call, post_call]   # mask the request, restore the answer; without pre_call the proxy does not start
+      default_on: true              # keep true; with false, only requests that name the guardrail are masked
+      language: en-GB               # en-GB, en-US or ru
+      restore: true                 # false: the client gets the placeholders
+      session_ttl_minutes: 1440     # how long a conversation's placeholders are kept after its last request
+      download_models: true         # false: the models must already be in the Hugging Face cache
+
+# A conversation keeps the same placeholders across requests when the client sends its id:
+#   {"model": "gpt-4o", "messages": [...], "litellm_session_id": "4f1c2e9a-7b3d-4c55-9e0a-2d8f6b1a3c77"}
+# or
+#   {"model": "gpt-4o", "messages": [...], "metadata": {"session_id": "4f1c2e9a-7b3d-4c55-9e0a-2d8f6b1a3c77"}}
+# Use ids that cannot be guessed. Within one API key, the id gives access to the conversation's values.

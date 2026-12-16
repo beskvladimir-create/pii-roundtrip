@@ -26,3 +26,6 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -q
+      # the LiteLLM guardrail against the LiteLLM version it was tested with
+      - run: uv pip install "litellm==1.113.5"
+      - run: uv run --no-sync pytest -q tests/test_litellm_guardrail.py
