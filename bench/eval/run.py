@@ -36,6 +36,7 @@ TOOLS = {
     "privacy_filter": "bench.runners.privacy_filter_runner:PrivacyFilterRunner",
     "prompt_anonymizer": "bench.runners.prompt_anonymizer_runner:PromptAnonymizerRunner",
     "llm_detector": "bench.runners.llm_detector:LlmDetector",
+    "pii_roundtrip_natasha": "bench.runners.pii_roundtrip_runner:NatashaRunner",
     "pii_roundtrip": "bench.runners.pii_roundtrip_runner:PiiRoundtripRunner",
 }
 
@@ -82,6 +83,7 @@ CODE_DEPS = {
     "llm_detector": ["bench/runners/llm_detector.py", "bench/runners/chunking.py"],
     "pii_roundtrip": ["bench/runners/pii_roundtrip_runner.py", "pii_roundtrip/*.py", "pii_roundtrip/adapters/*.py"],
 }
+CODE_DEPS["pii_roundtrip_natasha"] = CODE_DEPS["pii_roundtrip"]
 
 
 def code_version(name: str) -> str:
@@ -157,7 +159,7 @@ def main() -> None:
         "--sample", type=int, default=0, help="random sample of N texts from the external datasets (seed 0)"
     )
     args = ap.parse_args()
-    tools = list(TOOLS) if args.tools == "all" else args.tools.split(",")
+    tools = [t for t in TOOLS if t != "pii_roundtrip_natasha"] if args.tools == "all" else args.tools.split(",")
     dsets = list(DATASETS) if args.datasets == "all" else args.datasets.split(",")
     summary_path = RESULTS / "metrics.json"
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}

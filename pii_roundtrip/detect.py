@@ -23,11 +23,12 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Protocol
 
-from pii_roundtrip import lexicon, names, rules
+from pii_roundtrip import lexicon, names, ru_documents, rules
 from pii_roundtrip.langs import RU
 
 # Which type wins when overlapping spans of different types are merged.
 PRIORITY = {
+    "QUASI": 10,
     "PASSPORT_RU": 9,
     "SNILS": 9,
     "INN": 9,
@@ -82,7 +83,7 @@ class Models:
     with ``pii-roundtrip download-models``. ``use_pii_guard=False, use_gliner=False``
     gives a rules-only engine that needs no models; ``use_fastino=False`` leaves out the
     second GLiNER2 model (faster, fewer finds); ``fastino_labels`` (language -> label -> type)
-    and ``fastino_threshold`` replace its defaults.
+    and ``fastino_threshold`` replace its defaults. ``use_natasha=True`` adds Natasha for Russian.
     """
 
     def __init__(
@@ -94,13 +95,20 @@ class Models:
         use_fastino: bool = True,
         fastino_labels: dict[str, dict[str, str]] | None = None,
         fastino_threshold: float | None = None,
+        use_natasha: bool = False,
     ):
         self.use_pii_guard, self.use_gliner, self.offline = use_pii_guard, use_gliner, offline
         self.use_fastino = use_fastino
+        self.use_natasha = use_natasha
         self.fastino_labels, self.fastino_threshold = fastino_labels, fastino_threshold
         self.device = device
         self._detectors: list[Detector] | None = None
         self._lock = threading.Lock()
+
+    @classmethod
+    def natasha(cls) -> Models:
+        """Use Natasha and rules for Russian and rules alone for English."""
+        return cls(use_pii_guard=False, use_gliner=False, use_fastino=False, use_natasha=True)
 
     @property
     def detectors(self) -> list[Detector]:
@@ -121,6 +129,10 @@ class Models:
                             threshold=fastino.THRESHOLD if self.fastino_threshold is None else self.fastino_threshold,
                         )
                     )
+                if self.use_natasha:
+                    from pii_roundtrip.adapters.natasha import NatashaDetector
+
+                    found.append(NatashaDetector())
                 self._detectors = found
         return self._detectors
 
@@ -242,7 +254,7 @@ def propagate(text: str, spans: list[Span], lang: str, known: list[tuple[str, st
 
 
 _INITIALS_AFTER = re.compile(r"[ \t]{1,2}[A-ZА-ЯЁ]\.(?:[ \t]?[A-ZА-ЯЁ]\.){0,2}")
-_INITIALS_BEFORE = re.compile(r"(?:[A-ZА-ЯЁ]\.[ \t]?){1,3}[ \t]?$")
+_INITIALS_BEFORE = re.compile(r"(?:[A-ZА-ЯЁ]\.[ \t]?){1,3}[ \t]?\Z")
 
 
 def _with_initials(text: str, start: int, end: int) -> tuple[int, int]:
@@ -528,6 +540,27 @@ def _split_lines(text: str, spans: list[Span]) -> list[Span]:
     return out
 
 
+def refine_ru_document(text: str, spans: list[Span], mask_dates: bool = False) -> list[Span]:
+    """Keep public registry numbers and issue dates out of the final Russian spans."""
+    public = [m.span(1) for m in ru_documents.PUBLIC_REGISTRY.finditer(text)]
+    result = []
+    for span in spans:
+        if (
+            span.type == "DATE_OF_BIRTH"
+            and not mask_dates
+            and ru_documents.ISSUE_DATE.search(text, max(0, span.start - 32), span.start)
+        ):
+            continue
+        if span.type in {"CARD", "ID", "BANK_ACCOUNT_RU", "ADDRESS"} and any(
+            start <= span.start and span.end <= end for start, end in public
+        ):
+            continue
+        result.append(span)
+    for kind, pattern in ru_documents.SHARED_FIELDS:
+        result.extend(Span(kind, *m.span(1), "rules") for m in pattern.finditer(text))
+    return merge(result, text)
+
+
 def detect(
     text: str, lang: str, models: Models, known: list[tuple[str, str]] | None = None, mask_dates: bool = False
 ) -> list[Span]:
@@ -537,4 +570,5 @@ def detect(
     spans = merge(clean(text, spans, mask_dates), text)
     spans = merge(extend_orgs(text, extend_addresses(text, extend_persons(text, spans), lang), lang), text)
     spans = propagate(text, spans, lang, known)
-    return merge(attach_initials(text, merge(spans, text)), text)
+    spans = merge(attach_initials(text, merge(spans, text)), text)
+    return refine_ru_document(text, spans, mask_dates) if lang == RU else spans

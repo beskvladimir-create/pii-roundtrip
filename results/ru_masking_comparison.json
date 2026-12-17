@@ -1,0 +1,108 @@
+{
+  "dataset": "data/holdout7/ru.jsonl",
+  "sha256": "f2df8c64f730ad0f893662c6fad201797adb6b55bda8604c20345b30a56dc330",
+  "docs": 1000,
+  "runs": [
+    {
+      "label": "pii-roundtrip 1.4.0, ансамбль",
+      "commit": "b31098ae05fead914c5d1d1a1ed35de9695b0adb",
+      "prediction_sha256": "bf36e7085303cab5c2167d5b340bb0a850756d7d566085f89053108b22c19f56",
+      "code_versions": [
+        "a256110a2cc4"
+      ],
+      "precision": 0.9881018298619403,
+      "recall": 0.9702145751335055,
+      "f1": 0.9790765114387848,
+      "precision_any": 0.9839771729587358,
+      "recall_masked": {
+        "ACCOUNT": null,
+        "ADDRESS": 0.9994845360824742,
+        "BANK_ACCOUNT_RU": 1.0,
+        "CARD": 1.0,
+        "DATE_OF_BIRTH": 1.0,
+        "EMAIL": 1.0,
+        "ID": null,
+        "INN": 1.0,
+        "IP": null,
+        "ORG": 0.9949964260185847,
+        "PASSPORT_RU": 1.0,
+        "PERSON": 1.0,
+        "PHONE": 1.0,
+        "SNILS": 1.0
+      },
+      "leaks": 3,
+      "strict": 8
+    },
+    {
+      "label": "Natasha и правила",
+      "commit": "560972e4288e35df5040f35af9a3575f7257880c",
+      "prediction_sha256": "1071c36edb05e696e6fa21f9d68de480a6800516235d572e57b7571551b0ab52",
+      "code_versions": [
+        "700e9ff951a6"
+      ],
+      "precision": 0.9965043278220805,
+      "recall": 0.9989693178816905,
+      "f1": 0.9977353003622232,
+      "precision_any": 0.9967155627994271,
+      "recall_masked": {
+        "ADDRESS": 1.0,
+        "BANK_ACCOUNT_RU": 1.0,
+        "CARD": 1.0,
+        "DATE_OF_BIRTH": 1.0,
+        "EMAIL": 1.0,
+        "ID": null,
+        "INN": 1.0,
+        "ORG": 1.0,
+        "PASSPORT_RU": 1.0,
+        "PERSON": 1.0,
+        "PHONE": 1.0,
+        "QUASI": null,
+        "SNILS": 1.0
+      },
+      "leaks": 0,
+      "strict": 0,
+      "time": "2026-12-18T09:56:22+00:00"
+    }
+  ],
+  "additional_datasets": {
+    "holdout6_ru": {
+      "dataset": "data/holdout6/ru.jsonl",
+      "sha256": "8ab98e467b87a7ba47f963a864d4eec51687947bae7fedad49c356271c3063be",
+      "docs": 1000,
+      "runs": [
+        {
+          "label": "Natasha и правила",
+          "commit": "560972e4288e35df5040f35af9a3575f7257880c",
+          "prediction_sha256": "6c9e3c7927deb01007307c550a686ce3fbf03d59291d4592d17dde52df19f67f",
+          "code_versions": [
+            "700e9ff951a6"
+          ],
+          "precision": 0.9965691736963957,
+          "recall": 0.9989645246132499,
+          "f1": 0.9977654115178589,
+          "precision_any": 0.9967199368649502,
+          "recall_masked": {
+            "ADDRESS": 1.0,
+            "BANK_ACCOUNT_RU": 1.0,
+            "CARD": 1.0,
+            "DATE_OF_BIRTH": 1.0,
+            "EMAIL": 1.0,
+            "ID": null,
+            "INN": 1.0,
+            "ORG": 1.0,
+            "PASSPORT_RU": 1.0,
+            "PERSON": 1.0,
+            "PHONE": 1.0,
+            "QUASI": null,
+            "SNILS": 1.0
+          },
+          "leaks": 0,
+          "strict": 0,
+          "time": "2026-12-18T09:55:01+00:00"
+        }
+      ],
+      "dataset_role": "calibration"
+    }
+  },
+  "dataset_role": "test"
+}

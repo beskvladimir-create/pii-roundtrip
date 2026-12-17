@@ -35,3 +35,14 @@ def test_pii_guard_inflection_contract(engine):
     _, s = engine.anonymize("Арендатор Иванов Пётр Сергеевич подписал договор.", "ru")
     out = engine.deanonymize("Договор заключён с [PERSON_1].", s)
     assert out == "Договор заключён с Ивановым Петром Сергеевичем."
+
+
+def test_natasha_masks_and_restores_document_fields():
+    from pii_roundtrip import Engine, Models
+
+    pytest.importorskip("natasha")
+    engine = Engine(Models.natasha())
+    text = "Договор № 35\nг. Москва 10 марта 2025 г.\nПаспорт: 45\u200b10.№.123456. Диагноз: бронхит."
+    masked, session = engine.anonymize(text, "ru")
+    assert masked == "Договор № 35\nг. Москва 10 марта 2025 г.\nПаспорт: [PASSPORT_RU_1]. Диагноз: [QUASI_1]."
+    assert engine.deanonymize(masked, session) == text

@@ -68,3 +68,20 @@ def test_references_in_text_are_filled_from_results():
     assert out == "Leaks: 30.0% [27.2; 32.9] not met; engine 0.5%; best pii-guard."
     with pytest.raises(KeyError):
         report.fill("{=presidio|ru:h3|leak}", FAKE, {}, "en")
+
+
+def test_ru_masking_table_uses_the_stored_measurements():
+    first = {
+        "label": "baseline",
+        "precision": 0.90,
+        "recall": 0.95,
+        "f1": 0.924,
+        "precision_any": 0.98,
+        "recall_masked": {"PERSON": 1.0, "PASSPORT_RU": 1.0, "ORG": 0.9, "ADDRESS": 0.99},
+        "leaks": 8,
+        "strict": 10,
+    }
+    second = {**first, "label": "Natasha", "precision": 0.9965, "leaks": 0}
+    out = report.ru_masking_table({"runs": [first, second]})
+    assert "| Precision по символам | 90,00% | **99,65%** |" in out
+    assert "| Документы с утечками | 8 | **0** |" in out

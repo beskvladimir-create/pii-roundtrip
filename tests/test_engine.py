@@ -180,6 +180,7 @@ def _rules_only_init(self, **_):
     import threading
 
     self.use_pii_guard, self.use_gliner, self.offline, self.device = False, False, True, None
+    self.use_natasha = False
     self._detectors = None
     self._lock = threading.Lock()
 
@@ -832,3 +833,95 @@ def test_a_title_next_to_a_placeholder_is_not_masked():
     engine.anonymize("Helen Carter called.", "en-GB", session)
     out, _ = engine.anonymize("Ask Dr [PERSON_1] or Mr [PERSON_1].", "en-GB", session)
     assert out == "Ask Dr [PERSON_1] or Mr [PERSON_1]."
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "value"),
+    [
+        ("Расчёты сопровождает агент Банк Северный, ИНН 7952815715.", "ORG", "Банк Северный"),
+        ("Генеральному директору А.С.К. Восток (ASV)\nИ.П. Петрову", "ORG", "А.С.К. Восток (ASV)"),
+        ("Маяк\nд. Лесная, пер. 8 Марта, д. 4, 123456\nИНН 7952815715", "ORG", "Маяк"),
+        ("Адрес: д. Лесная, пер. 8 Марта, д. 4, 123456.", "ADDRESS", "д. Лесная, пер. 8 Марта, д. 4, 123456"),
+        ("Счёт Стороны 1 40701810347624986643", "BANK_ACCOUNT_RU", "40701810347624986643"),
+    ],
+)
+def test_russian_document_fields(eng, text, kind, value):
+    assert (kind, value) in [(s.type, text[s.start : s.end]) for s in eng.spans(text, "ru")]
+
+
+def test_russian_public_numbers_and_issue_date_are_preserved(monkeypatch, eng):
+    from pii_roundtrip.detect import Span
+
+    text = "Выдан 01.03.2020. Дата рождения 02.03.1980. ОГРН 1234567890127, БИК 047373876."
+    candidates = [
+        Span(kind, text.index(value), text.index(value) + len(value), "gliner")
+        for kind, value in [
+            ("DATE_OF_BIRTH", "01.03.2020"),
+            ("DATE_OF_BIRTH", "02.03.1980"),
+            ("CARD", "1234567890127"),
+            ("CARD", "047373876"),
+        ]
+    ]
+    monkeypatch.setattr(eng.models, "detect", lambda *_: candidates)
+    masked, _ = eng.anonymize(text, "ru")
+    assert masked == "Выдан 01.03.2020. Дата рождения [DATE_OF_BIRTH_1]. ОГРН 1234567890127, БИК 047373876."
+
+
+@pytest.fixture
+def natasha_engine(monkeypatch):
+    from types import SimpleNamespace
+
+    from pii_roundtrip.adapters.natasha import NatashaDetector
+
+    def init(self):
+        self.tagger = lambda _: SimpleNamespace(spans=[])
+
+    monkeypatch.setattr(NatashaDetector, "__init__", init)
+    return Engine(Models.natasha())
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "value"),
+    [
+        ("Паспорт гражданина РФ серия и номер 4510.№.123456, выдан вчера.", "PASSPORT_RU", "4510.№.123456"),
+        ("Серия 45 10, номер 123 456.", "PASSPORT_RU", "45 10, номер 123 456"),
+        ("Иванова мАрия Сергеевна, дата рождения 12.02.1991", "PERSON", "Иванова мАрия Сергеевна"),
+        ("Основной диагноз: бронхит. Состояние стабильное.", "QUASI", "бронхит"),
+        ("Сотрудник — единственный переводчик в пос. Сосны.", "QUASI", "единственный переводчик в пос. Сосны"),
+        ("Дата рожднеия: 15.05.1994", "DATE_OF_BIRTH", "15.05.1994"),
+    ],
+)
+def test_natasha_document_rules(natasha_engine, text, kind, value):
+    assert (kind, value) in [(s.type, text[s.start : s.end]) for s in natasha_engine.spans(text, "ru")]
+
+
+def test_natasha_normalized_roundtrip(natasha_engine):
+    text = "🙂 Паспорт: ４５\u200b１０.№.123456. Диагноз: бронхит."
+    masked, session = natasha_engine.anonymize(text, "ru")
+    assert masked == "🙂 Паспорт: [PASSPORT_RU_1]. Диагноз: [QUASI_1]."
+    assert natasha_engine.deanonymize(masked, session) == text
+    assert natasha_engine.anonymize(masked, "ru", session)[0] == masked
+
+
+def test_natasha_is_optional(natasha_engine):
+    default = ["pii_guard", "gliner", "fastino"]
+    assert [d.name for d in Models(device="cpu").detectors] == default
+    assert [d.name for d in Models(device="cpu", use_natasha=True).detectors] == [*default, "natasha"]
+    assert [d.name for d in natasha_engine.models.detectors] == ["natasha"]
+    assert natasha_engine.models.detect("John Smith", "en-GB") == []
+
+
+def test_natasha_filters_predictions(natasha_engine):
+    from types import SimpleNamespace
+
+    text = "Прошу предоставить копию. ООО «Маяк» ИНН 7952815715"
+    start = text.index("ООО")
+    natasha_engine.models.detectors[0].tagger = lambda _: SimpleNamespace(
+        spans=[
+            SimpleNamespace(type="PER", start=0, stop=len("Прошу")),
+            SimpleNamespace(type="ORG", start=start, stop=len(text)),
+        ]
+    )
+    masked, _ = natasha_engine.anonymize(text, "ru")
+    assert masked.startswith("Прошу предоставить копию. [ORG_1] ИНН ")
+    assert "[PERSON_" not in masked
