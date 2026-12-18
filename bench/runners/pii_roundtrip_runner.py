@@ -48,3 +48,17 @@ class PiiRoundtripRunner(Runner):
             "Keep every placeholder you use exactly as written, including the square brackets. "
             "Never invent real-looking values instead of placeholders."
         )
+
+
+class NatashaRunner(PiiRoundtripRunner):
+    name = "pii_roundtrip_natasha"
+
+    def __init__(self):
+        from pii_roundtrip import Engine, Models
+
+        self.engine = Engine(Models.natasha())
+
+    def config(self) -> dict:
+        from importlib.metadata import version
+
+        return {"natasha": version("natasha"), "ru": "Natasha and rules", "uk": "rules"}

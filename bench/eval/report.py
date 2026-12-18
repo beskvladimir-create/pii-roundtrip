@@ -19,6 +19,7 @@ the templates (docs/*.tpl.md, bench/eval/analysis*.md) contain only substitution
         ext-<tool> (external sets without another tool's home set),
         or set names separated by commas
   {BEST_RU}, {BEST_UK}      the best existing tool on the external sets
+  {TABLE_RU_MASKING}       retrospective Russian masking comparison (results/ru_masking_comparison.json)
   {TABLE_HEADLINE}, {TABLE_PRECISION}, {TABLE_THRESHOLDS_RU}, {TABLE_THRESHOLDS_UK}
   {RU_STRUCT_CI} ... {UK_RESTORE_CI}, {ANON_PASS_SUMMARY}: the engine's verdict on set 3
 
@@ -432,6 +433,40 @@ def _supplement(name: str) -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def ru_masking_table(data: dict) -> str:
+    """Format the retrospective comparison from the stored measurement summary."""
+    runs = data["runs"]
+    rows = [
+        "| Метрика | " + " | ".join(run["label"] for run in runs) + " |",
+        "| --- |" + " ---: |" * len(runs),
+    ]
+    metrics = [
+        ("Precision по символам", "precision"),
+        ("Recall по символам", "recall"),
+        ("F1 по символам", "f1"),
+        ("Точность масок", "precision_any"),
+        ("Полнота ФИО", "PERSON"),
+        ("Полнота паспортов", "PASSPORT_RU"),
+        ("Полнота адресов", "ADDRESS"),
+        ("Полнота организаций", "ORG"),
+        ("Документы с утечками", "leaks"),
+        ("Документы с утечками при строгой проверке", "strict"),
+    ]
+    for title, key in metrics:
+        values = [run[key] if key in run else run["recall_masked"].get(key) for run in runs]
+        counts = key in ("leaks", "strict")
+        if counts:
+            cells = [str(v) for v in values]
+        else:
+            cells = ["нет" if v is None else "100%" if v == 1 else f"{100 * v:.2f}%".replace(".", ",") for v in values]
+        measured = [v for v in values if v is not None]
+        if measured and len(set(cells)) > 1:
+            best = min(measured) if counts else max(measured)
+            cells = [f"**{cell}**" if value == best else cell for value, cell in zip(values, cells, strict=True)]
+        rows.append(f"| {title} | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
+
+
 def strict_share(tool: str, sets) -> tuple | None:
     """The strict share of documents with a leak over one or several datasets: (rate, Wilson
     interval, documents), from results/strict_leaks.json."""
@@ -828,6 +863,8 @@ def fill(text: str, m: dict, cycles: dict, lang: str) -> str:
     text = text.replace("{STORED_NAMES_5}", stored_names_text(lang, "holdout5"))
     text = text.replace("{STORED_NAMES_6}", stored_names_text(lang, "holdout6"))
     text = text.replace("{TABLE_CYCLE_EXTRAS_6}", cycle_extras_table(lang, "holdout6"))
+    if "{TABLE_RU_MASKING}" in text:
+        text = text.replace("{TABLE_RU_MASKING}", ru_masking_table(_supplement("ru_masking_comparison.json")))
     return _REF.sub(lambda mt: _ref(m, cycles, mt, lang), text)
 
 

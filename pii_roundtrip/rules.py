@@ -504,6 +504,15 @@ def find(text: str, lang: str) -> list[Hit]:
     for m in LONG_NUMBER.finditer(text):
         if registry_number(text, m.start(), m.end()):
             continue
+        # Keep the party number separate from the following bank account.
+        if (
+            lang == RU
+            and re.match(r"\d[ \t]", m[0])
+            and re.search(r"(?i)\bсторон[ыае][ \t]+$", text[max(0, m.start() - 20) : m.start()])
+            and len(re.sub(r"\D", "", m[0])) == 21
+        ):
+            hits.append(Hit("BANK_ACCOUNT_RU", m.start() + 2, m.end()))
+            continue
         if not any(h.start <= m.start() and m.end() <= h.end for h in hits):
             hits.append(Hit("ID", m.start(), m.end()))
     return hits

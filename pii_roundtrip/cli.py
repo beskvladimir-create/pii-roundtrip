@@ -77,6 +77,12 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("-i", "--input", help="input file (default: stdin)")
     a.add_argument("-o", "--output", help="output file (default: stdout)")
     a.add_argument("--vault", required=True, help="encrypted vault file")
+    a.add_argument(
+        "--mode",
+        choices=("default", "natasha"),
+        default="default",
+        help="use the default ensemble or Natasha for Russian and rules only for English",
+    )
     a.add_argument("--append", action="store_true", help="continue the session stored in an existing vault")
     a.add_argument("--force", action="store_true", help="overwrite an existing vault")
     a.add_argument("--password-file", help="read the vault password from the first line of this file")
@@ -123,7 +129,8 @@ def main(argv: list[str] | None = None) -> None:
                 sys.exit(f"{args.vault} already exists; use --append to continue the session or --force to overwrite")
             password = _password(confirm=not exists, password_file=args.password_file)
             session = vault.load(args.vault, password) if args.append and exists else None
-            text, session = Engine(Models(offline=True)).anonymize(_read(args.input, args.encoding), args.lang, session)
+            models = Models.natasha() if args.mode == "natasha" else Models(offline=True)
+            text, session = Engine(models).anonymize(_read(args.input, args.encoding), args.lang, session)
             vault.save(args.vault, session, password, overwrite=args.append or args.force)
             _write(args.output, text)
             kinds = Counter(lab.strip("[]").rsplit("_", 1)[0] for lab in session.mapping)

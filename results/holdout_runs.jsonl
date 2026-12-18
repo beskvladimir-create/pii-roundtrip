@@ -53,3 +53,5 @@
 {"set": "holdout8", "tool": "presidio", "rescore": true, "commit": "27ca2b943e48c6c80d7c628a4cf093e7773099fa", "time": "2026-12-14T17:56:34+00:00"}
 {"set": "holdout8", "tool": "presidio", "rescore": true, "commit": "29d95fe838ae4b3ce2fe18713826538a74864a23", "time": "2026-12-14T17:56:52+00:00"}
 {"set": "holdout8", "tool": "presidio", "commit": "b106b5c87d4f7570a706c259acf1f948e8d7807b", "time": "2026-12-15T14:28:15+00:00", "rerun_reason": "Third rerun: the phone regions of the second rerun had a typo, FE in place of FR; corrected to Presidio's default regions (US, GB, DE, FR, IL, IN, CA, BR). Threshold 0, organisations kept. pii-roundtrip was not rerun."}
+{"set": "holdout6", "tool": "pii_roundtrip_natasha", "commit": "560972e4288e35df5040f35af9a3575f7257880c", "time": "2026-12-18T09:55:01+00:00", "rerun_reason": "Run Natasha and rules on the calibration dataset."}
+{"set": "holdout7", "tool": "pii_roundtrip_natasha", "commit": "560972e4288e35df5040f35af9a3575f7257880c", "time": "2026-12-18T09:56:22+00:00", "rerun_reason": "Run Natasha and rules on the test dataset."}

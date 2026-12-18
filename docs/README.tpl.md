@@ -159,6 +159,10 @@ print(deanonymize(answer, session))   # originals restored locally
 
 Pass the same `session` to `anonymize` for follow-up messages so that known people and numbers keep their placeholders.
 
+### Lightweight Natasha mode
+
+For Russian documents, run `uv sync --extra natasha` and use `--mode natasha` with the anonymize command, or `Engine(Models.natasha())` in Python. This mode combines Natasha and document rules for Russian with rules for English. To add Natasha to the default ensemble, use `Models(use_natasha=True)`. For the Natasha and rules comparison, Holdout 6 serves as the calibration dataset and Holdout 7 as the test dataset. The Holdout 7 results come from a repeated run on data used in earlier experiments. See the [Russian README](README.ru.md#лёгкий-режим-natasha) for the retrospective comparison.
+
 ### Use with Open WebUI
 
 [integrations/openwebui/pii_roundtrip_filter.py](integrations/openwebui/pii_roundtrip_filter.py) is a filter function for [Open WebUI](https://openwebui.com) 0.12.0 or later. Before each call to the model it replaces personal data in the chat with placeholders, and it puts the real values back into the finished answer. The model sees `[PERSON_1]` and `[PHONE_1]`, while the user gets the real names and numbers.

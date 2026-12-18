@@ -26,6 +26,7 @@ gliner = [
     "huggingface-hub>=0.30",
 ]
 all = ["pii-roundtrip[ru,gliner]"]
+natasha = ["natasha==1.6.0", "slovnet==0.6.0"]
 # the benchmark: every compared tool and the dataset tooling
 bench = [
     "pii-roundtrip[all]",
@@ -84,7 +85,7 @@ check_untyped_defs = true
 no_implicit_optional = true
 
 [[tool.mypy.overrides]]
-module = ["pii_guard.*", "gliner2.*", "pymorphy3.*", "torch.*", "huggingface_hub.*", "litellm.*"]
+module = ["natasha.*", "pii_guard.*", "gliner2.*", "pymorphy3.*", "torch.*", "huggingface_hub.*", "litellm.*"]
 ignore_missing_imports = true
 
 [tool.uv]
