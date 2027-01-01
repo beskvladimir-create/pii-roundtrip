@@ -29,3 +29,8 @@ jobs:
       # the LiteLLM guardrail against the LiteLLM version it was tested with
       - run: uv pip install "litellm==1.113.5"
       - run: uv run --no-sync pytest -q tests/test_litellm_guardrail.py
+      # the LangChain middleware against the oldest and the newest version it was tested with
+      - run: uv pip install "langchain==1.2.18"
+      - run: uv run --no-sync pytest -q tests/test_langchain_middleware.py
+      - run: uv pip install --upgrade "langchain==1.7.1"
+      - run: uv run --no-sync pytest -q tests/test_langchain_middleware.py

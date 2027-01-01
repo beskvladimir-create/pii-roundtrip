@@ -4,6 +4,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2027-01-01
+
+### Added
+
+- A middleware for LangChain agents, `pii_roundtrip.integrations.langchain.PiiRoundtripMiddleware`: the model gets placeholders, while tools, the structured response and the user get the real values. The mapping is kept in the agent's state, so a checkpointer saves it with the conversation. See "Use with LangChain" in the README.
+
 ## [1.4.0] - 2026-12-16
 
 ### Fixed
@@ -370,6 +376,7 @@ Benchmark:
 
 First public release: the engine, the benchmark of existing tools on Russian and UK English documents, the report and a draft preprint.
 
+[1.5.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.3.1...v1.4.0
 [0.3.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.1...v0.2.2

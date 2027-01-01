@@ -4,6 +4,12 @@
 
 Формат по [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии по [семантическому версионированию](https://semver.org/lang/ru/).
 
+## [1.5.0] - 2027-01-01
+
+### Добавлено
+
+- Middleware для агентов LangChain, `pii_roundtrip.integrations.langchain.PiiRoundtripMiddleware`: модель получает метки, а инструменты, структурированный ответ и пользователь получают настоящие значения. Соответствие меток хранится в состоянии агента, поэтому checkpointer сохраняет его вместе с диалогом. Описание в разделе README «LangChain».
+
 ## [1.4.0] - 2026-12-16
 
 ### Исправлено
@@ -370,6 +376,7 @@
 
 Первый публичный выпуск: движок, бенчмарк существующих инструментов на русских и британских английских документах, отчёт и черновик препринта.
 
+[1.5.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v1.3.1...v1.4.0
 [0.3.0]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/beskvladimir-create/pii-roundtrip/compare/v0.2.1...v0.2.2

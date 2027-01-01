@@ -131,7 +131,7 @@ Without Russian NER the package can also be installed from PyPI. It has the rule
 pip install "pii-roundtrip[gliner]"
 pii-roundtrip download-models          # once, needs network
 # the full install with pip, without cloning, at a fixed release:
-pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.4.0"
+pip install "pii-roundtrip[all] @ git+https://github.com/beskvladimir-create/pii-roundtrip@v1.5.0"
 pii-roundtrip download-models
 ```
 
@@ -212,6 +212,42 @@ What the guardrail does not cover:
 - When a new value appears in a long conversation, detection re-runs over the earlier messages, which is slow.
 - Detection can mask ordinary words and miss some personal data.
 - The PyPI package does not include pii-guard, the Russian module (see Install). For Russian, install the full version into the proxy's environment.
+
+### Use with LangChain
+
+[pii_roundtrip/integrations/langchain.py](pii_roundtrip/integrations/langchain.py) is a middleware for [LangChain](https://docs.langchain.com/oss/python/langchain/middleware/overview) agents. The model sees `[PERSON_1]` and `[EMAIL_1]`. Your tools and the user get the real names and addresses.
+
+```bash
+pip install "pii-roundtrip[gliner]" "langchain>=1.2.18"
+```
+
+```python
+from langchain.agents import create_agent
+from pii_roundtrip.integrations.langchain import PiiRoundtripMiddleware
+
+agent = create_agent(
+    "openai:gpt-5.5",
+    tools=[find_order, send_email],
+    middleware=[PiiRoundtripMiddleware(language="en-GB")],   # en-GB, en-US or ru
+)
+```
+
+Before each call to the model the middleware masks the system prompt, the messages, tool results and the arguments of earlier tool calls. It restores the reply, including tool arguments and the structured response, so `send_email` is called with a real address. If masking fails, the model is not called.
+
+The mapping is a private field of the agent's state. With a checkpointer it is saved with the messages, and the conversation keeps its placeholders after a restart. Put the middleware last in the list, so that it also masks what other middleware adds to a request. The first call downloads the detection models (about 2.3 GB) from Hugging Face.
+
+Tested with LangChain 1.2.18 to 1.7.1.
+
+What the middleware does not cover:
+
+- The agent's state holds the real values. Tracing (LangSmith), checkpoints and the `updates` and `values` streams get them too. If traces go to an external service, turn tracing off or hide its inputs and outputs.
+- The reply arrives in the `messages` stream as one message. Its tokens are held back, because they contain placeholders.
+- Middleware that calls a model of its own, such as `SummarizationMiddleware`, sends the text unmasked. Give it a local model.
+- Tool descriptions, the schema of the response, images, audio, files, URLs and the names of JSON fields go to the model unchanged. In tool arguments only strings are masked, not numbers.
+- A response schema is checked before the values are restored, so a field that accepts only a valid email rejects `[EMAIL_1]`. Use a plain string there.
+- When a new value appears in a long conversation, detection re-runs over the earlier messages, which is slow.
+- Detection can mask ordinary words and miss some personal data.
+- The PyPI package has no Russian NER (see Install). For Russian, use the full install.
 
 ### Reproduce the benchmark
 
