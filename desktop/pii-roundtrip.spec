@@ -9,7 +9,7 @@ from PyInstaller.utils.hooks import collect_all
 runpy.run_path("scripts/collect_licenses.py", run_name="__main__")  # build/licenses, shipped below
 
 datas, binaries, hiddenimports = [("build/models", "models"), ("pii_roundtrip_desktop/fonts", "pii_roundtrip_desktop/fonts"), ("pii_roundtrip_desktop/icon.svg", "pii_roundtrip_desktop"), ("pii_roundtrip_desktop/icon.ico", "pii_roundtrip_desktop"), ("build/licenses", "licenses")], [], []
-for pkg in ("presidio_analyzer", "presidio_anonymizer", "pymorphy3", "pymorphy3_dicts_ru", "ru_core_news_sm", "spacy", "pii_guard", "gliner2", "transformers", "tokenizers", "huggingface_hub", "docx", "pypdf"):
+for pkg in ("presidio_analyzer", "presidio_anonymizer", "pymorphy3", "pymorphy3_dicts_ru", "ru_core_news_sm", "spacy", "pii_guard", "gliner2", "transformers", "tokenizers", "huggingface_hub", "kernels", "docx", "pypdf"):
     d, b, h = collect_all(pkg)
     datas += d
     binaries += b
