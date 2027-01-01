@@ -4,6 +4,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- Dependencies with known vulnerabilities are updated to the versions with fixes: pyarrow 26.0.0 → 26.0.1, transformers 5.19.0 → 5.25.0 (5.20.1 → 5.25.0 in the desktop app), setuptools 84.0.0 → 84.1.0, and in the desktop app pypdf 6.21.4 → 7.2.0 and filelock 4.2.1 → 4.3.0. transformers 5.25.0 needs huggingface-hub 2.4.0 (was 2.2.0) and adds kernels and tomlkit. The `bench` extra requires pyarrow 26.0.1 or later. The desktop build bundles the data files of kernels. Masking results are unchanged.
+
 ## [1.5.0] - 2027-01-01
 
 ### Added
